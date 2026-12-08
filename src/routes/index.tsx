@@ -11,9 +11,9 @@ import { FaqSection } from "@/components/site/FaqSection";
 import { SiteFooter, StickyBar } from "@/components/site/SiteFooter";
 import { IMG } from "@/lib/site-content";
 
-const TITLE = "Automation Agency | AI Marketing & Sales Automation";
+const TITLE = "AI Work Sprints and AI Operations Manager | Automation Agency";
 const DESCRIPTION =
-  "Automation Agency sets up AI to run your marketing, sales and admin work. Learn to run it yourself or have our team run it for you.";
+  "Put AI to work on your next launch and the work that follows. Hire us for an AI Work Sprint, or an AI Operations Manager to run it every week.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

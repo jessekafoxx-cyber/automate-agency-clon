@@ -1,31 +1,79 @@
-const CAPABILITIES = [
-  { title: "Content and video", body: "Record once. It's edited, captioned and posted." },
-  { title: "Paid ads", body: "Meta and Google ads built, watched and adjusted." },
-  { title: "Website and SEO", body: "Pages built, and found on Google and in ChatGPT." },
-  { title: "Email and funnels", body: "Newsletters, follow-ups and landing pages." },
-  { title: "Design", body: "Graphics, PDFs and slide decks in your brand." },
-  { title: "YouTube and LinkedIn", body: "Titles, thumbnails and posting, handled." },
-  { title: "Sales follow-up", body: "New leads answered and chased on time." },
-  { title: "Back-office jobs", body: "The processes you'd hire a VA for, set up to run." },
+import { Scribble } from "./Scribble";
+
+const ON_BUSINESS = [
+  {
+    title: "Web design and sales pages",
+    body: "Give prospects a place to understand your offer, see your work, and book or buy.",
+  },
+  {
+    title: "AI content creation",
+    body: "Turn your expertise or product demo into short videos, spokesperson ads, and promotional emails.",
+  },
+  {
+    title: "Product and service launches",
+    body: "Get the page, creative, email, and checkout ready around one launch date.",
+  },
+  {
+    title: "Creative testing",
+    body: "Develop fresh angles from buyer questions and produce variations you can test.",
+  },
 ];
+
+const IN_BUSINESS = [
+  {
+    title: "Lead follow-up",
+    body: "Respond to inquiries, check in on open quotes, and bring conversations back to your team when they need a person.",
+  },
+  {
+    title: "Client onboarding",
+    body: "Send access, collect intake details, and prepare a brief before the first appointment.",
+  },
+  {
+    title: "Marketing automation",
+    body: "Connect your forms, CRM, calendar, and email so the next step happens when a customer takes action.",
+  },
+  {
+    title: "Campaign reporting",
+    body: "See inquiries, bookings, and sales together so you know where people stop moving forward.",
+  },
+];
+
+type Item = { title: string; body: string };
+
+function Column({ heading, items }: { heading: string; items: Item[] }) {
+  return (
+    <div>
+      <h3 className="text-2xl font-bold text-foreground">{heading}</h3>
+      <ul className="mt-8 divide-y divide-border border-y border-border">
+        {items.map((i) => (
+          <li key={i.title} className="py-6">
+            <p className="font-bold text-foreground">{i.title}</p>
+            <p className="mt-2 leading-relaxed text-muted-foreground">{i.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function CapabilitiesSection() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 py-24">
-      <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-        What your AI employees take on.
+      <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
+        Choose where AI works{" "}
+        <span className="relative inline-block">
+          on your business and in it.
+          <Scribble />
+        </span>
       </h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">
-        The work we did by hand for 12 years. Now AI does it, with a person making sure it&apos;s
-        right.
+      <p className="mt-4 max-w-2xl text-muted-foreground">
+        We bring frameworks, reusable AI skills, and AI Double Agents to the jobs that span both
+        sides of a sale. You can start with the work that brings buyers in or the work that takes
+        care of them afterward.
       </p>
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {CAPABILITIES.map((c) => (
-          <div key={c.title} className="rounded-2xl border border-border bg-background p-6">
-            <h3 className="font-bold text-foreground">{c.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
-          </div>
-        ))}
+      <div className="mt-14 grid gap-12 md:grid-cols-2">
+        <Column heading="Work on the business" items={ON_BUSINESS} />
+        <Column heading="Work in the business" items={IN_BUSINESS} />
       </div>
     </section>
   );

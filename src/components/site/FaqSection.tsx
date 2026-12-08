@@ -1,35 +1,25 @@
-import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
+import { CALENDLY_URL } from "@/lib/site-content";
 
 const FAQS = [
   {
-    q: "What does Automation Agency do?",
-    a: "Automation Agency is an AI automation agency for small businesses. We set up AI to do your marketing, sales and admin work. Then we either teach you to run it, in the Automation Lab, or a person on our team runs it for you, as your Business Manager. We've done this work since 2014, for more than 1,000 businesses.",
+    q: "Do I need to know which AI tools I want?",
+    a: "Start with the outcome. “I want to send a prospect one link where they can see my work and book” gives us enough to start scoping the project.",
   },
   {
-    q: "Should I hire a virtual assistant or use AI?",
-    a: "AI can now do a lot of what a virtual assistant does, in minutes. It still needs someone to brief it, check the work and fix it when it's wrong. If you want to be that person, the Automation Lab teaches you how. If you don't, a Business Manager does it for you.",
+    q: "Can I hire you for just one page, video batch, or automation?",
+    a: "Yes. That’s what AI Work Sprints are for. We agree on the deliverable, price, and timeline before the work starts.",
   },
   {
-    q: "Can you set up AI so it sounds like me?",
-    a: "Yes. The first thing we set up is what the AI needs to know about your business: your offers, your customers and how you talk. That is why the emails and posts it writes sound like you and not like everyone else.",
+    q: "Can my team use what you build again?",
+    a: "Yes. When the project includes a reusable skill or setup, we walk your team through running it with the next offer, recording, or group of customers.",
   },
   {
-    q: "Is it safe to connect AI to my email and files?",
-    a: "You decide what it can read and what it can do. We set it up to draft and to ask before it acts. Think of an AI employee on probation: it starts small, and you give it more as you trust it.",
+    q: "What does an AI Operations Manager handle after launch?",
+    a: "They own the recurring work we agree on. For a product business, that might mean producing fresh creative, updating follow-up emails, and reporting on sales each week.",
   },
   {
-    q: "How much does it cost?",
-    a: "The Automation Lab is $335 USD a week for the first six weeks, then $250 USD a week. A Business Manager is $2,500 USD a month. The workshop is $97 USD.",
-    link: { label: "See pricing in USD and AUD", href: `${SITE_ORIGIN}/pricing` },
-  },
-  {
-    q: "Is Automation Agency legit?",
-    a: "We've run since 2014 from Sydney, Australia, and have done more than 750,000 tasks for over 1,000 businesses. We're rated 4.5 on Trustpilot from 30 reviews, and ten clients have recorded video stories you can watch on our customers page.",
-    link: { label: "Watch the stories", href: `${SITE_ORIGIN}/customers` },
-  },
-  {
-    q: "Do you work with businesses outside Australia?",
-    a: "Yes. We price in USD and AUD and work with owners in Australia, the United States, New Zealand and elsewhere.",
+    q: "Can you work with the systems I already use?",
+    a: "We review your website, CRM, calendar, email, and checkout tools during scoping so you know what we can use and which connections the project needs.",
   },
 ];
 
@@ -38,7 +28,7 @@ export function FaqSection() {
     <>
       <section className="mx-auto max-w-[1200px] px-6 py-24">
         <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-          Questions owners ask us.
+          A few details before you get started.
         </h2>
         <div className="mt-12 divide-y divide-border border-y border-border">
           {FAQS.map((f) => (
@@ -52,17 +42,7 @@ export function FaqSection() {
                   +
                 </span>
               </summary>
-              <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-                {f.a}{" "}
-                {f.link ? (
-                  <a
-                    href={f.link.href}
-                    className="font-semibold text-foreground underline underline-offset-4"
-                  >
-                    {f.link.label}
-                  </a>
-                ) : null}
-              </p>
+              <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{f.a}</p>
             </details>
           ))}
         </div>
@@ -71,17 +51,21 @@ export function FaqSection() {
       <section className="mx-auto max-w-[1200px] px-6 pb-24">
         <div className="rounded-[32px] bg-ink px-8 py-16 text-primary-foreground md:px-16">
           <h2 className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
-            Ready to get the work off your plate?
+            What’s the first job you want AI to take on?
           </h2>
           <p className="mt-5 max-w-xl text-lg opacity-80">
-            Pick the way that suits you, or book a call and we&apos;ll help you choose.
+            Bring the offer you’re getting ready to launch or the part of the business that still
+            needs an owner.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-6">
             <a
               href="#ways"
               className="rounded-full bg-brand px-7 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
             >
-              See the two ways
+              Explore AI Work Sprints
+            </a>
+            <a href="#ways" className="font-semibold underline underline-offset-4">
+              Explore the AI Operations Manager
             </a>
             <a href={CALENDLY_URL} className="font-semibold underline underline-offset-4">
               Book a call
