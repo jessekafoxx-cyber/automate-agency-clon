@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Play } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Scribble } from "@/components/site/Scribble";
@@ -31,17 +32,59 @@ const STATS = [
   { value: "12", label: "Years doing this work" },
 ];
 
+const VIDEO_BASE = "https://vibe.filesafe.space/1796739051909256960/assets/";
+
 const FEATURED = [
-  { name: "Taki Moore", business: "Million Dollar Coach" },
-  { name: "Ari Meisel", business: "Less Doing" },
-  { name: "Howard Kingston", business: "Escape Velocity" },
-  { name: "Gianluca Malacrino", business: "The Contractor Consultants" },
-  { name: "Brody Lee", business: "Beyond Impact" },
-  { name: "Naomi Mulgat", business: "Baby Deluxe" },
-  { name: "Pam Perry", business: "Digital Business Acceleration" },
-  { name: "Rahz Slaughter", business: "Meta Burn FL" },
-  { name: "Emma Dewey", business: "Babyem" },
-  { name: "Steve Henderson", business: "Rockstar Brewers Academy" },
+  {
+    name: "Taki Moore",
+    business: "Million Dollar Coach",
+    image: `${VIDEO_BASE}4947b745-7ffe-42ae-b2e7-6ecabdb437be.webp`,
+  },
+  {
+    name: "Ari Meisel",
+    business: "Less Doing",
+    image: `${VIDEO_BASE}82f8dbb5-f909-40e9-bfaa-72957164e2d6.webp`,
+  },
+  {
+    name: "Howard Kingston",
+    business: "Escape Velocity",
+    image: `${VIDEO_BASE}355248cc-5369-41d6-b5e1-243233e93204.jpg`,
+  },
+  {
+    name: "Gianluca Malacrino",
+    business: "The Contractor Consultants",
+    image: `${VIDEO_BASE}36386f21-ce93-4233-bda4-3bbdffb0ff08.jpg`,
+  },
+  {
+    name: "Brody Lee",
+    business: "Beyond Impact",
+    image: `${VIDEO_BASE}06968665-7a3a-4d87-8400-417541bd8bed.jpg`,
+  },
+  {
+    name: "Naomi Mulgat",
+    business: "Baby Deluxe",
+    image: `${VIDEO_BASE}ef441d66-f65b-4781-968d-e48ca882781f.jpg`,
+  },
+  {
+    name: "Pam Perry",
+    business: "Digital Business Acceleration",
+    image: `${VIDEO_BASE}d26f6aae-06bf-494c-9101-3a4095da6eaa.webp`,
+  },
+  {
+    name: "Rahz Slaughter",
+    business: "Meta Burn FL",
+    image: `${VIDEO_BASE}3845431d-630e-47cb-a25a-5d2bc36a9702.webp`,
+  },
+  {
+    name: "Emma Dewey",
+    business: "Babyem",
+    image: `${VIDEO_BASE}802ddebe-054c-4354-806f-5e03591538aa.webp`,
+  },
+  {
+    name: "Steve Henderson",
+    business: "Rockstar Brewers Academy",
+    image: `${VIDEO_BASE}a8aae263-d1bb-4cc9-b44f-f3dbcc470712.jpg`,
+  },
 ];
 
 const GROUPS = [
@@ -87,15 +130,27 @@ function CustomersPage() {
         </section>
 
         <section className={SECTION}>
-          <h2 className={H2}>Owners featured in video.</h2>
+          <h2 className={H2}>Watch owners tell it.</h2>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {FEATURED.map((f) => (
               <li
                 key={f.name}
-                className="flex aspect-[4/5] flex-col justify-end rounded-[24px] bg-ink p-5 text-primary-foreground"
+                className="group relative aspect-[3/4] overflow-hidden rounded-[20px] bg-ink text-primary-foreground"
               >
-                <p className="font-bold leading-tight">{f.name}</p>
-                <p className="mt-1 text-sm opacity-75">{f.business}</p>
+                <img
+                  src={f.image}
+                  alt={`${f.name}, ${f.business}`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
+                <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-md">
+                  <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                </span>
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="font-bold leading-tight">{f.name}</p>
+                  <p className="mt-1 text-sm opacity-80">{f.business}</p>
+                </div>
               </li>
             ))}
           </ul>
