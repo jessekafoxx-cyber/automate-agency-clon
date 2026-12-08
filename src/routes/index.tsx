@@ -1,24 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { HeroSection } from "@/components/site/HeroSection";
+import { ObjectionsSection } from "@/components/site/ObjectionsSection";
+import { HowSection } from "@/components/site/HowSection";
+import { OffersSection } from "@/components/site/OffersSection";
+import { CapabilitiesSection } from "@/components/site/CapabilitiesSection";
+import { ProofSection } from "@/components/site/ProofSection";
+import { StorySection } from "@/components/site/StorySection";
+import { FaqSection } from "@/components/site/FaqSection";
+import { SiteFooter, StickyBar } from "@/components/site/SiteFooter";
+import { IMG } from "@/lib/site-content";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Automation Agency | AI Marketing & Sales Automation";
+const DESCRIPTION =
+  "Automation Agency sets up AI to run your marketing, sales and admin work. Learn to run it yourself or have our team run it for you.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: IMG.carl },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: IMG.carl },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-vibe-blank-page-placeholder="REMOVE_THIS"
-        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyNCIgZmlsbD0iI2YxZWZlNyIvPjxwYXRoIGQ9Ik0xMDAgNjR2NzJNNjQgMTAwaDcyIiBzdHJva2U9IiNjOWM0YjUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main>
+        <HeroSection />
+        <ObjectionsSection />
+        <HowSection />
+        <OffersSection />
+        <CapabilitiesSection />
+        <ProofSection />
+        <StorySection />
+        <FaqSection />
+      </main>
+      <SiteFooter />
+      <StickyBar />
     </div>
   );
 }
