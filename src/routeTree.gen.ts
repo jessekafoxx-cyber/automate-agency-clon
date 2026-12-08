@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AutomationLabRouteImport } from './routes/automation-lab'
+import { Route as BusinessManagerRouteImport } from './routes/business-manager'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const AutomationLabRoute = AutomationLabRouteImport.update({
   path: '/automation-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BusinessManagerRoute = BusinessManagerRouteImport.update({
+  id: '/business-manager',
+  path: '/business-manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/automation-lab': typeof AutomationLabRoute
+  '/business-manager': typeof BusinessManagerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/automation-lab': typeof AutomationLabRoute
+  '/business-manager': typeof BusinessManagerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/automation-lab': typeof AutomationLabRoute
+  '/business-manager': typeof BusinessManagerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/automation-lab'
+  fullPaths: '/' | '/automation-lab' | '/business-manager'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/automation-lab'
-  id: '__root__' | '/' | '/automation-lab'
+  to: '/' | '/automation-lab' | '/business-manager'
+  id: '__root__' | '/' | '/automation-lab' | '/business-manager'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AutomationLabRoute: typeof AutomationLabRoute
+  BusinessManagerRoute: typeof BusinessManagerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AutomationLabRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/business-manager': {
+      id: '/business-manager'
+      path: '/business-manager'
+      fullPath: '/business-manager'
+      preLoaderRoute: typeof BusinessManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AutomationLabRoute: AutomationLabRoute,
+  BusinessManagerRoute: BusinessManagerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
