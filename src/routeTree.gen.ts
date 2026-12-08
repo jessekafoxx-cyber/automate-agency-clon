@@ -10,13 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AutomationLabRouteImport } from './routes/automation-lab'
 import { Route as BusinessManagerRouteImport } from './routes/business-manager'
+import { Route as CustomersRouteImport } from './routes/customers'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as WorkshopRouteImport } from './routes/workshop'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AutomationLabRoute = AutomationLabRouteImport.update({
@@ -29,6 +37,16 @@ const BusinessManagerRoute = BusinessManagerRouteImport.update({
   path: '/business-manager',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomersRoute = CustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkshopRoute = WorkshopRouteImport.update({
   id: '/workshop',
   path: '/workshop',
@@ -37,35 +55,69 @@ const WorkshopRoute = WorkshopRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/automation-lab': typeof AutomationLabRoute
   '/business-manager': typeof BusinessManagerRoute
+  '/customers': typeof CustomersRoute
+  '/pricing': typeof PricingRoute
   '/workshop': typeof WorkshopRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/automation-lab': typeof AutomationLabRoute
   '/business-manager': typeof BusinessManagerRoute
+  '/customers': typeof CustomersRoute
+  '/pricing': typeof PricingRoute
   '/workshop': typeof WorkshopRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/automation-lab': typeof AutomationLabRoute
   '/business-manager': typeof BusinessManagerRoute
+  '/customers': typeof CustomersRoute
+  '/pricing': typeof PricingRoute
   '/workshop': typeof WorkshopRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/automation-lab' | '/business-manager' | '/workshop'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/automation-lab'
+    | '/business-manager'
+    | '/customers'
+    | '/pricing'
+    | '/workshop'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/automation-lab' | '/business-manager' | '/workshop'
-  id: '__root__' | '/' | '/automation-lab' | '/business-manager' | '/workshop'
+  to:
+    | '/'
+    | '/about'
+    | '/automation-lab'
+    | '/business-manager'
+    | '/customers'
+    | '/pricing'
+    | '/workshop'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/automation-lab'
+    | '/business-manager'
+    | '/customers'
+    | '/pricing'
+    | '/workshop'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AutomationLabRoute: typeof AutomationLabRoute
   BusinessManagerRoute: typeof BusinessManagerRoute
+  CustomersRoute: typeof CustomersRoute
+  PricingRoute: typeof PricingRoute
   WorkshopRoute: typeof WorkshopRoute
 }
 
@@ -76,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/automation-lab': {
@@ -92,6 +151,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BusinessManagerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/customers': {
+      id: '/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof CustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/workshop': {
       id: '/workshop'
       path: '/workshop'
@@ -104,8 +177,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AutomationLabRoute: AutomationLabRoute,
   BusinessManagerRoute: BusinessManagerRoute,
+  CustomersRoute: CustomersRoute,
+  PricingRoute: PricingRoute,
   WorkshopRoute: WorkshopRoute,
 }
 export const routeTree = rootRouteImport
