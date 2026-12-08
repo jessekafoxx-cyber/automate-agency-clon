@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Scribble } from "@/components/site/Scribble";
+import { MondayComparison } from "@/components/site/MondayComparison";
 import { CALENDLY_URL, IMG, SITE_ORIGIN } from "@/lib/site-content";
 
 const TITLE = "AI Work Sprints: Finish a Launch Project with AI";
@@ -257,36 +258,7 @@ function Recognise() {
 function MondayFriday() {
   return (
     <section className={SECTION}>
-      <h2 className={`${H2} max-w-3xl`}>
-        Pick a launch date on Monday.{" "}
-        <span className="relative inline-block">
-          See what can be ready by Friday.
-          <Scribble />
-        </span>
-      </h2>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
-        For a solo agency, the goal might be making your first pitch. For a new product, it might be
-        taking your first order. Here’s how the same Monday-to-Friday sprint can work for either
-        launch.
-      </p>
-      <div className="mt-12 overflow-hidden rounded-[28px] border border-border">
-        <div className="grid bg-muted text-sm font-bold text-foreground md:grid-cols-2">
-          <p className="px-6 py-4">Monday · What’s on your list</p>
-          <p className="px-6 py-4">Friday · What’s ready to use</p>
-        </div>
-        {TABLE.map((row) => (
-          <div key={row.monday} className="grid border-t border-border md:grid-cols-2">
-            <p className="px-6 py-6 leading-relaxed text-muted-foreground">{row.monday}</p>
-            <p className="border-t border-border px-6 py-6 leading-relaxed text-foreground md:border-l md:border-t-0">
-              {row.friday}
-            </p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        You choose the finish line before the Sprint starts. That might be one of these jobs or a
-        launch that brings several together.
-      </p>
+      <MondayComparison />
     </section>
   );
 }
