@@ -1,13 +1,14 @@
-import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
+import { Link } from "@tanstack/react-router";
+import { CALENDLY_URL } from "@/lib/site-content";
 
 const NAV = [
-  { label: "Automation Lab", href: `${SITE_ORIGIN}/automation-lab` },
-  { label: "Business Manager", href: `${SITE_ORIGIN}/business-manager` },
-  { label: "Workshop", href: `${SITE_ORIGIN}/workshop` },
-  { label: "Pricing", href: `${SITE_ORIGIN}/pricing` },
-  { label: "Customers", href: `${SITE_ORIGIN}/customers` },
-  { label: "About", href: `${SITE_ORIGIN}/about` },
-];
+  { label: "Automation Lab", to: "/automation-lab" },
+  { label: "Business Manager", to: "/business-manager" },
+  { label: "Workshop", to: "/workshop" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Customers", to: "/customers" },
+  { label: "About", to: "/about" },
+] as const;
 
 export function Logo() {
   return (
@@ -35,13 +36,13 @@ export function SiteHeader() {
         className="hidden items-center gap-6 text-sm font-medium text-foreground lg:flex"
       >
         {NAV.map((item) => (
-          <a
+          <Link
             key={item.label}
-            href={item.href}
+            to={item.to}
             className="transition-colors hover:text-muted-foreground"
           >
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
       <div className="flex items-center gap-4">
@@ -57,13 +58,13 @@ export function SiteHeader() {
           </summary>
           <div className="absolute right-0 top-12 z-50 flex w-56 flex-col rounded-2xl border border-border bg-background p-2 shadow-lg">
             {NAV.map((item) => (
-              <a
+              <Link
                 key={item.label}
-                href={item.href}
+                to={item.to}
                 className="rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
               href="https://portal.automationagency.com/"
