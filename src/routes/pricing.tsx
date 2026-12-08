@@ -141,11 +141,11 @@ function PricingPage() {
         <section id="ways" className="mx-auto max-w-[1200px] scroll-mt-8 px-6 pb-24">
           <div className="grid gap-6 md:grid-cols-2">
             <div className="flex flex-col rounded-[28px] bg-brand p-9 text-brand-foreground">
-              <span className="w-fit rounded-full bg-background/20 px-3.5 py-1.5 text-xs font-semibold">
-                We build it for you
+              <span className="w-fit rounded-full bg-[#fde047] px-3.5 py-1 text-xs font-bold text-zinc-900 shadow-xs">
+                Done for you
               </span>
-              <p className="mt-8 text-sm font-semibold uppercase tracking-wider opacity-90">
-                One project, one finish line
+              <p className="mt-6 text-sm font-semibold uppercase tracking-wider opacity-90">
+                We build it for you · One project, one finish line
               </p>
               <h2 className="mt-2 text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold leading-none tracking-[-0.03em]">
                 AI Work Sprints
@@ -177,11 +177,11 @@ function PricingPage() {
             </div>
 
             <div className="flex flex-col rounded-[28px] bg-ink p-9 text-primary-foreground">
-              <span className="w-fit rounded-full bg-background/15 px-3.5 py-1.5 text-xs font-semibold">
-                We run it for you
+              <span className="w-fit rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white/95 shadow-xs">
+                Fractional COO &amp; Business Management
               </span>
-              <p className="mt-8 text-sm font-semibold uppercase tracking-wider opacity-80">
-                Ongoing work, owned every week
+              <p className="mt-6 text-sm font-semibold uppercase tracking-wider opacity-80">
+                We run it for you · Ongoing work, owned every week
               </p>
               <h2 className="mt-2 text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold leading-none tracking-[-0.03em]">
                 AI Operations Manager
