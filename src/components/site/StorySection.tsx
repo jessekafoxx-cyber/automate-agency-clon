@@ -1,25 +1,26 @@
-import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
+import { Link } from "@tanstack/react-router";
+import { CALENDLY_URL } from "@/lib/site-content";
 import { Scribble } from "./Scribble";
 
 const DECISIONS = [
   {
-    title: "Figure out where AI fits",
-    body: "In a Systems Planning Session, we trace one offer from first inquiry through delivery. You leave with a written Systems Brief showing what to build, what to automate, and who should own it.",
-    cta: "Explore the planning session →",
-    href: CALENDLY_URL,
+    title: "Try the workshop first",
+    body: "Spend a day with us building a real AI setup for one of your offers. You leave with a working draft and a clear picture of what an AI Work Sprint or AI Operations Manager would take on next.",
+    cta: "Join the $97 workshop →",
+    to: "/workshop" as const,
     featured: true,
   },
   {
-    title: "Reach more local customers",
-    body: "Explore direct mail to reach nearby households, web design to bring in calls and quote requests, and marketing automation to follow up while you’re serving customers.",
-    cta: "Visit Subtasks.ai for Local Businesses →",
-    href: `${SITE_ORIGIN}/for/service-businesses`,
+    title: "Join our newsletter",
+    body: "We send short notes on how we’re using AI to build sales pages, produce campaign content, and manage what happens after the launch. Read a few, then decide when you’re ready to hand off the work.",
+    cta: "Join our newsletter →",
+    href: CALENDLY_URL,
     featured: false,
   },
   {
-    title: "Scope a project",
-    body: "Bring the work you want finished and the date you need it. We’ll talk through what fits in a Sprint or where ongoing management makes sense.",
-    cta: "Book a project call →",
+    title: "See if it’s a fit",
+    body: "Not sure which way to go? Book a call and tell us what you’re trying to finish or run. We’ll talk through what suits your business — a Sprint, ongoing management, or something else entirely.",
+    cta: "Book a call →",
     href: CALENDLY_URL,
     featured: false,
   },
@@ -51,30 +52,41 @@ export function StorySection() {
 
       <section className="mx-auto max-w-[1200px] px-6 pb-24">
         <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-          Start with the decision in front of you.
+          Not ready to go all in? Consider these instead.
         </h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {DECISIONS.map((d) => (
-            <a
-              key={d.title}
-              href={d.href}
-              className={`group flex flex-col rounded-3xl border p-8 transition-transform hover:-translate-y-1 ${
-                d.featured
-                  ? "border-brand bg-brand text-brand-foreground"
-                  : "border-border bg-background text-foreground"
-              }`}
-            >
-              <h3 className="text-xl font-bold">{d.title}</h3>
-              <p
-                className={`mt-3 leading-relaxed ${d.featured ? "opacity-95" : "text-muted-foreground"}`}
-              >
-                {d.body}
-              </p>
-              <span className="mt-auto pt-6 font-semibold underline underline-offset-4">
-                {d.cta}
-              </span>
-            </a>
-          ))}
+          {DECISIONS.map((d) => {
+            const cls = `group flex flex-col rounded-3xl border p-8 transition-transform hover:-translate-y-1 ${
+              d.featured
+                ? "border-brand bg-brand text-brand-foreground"
+                : "border-border bg-background text-foreground"
+            }`;
+            const inner = (
+              <>
+                <h3 className="text-xl font-bold">{d.title}</h3>
+                <p
+                  className={`mt-3 leading-relaxed ${d.featured ? "opacity-95" : "text-muted-foreground"}`}
+                >
+                  {d.body}
+                </p>
+                <span className="mt-auto pt-6 font-semibold underline underline-offset-4">
+                  {d.cta}
+                </span>
+              </>
+            );
+            if ("to" in d) {
+              return (
+                <Link key={d.title} to={d.to} className={cls}>
+                  {inner}
+                </Link>
+              );
+            }
+            return (
+              <a key={d.title} href={d.href} className={cls}>
+                {inner}
+              </a>
+            );
+          })}
         </div>
       </section>
     </>
