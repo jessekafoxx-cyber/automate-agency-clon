@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { CALENDLY_URL } from "@/lib/site-content";
 
 const NAV = [
-  { label: "Automation Lab", to: "/automation-lab" },
-  { label: "Business Manager", to: "/business-manager" },
+  { label: "AI Work Sprints", to: "/ai-work-sprints" },
+  { label: "AI Operations Manager", to: "/ai-operations-manager" },
   { label: "Workshop", to: "/workshop" },
   { label: "Pricing", to: "/pricing" },
   { label: "Customers", to: "/customers" },

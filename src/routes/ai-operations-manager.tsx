@@ -6,11 +6,11 @@ import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
 
 const TEAM_PHOTO_URL =
   "https://vibe.filesafe.space/1796739051909256960/assets/24c5359e-d096-42c6-860a-49fa0e0c4701.webp";
-const TITLE = "Business Manager: A Person Who Runs Your Marketing and Admin";
+const TITLE = "AI Operations Manager: An Operator Who Runs Your AI Work";
 const DESCRIPTION =
-  "Hand your marketing, sales and admin work to a person on our team who uses AI to get it done. $577 USD a week, with a written first-month plan.";
+  "Give an operator responsibility for an ongoing part of your business. They run the AI tools, manage production, review the output, and keep the work moving as your offers change.";
 
-export const Route = createFileRoute("/business-manager")({
+export const Route = createFileRoute("/ai-operations-manager")({
   head: () => ({
     meta: [
       { title: TITLE },
@@ -23,98 +23,81 @@ export const Route = createFileRoute("/business-manager")({
       { name: "twitter:image", content: TEAM_PHOTO_URL },
     ],
   }),
-  component: BusinessManagerPage,
+  component: AiOperationsManagerPage,
 });
 
 const HEARD = [
-  "I don't have time to learn this. Just get it done.",
-  "I want a real person I can call.",
-  "I don't have that person in my business.",
+  "We’re getting leads. I need someone to own what happens after that.",
+  "I can get AI to write a decent draft. I’m still the one turning it into a campaign.",
+  "I need someone to own this every week.",
 ];
 
 const STEPS = [
   {
-    title: "Agree the plan",
-    body: "Tell us what you'd like off your plate. We pick what we'll take on first and put it in writing.",
+    title: "Agree what they own",
+    body: "Tell us the part of your marketing or operations that keeps coming back. We pick what they’ll take on first and put it in writing.",
   },
   {
-    title: "We learn your business",
-    body: "Your offers, your customers and the way you talk, so the work sounds like you.",
+    title: "Put your offer and our frameworks to work",
+    body: "We connect the tools and supply your offer details, approved answers, and examples of your voice. Together we decide what runs on its own and what needs a person.",
   },
   {
-    title: "You hand the work over",
-    body: "Your Business Manager gets it done, checks it and keeps it running.",
+    title: "They run it and bring you the decisions",
+    body: "Your AI Operations Manager runs the AI tools, reviews the output, and keeps the work moving — bringing you only the decisions that need your input.",
   },
 ];
 
 const TAKES_ON = [
   {
-    title: "Content and video",
-    body: "Record once. We edit, caption and post it.",
+    title: "Lead follow-up",
+    body: "Respond to inquiries, check in on open quotes, and bring conversations back to your team when they need a person.",
   },
-  { title: "Paid ads", body: "Meta and Google ads built, watched and adjusted." },
   {
-    title: "Website and SEO",
-    body: "Pages built, and set up to be found on Google and in AI assistant answers.",
+    title: "Client onboarding",
+    body: "Send access, collect intake details, and prepare a brief before the first appointment.",
   },
-  { title: "Email and funnels", body: "Newsletters, follow-ups and landing pages." },
-  { title: "Design", body: "Graphics, PDFs and slide decks in your brand." },
   {
-    title: "YouTube and LinkedIn",
-    body: "Titles, thumbnails and posting, handled.",
+    title: "Marketing automation",
+    body: "Connect your forms, CRM, calendar, and email so the next step happens when a customer takes action.",
   },
-  { title: "Sales follow-up", body: "New leads answered and chased up on time." },
   {
-    title: "Back-office jobs",
-    body: "The processes you'd otherwise hire a VA for, set up to run on their own.",
+    title: "Fresh creative each week",
+    body: "Produce new spokesperson videos, posts, and promotional emails as your offers change.",
   },
-];
-
-const TOOLS = [
-  "ActiveCampaign",
-  "Keap",
-  "Kajabi",
-  "WordPress",
-  "HubSpot",
-  "Mailchimp",
-  "Stripe",
-  "Calendly",
-  "Webflow",
-  "Kit",
+  {
+    title: "Follow-up email updates",
+    body: "Keep sales sequences current with the next offer, price, or timing change.",
+  },
+  {
+    title: "Campaign reporting",
+    body: "See inquiries, bookings, and sales together so you know where people stop moving forward.",
+  },
 ];
 
 const FAQS = [
   {
-    q: "What is a Business Manager?",
-    a: "A Business Manager is a person on our team who takes responsibility for your marketing, sales and admin work. Think of an online business manager, backed by our AI tools and more than a decade of doing this work.",
+    q: "What is an AI Operations Manager?",
+    a: "A person on our team who owns an ongoing part of your marketing or operations. They run the AI tools, manage production, review the output, and keep the work moving as your offers change.",
+  },
+  {
+    q: "How is this different from an AI Work Sprint?",
+    a: "A Sprint finishes one project with a defined deliverable. An Operations Manager owns recurring work week to week — producing creative, following up with leads, onboarding customers, and reporting on results.",
   },
   {
     q: "Do I need to know anything about AI?",
-    a: "No. You talk to your Business Manager and they handle the rest.",
+    a: "No. You talk to your Operations Manager and they handle the rest, bringing you only the decisions that need your input.",
   },
   {
-    q: "How is this different from a virtual assistant?",
-    a: "A virtual assistant completes the tasks you hand them. Your Business Manager owns the result, uses our AI tools to move faster, and has our whole team behind them.",
+    q: "How much does it cost?",
+    a: "A monthly retainer, scoped and priced before we start. We agree on the ongoing work and the monthly price together.",
   },
   {
-    q: "What goes into the first-month plan?",
-    a: "A short list of what we'll take on first. We agree on it with you and write it down before any work starts.",
+    q: "Can I start with a Sprint?",
+    a: "Yes. Many owners start with an AI Work Sprint to get a launch ready, then move to an Operations Manager to keep the work running.",
   },
   {
-    q: "How much does a Business Manager cost?",
-    a: "$2,500 USD a month, billed monthly. That's $577 USD a week. If we don't deliver the first-month plan, you don't pay for that month.",
-  },
-  {
-    q: "Can I move to the Automation Lab later?",
-    a: "Yes. Many owners start with a Business Manager and move to the Automation Lab once they want to run things themselves.",
-  },
-  {
-    q: "Will my Business Manager run my inbox?",
-    a: "Usually not. Most owners keep their inbox personal. Your Business Manager takes on the work around it: content, ads, your website, funnels and back-office jobs. If you want an AI assistant handling email, we set that up with you in the Automation Lab.",
-  },
-  {
-    q: "I'm already a client. Does my plan change?",
-    a: "No. Your current plan stays as it is. We'll let you know later if you'd like the option to move.",
+    q: "What if I want to run it myself?",
+    a: "Explore AI Work Sprints, where we build it and hand it to your team with a walkthrough.",
   },
 ];
 
@@ -128,34 +111,34 @@ function Hero() {
       <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h1 className="text-[clamp(2.9rem,6vw,5.2rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-foreground">
-            Tell{" "}
+            Give an operator responsibility for an{" "}
             <span className="relative inline-block">
-              one person
+              ongoing part
               <Scribble variant="circle" />
             </span>{" "}
-            what you need. It{" "}
+            of your{" "}
             <span className="relative inline-block">
-              gets done.
+              business.
               <Scribble />
             </span>
           </h1>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Your Business Manager is a real person on our team. They use our AI tools to get your
-            work done quickly and check that it's right. One person to call when you need something,
-            and one person accountable when it matters.
+            An AI Operations Manager runs the work that keeps coming back — producing creative,
+            following up with leads, onboarding customers, and reporting on results. You bring the
+            decisions that need your input.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={CALENDLY_URL}
               className="rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-brand-foreground transition-opacity hover:opacity-90"
             >
-              Talk to us about a Business Manager
+              Talk about an Operations Manager
             </a>
             <a
-              href={`${SITE_ORIGIN}/automation-lab`}
+              href={`${SITE_ORIGIN}/ai-work-sprints`}
               className="px-3 py-3.5 font-semibold text-foreground underline underline-offset-4"
             >
-              Compare with the Automation Lab
+              Compare with AI Work Sprints
             </a>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
@@ -163,10 +146,10 @@ function Hero() {
               <span className="font-semibold text-foreground">Nothing</span> to learn
             </li>
             <li>
-              Starts with a <span className="font-semibold text-foreground">written plan</span>
+              Starts with a <span className="font-semibold text-foreground">written scope</span>
             </li>
             <li>
-              Don't pay if we <span className="font-semibold text-foreground">miss it</span>
+              Don’t pay if we <span className="font-semibold text-foreground">miss it</span>
             </li>
           </ul>
         </div>
@@ -183,16 +166,18 @@ function PriceCard() {
       <span className="w-fit rounded-full bg-background/15 px-3.5 py-1.5 text-xs font-semibold">
         Prices in USD
       </span>
-      <p className="mt-8 flex flex-wrap items-baseline gap-x-3 font-extrabold leading-none">
-        <span className="text-[clamp(3.5rem,6vw,5rem)] tracking-[-0.03em]">$577</span>
-        <span className="text-xl font-bold">a week</span>
+      <p className="mt-8 text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold leading-none tracking-[-0.03em]">
+        Monthly retainer agreed in advance
       </p>
-      <p className="mt-5 text-lg leading-relaxed opacity-90">Billed monthly at $2,500 USD.</p>
+      <p className="mt-5 text-lg leading-relaxed opacity-90">
+        We agree the scope of the ongoing work and a monthly price before we start. No surprise
+        invoices.
+      </p>
       <a
         href={CALENDLY_URL}
         className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
       >
-        Talk to us about a Business Manager
+        Talk about an Operations Manager
       </a>
       <p className="mt-4 text-center text-sm opacity-80">
         A short call to see if it fits. No pressure to sign up.
@@ -216,8 +201,9 @@ function Recognise() {
         ))}
       </div>
       <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        You know AI could take work off your plate. You just don't want to become the person who
-        runs it. That's what we're for: our people, our setup.
+        You know AI could take work off your plate. You just don’t want to become the person who
+        runs it. That’s what an Operations Manager is for: our operator, our setup, running the work
+        week to week.
       </p>
     </section>
   );
@@ -245,11 +231,11 @@ function HowItWorks() {
 function TakesOn() {
   return (
     <section className={SECTION}>
-      <h2 className={`${H2} max-w-3xl`}>What your Business Manager takes on.</h2>
+      <h2 className={`${H2} max-w-3xl`}>What your Operations Manager takes on.</h2>
       <p className="mt-4 max-w-xl text-muted-foreground">
-        The jobs you'd otherwise hand to an agency, a freelancer or a VA.
+        The recurring jobs you’d otherwise hand to an agency, a freelancer, or a VA.
       </p>
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {TAKES_ON.map((c) => (
           <div key={c.title} className="rounded-2xl bg-cream p-6">
             <h3 className="font-bold text-foreground">{c.title}</h3>
@@ -258,7 +244,7 @@ function TakesOn() {
         ))}
       </div>
       <p className="mt-8 max-w-2xl text-muted-foreground">
-        Something else? Ask on the call. If we can take it on, we'll tell you. If we can't, we'll
+        Something else? Ask on the call. If we can take it on, we’ll tell you. If we can’t, we’ll
         tell you that too.
       </p>
     </section>
@@ -275,14 +261,14 @@ function WhyPerson() {
             AI is fast. It still needs someone in charge.
           </h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Someone has to brief it, check what it produces and fix it when it's wrong. On your own,
-            that someone is you. With a Business Manager, it's them.
+            Someone has to brief it, check what it produces, and fix it when it’s wrong. On your
+            own, that someone is you. With an Operations Manager, it’s them.
           </p>
         </div>
         <div className="rounded-[28px] bg-cream p-9">
-          <h3 className="text-2xl font-bold text-foreground">They don't start from scratch.</h3>
+          <h3 className="text-2xl font-bold text-foreground">They don’t start from scratch.</h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Your Business Manager uses the same tools and methods we teach in the Automation Lab,
+            Your Operations Manager uses the same tools and frameworks we build in AI Work Sprints,
             built on years of work for small businesses.
           </p>
         </div>
@@ -296,8 +282,8 @@ function Promise() {
     <section className="mx-auto max-w-[1200px] px-6 pb-24">
       <div className="rounded-[28px] border-l-[6px] border-brand bg-cream px-8 py-14 md:px-16">
         <h2 className="max-w-3xl text-[clamp(1.75rem,3.5vw,2.75rem)] font-extrabold leading-tight tracking-[-0.02em] text-foreground">
-          Our promise: we agree a first-month plan with you. If we don't deliver it, you don't pay
-          for that month.
+          Our promise: we agree the scope of the ongoing work with you. If we don’t deliver it, you
+          don’t pay for that month.
         </h2>
       </div>
     </section>
@@ -311,33 +297,11 @@ function TeamPhoto() {
       <figure className="mt-12 overflow-hidden rounded-[32px] bg-cream">
         <img
           src={TEAM_PHOTO_URL}
-          alt="The Automation Agency team on a video call"
+          alt="The team behind the AI Operations Manager service"
           loading="lazy"
           className="h-auto w-full object-cover"
         />
       </figure>
-    </section>
-  );
-}
-
-function Tools() {
-  return (
-    <section className={SECTION}>
-      <h2 className={H2}>Works with the tools you already use.</h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">
-        We've worked across dozens of platforms since 2014, and we're a certified ActiveCampaign
-        consultant.
-      </p>
-      <ul className="mt-10 flex flex-wrap gap-3">
-        {TOOLS.map((t) => (
-          <li
-            key={t}
-            className="rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold text-muted-foreground"
-          >
-            {t}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -371,18 +335,18 @@ function FinalCta() {
     <section className="mx-auto max-w-[1200px] px-6 pb-24">
       <div className="rounded-[32px] bg-ink px-8 py-16 text-primary-foreground md:px-16">
         <h2 className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
-          Tell us what you want off your plate.
+          Tell us what you need owned every week.
         </h2>
         <p className="mt-5 max-w-xl text-lg opacity-80">
-          Book a call. If a Business Manager is the right fit, we'll agree your first-month plan
-          together.
+          Book a call. If an Operations Manager is the right fit, we’ll agree the scope of the
+          ongoing work together.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-6">
           <a
             href={CALENDLY_URL}
             className="rounded-full bg-brand px-7 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
           >
-            Talk to us about a Business Manager
+            Talk about an Operations Manager
           </a>
           <a href={`${SITE_ORIGIN}/pricing`} className="font-semibold underline underline-offset-4">
             See pricing
@@ -393,10 +357,10 @@ function FinalCta() {
   );
 }
 
-function BusinessManagerStickyBar() {
+function OperationsManagerStickyBar() {
   return (
     <div className="fixed bottom-5 left-1/2 z-40 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 rounded-full bg-ink px-5 py-3 text-sm text-primary-foreground shadow-xl">
-      <span className="font-medium">$577 USD a week</span>
+      <span className="font-medium">We run it for you</span>
       <a
         href={CALENDLY_URL}
         className="rounded-full bg-brand px-4 py-1.5 font-semibold text-brand-foreground"
@@ -407,7 +371,7 @@ function BusinessManagerStickyBar() {
   );
 }
 
-function BusinessManagerPage() {
+function AiOperationsManagerPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -419,12 +383,11 @@ function BusinessManagerPage() {
         <WhyPerson />
         <Promise />
         <TeamPhoto />
-        <Tools />
         <Faq />
         <FinalCta />
       </main>
       <SiteFooter />
-      <BusinessManagerStickyBar />
+      <OperationsManagerStickyBar />
     </div>
   );
 }

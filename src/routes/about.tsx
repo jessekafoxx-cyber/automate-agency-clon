@@ -40,7 +40,10 @@ const TIMELINE = [
   },
   { year: "2018", text: "Alvin, our first AI assistant, starts routing tasks." },
   { year: "2023", text: "We launch AI copywriting for clients." },
-  { year: "2026", text: "We open the Automation Lab to teach owners to run their own AI." },
+  {
+    year: "2026",
+    text: "We launch AI Work Sprints and the AI Operations Manager to put AI to work on launches and the work that follows.",
+  },
 ];
 
 const ROLES = [
@@ -194,8 +197,8 @@ function AboutPage() {
               Two ways to work with us.
             </h2>
             <p className="mt-5 max-w-xl text-lg opacity-80">
-              Learn to run your own AI in the Automation Lab, or have a Business Manager run it for
-              you.
+              Bring us a project to finish with AI Work Sprints, or have an AI Operations Manager
+              run it for you every week.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <a

@@ -7,8 +7,8 @@ const COLUMNS: Col[] = [
   {
     heading: "Work with us",
     links: [
-      { label: "Automation Lab", href: `${SITE_ORIGIN}/automation-lab` },
-      { label: "Business Manager", href: `${SITE_ORIGIN}/business-manager` },
+      { label: "AI Work Sprints", href: `${SITE_ORIGIN}/ai-work-sprints` },
+      { label: "AI Operations Manager", href: `${SITE_ORIGIN}/ai-operations-manager` },
       { label: "Pricing", href: `${SITE_ORIGIN}/pricing` },
       { label: "Book a call", href: CALENDLY_URL },
     ],

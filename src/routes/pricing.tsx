@@ -7,7 +7,7 @@ import { CARD, EYEBROW, H2, SECTION } from "@/components/workshop/styles";
 
 const TITLE = "Pricing | Automation Agency";
 const DESCRIPTION =
-  "USD pricing for the Automation Lab and the Business Manager. Learn to run your own AI, or have our team run it for you.";
+  "Two ways to work with us: AI Work Sprints for a project you want finished, and an AI Operations Manager for ongoing work. Plus the $97 USD workshop.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -32,55 +32,55 @@ const AVATARS = [
   { src: IMG.matt, alt: "Matt Knight" },
 ];
 
-const LAB_INCLUDES = [
-  "One live group call a week for six weeks",
-  "A new AI employee set up with you on each call",
-  "A weekly call after that to add more, built around your business",
-  "Clear updates on which AI changes matter to you",
+const SPRINT_INCLUDES = [
+  "A defined deliverable, timeline, and price agreed before work starts",
+  "Built with AI, then tested with a real use case before handoff",
+  "A walkthrough so your team can run it with the next offer",
+  "A reusable AI skill where the project calls for one",
 ];
 
-const LAB_SETUP = [
-  "An assistant for your inbox and calendar",
-  "A writer for your posts and emails",
-  "A video editor",
-  "A media buyer for your ads",
-  "An analyst for your numbers",
-];
-
-const BM_INCLUDES = [
-  "One named person on our team, working in your business",
-  "Our AI tools used for every task, checked before it reaches you",
-  "A first-month plan agreed with you in writing",
-  "Ongoing upkeep, so the work keeps running",
+const OM_INCLUDES = [
+  "One operator on our team owning an ongoing part of your business",
+  "AI tools run, reviewed, and kept current as your offers change",
+  "Weekly production of creative, follow-ups, and onboarding",
+  "Reporting that brings leads, bookings, and sales into one view",
 ];
 
 const COMPARE = [
-  { label: "Who runs it", lab: "You, with an expert beside you", bm: "A person on our team" },
+  {
+    label: "Who runs it",
+    sprint: "We build it. Your team runs it.",
+    om: "We build it and run it for you.",
+  },
   {
     label: "Your time",
-    lab: "A weekly call and some hands-on work",
-    bm: "Briefing your Business Manager",
+    sprint: "Brief us on the project.",
+    om: "Bring the decisions that need your input.",
   },
-  { label: "What you learn", lab: "How to run your own AI", bm: "Nothing new required" },
+  {
+    label: "Best for",
+    sprint: "One project with a finish line.",
+    om: "Work that keeps coming back.",
+  },
   {
     label: "Price",
-    lab: "$335 USD a week for six weeks, then $250 USD",
-    bm: "$577 USD a week, billed at $2,500 USD a month",
+    sprint: "Scoped per project, agreed before work begins.",
+    om: "A monthly retainer, agreed in advance.",
   },
 ];
 
 const FAQS = [
   {
-    q: "Do I need to know anything about AI?",
-    a: "Not for a Business Manager. For the Automation Lab, you only need to have tried a tool like ChatGPT.",
+    q: "How is pricing decided?",
+    a: "It depends on the job, the tools involved, and who will manage it. We agree on the scope and price before any work begins — for a Sprint or for an Operations Manager.",
   },
   {
-    q: "Can I move from one plan to the other?",
-    a: "Yes. Start in the Lab and hand it over if you'd rather not run it. Or start with a Business Manager and move to the Lab when you're ready.",
+    q: "Can I move between the two?",
+    a: "Yes. Start with an AI Work Sprint to get a launch ready, then move to an AI Operations Manager to keep the work running. Or move the other way when you’re ready to run it yourself.",
   },
   {
-    q: "Does my plan change if I'm already a client?",
-    a: "No. Your current plan stays as it is. Later on, we'll give you the option to move to one of these.",
+    q: "Does my plan change if I’m already a client?",
+    a: "No. Your current plan stays as it is. Later on, we’ll give you the option to move to one of these.",
   },
 ];
 
@@ -93,16 +93,16 @@ function PricingPage() {
           <div className="grid items-center gap-12 md:grid-cols-[1.05fr_1fr]">
             <div>
               <h1 className="text-[clamp(2.9rem,6.4vw,5.6rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-foreground">
-                Clear prices for{" "}
+                Clear pricing for{" "}
                 <span className="relative inline-block">
                   two ways
                   <Scribble />
                 </span>{" "}
-                to run your AI.
+                to work with us.
               </h1>
               <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-                Learn to run it yourself with our help, or pay a person on our team to run it for
-                you. Every price on this page is in US dollars.
+                Bring us a project to finish, or give an operator an ongoing part of your business.
+                Every price on this page is in US dollars.
               </p>
               <div className="mt-8 flex items-center gap-4">
                 <div className="flex -space-x-2">
@@ -117,7 +117,7 @@ function PricingPage() {
                   ))}
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-foreground">1,000+ owners</span> since 2014 ·
+                  <span className="font-semibold text-foreground">1,000+ owners</span> since 2019 ·
                   4.5 on Trustpilot
                 </p>
               </div>
@@ -125,8 +125,8 @@ function PricingPage() {
             <div className="rounded-[28px] bg-cream p-8">
               <p className={EYEBROW}>Pick the one that fits</p>
               <p className="mt-4 text-2xl font-bold text-foreground">
-                Want to own your AI? Choose the Lab. Want it done for you? Choose the Business
-                Manager.
+                Want a project finished? Choose AI Work Sprints. Want it run for you every week?
+                Choose the AI Operations Manager.
               </p>
               <a
                 href="#ways"
@@ -142,76 +142,72 @@ function PricingPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="flex flex-col rounded-[28px] bg-brand p-9 text-brand-foreground">
               <span className="w-fit rounded-full bg-background/20 px-3.5 py-1.5 text-xs font-semibold">
-                Our pick for most owners
+                We build it for you
               </span>
               <p className="mt-8 text-sm font-semibold uppercase tracking-wider opacity-90">
-                We teach you to run it
+                One project, one finish line
               </p>
               <h2 className="mt-2 text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold leading-none tracking-[-0.03em]">
-                Automation Lab
+                AI Work Sprints
               </h2>
-              <p className="mt-8 text-2xl font-bold">$335 USD a week for six weeks</p>
-              <p className="mt-1 text-sm opacity-90">Then $250 USD a week. Cancel anytime.</p>
+              <p className="mt-8 text-2xl font-bold">Pricing agreed before work begins</p>
+              <p className="mt-1 text-sm opacity-90">
+                We scope the deliverable, timeline, and price together, then start.
+              </p>
               <h3 className="mt-8 text-sm font-bold uppercase tracking-wider opacity-90">
-                What's included
+                What’s included
               </h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed opacity-95">
-                {LAB_INCLUDES.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-              <h3 className="mt-8 text-sm font-bold uppercase tracking-wider opacity-90">
-                Some of what we set up with you
-              </h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed opacity-95">
-                {LAB_SETUP.map((i) => (
+                {SPRINT_INCLUDES.map((i) => (
                   <li key={i}>{i}</li>
                 ))}
               </ul>
               <div className="mt-auto pt-10">
                 <p className="rounded-2xl bg-background/15 p-5 text-sm leading-relaxed">
-                  <span className="font-bold">Our promise.</span> Come to the calls and do the work
-                  for two weeks. If it isn't useful, we give your money back.
+                  <span className="font-bold">Our promise.</span> We agree the deliverable and price
+                  before work starts. You know what you’re paying for and when it’s due.
                 </p>
                 <a
-                  href={`${SITE_ORIGIN}/automation-lab`}
+                  href={`${SITE_ORIGIN}/ai-work-sprints`}
                   className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-ink px-6 py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  More about the Automation Lab
+                  More about AI Work Sprints
                 </a>
               </div>
             </div>
 
             <div className="flex flex-col rounded-[28px] bg-ink p-9 text-primary-foreground">
               <span className="w-fit rounded-full bg-background/15 px-3.5 py-1.5 text-xs font-semibold">
-                Done for you
+                We run it for you
               </span>
               <p className="mt-8 text-sm font-semibold uppercase tracking-wider opacity-80">
-                We run it for you
+                Ongoing work, owned every week
               </p>
               <h2 className="mt-2 text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold leading-none tracking-[-0.03em]">
-                Business Manager
+                AI Operations Manager
               </h2>
-              <p className="mt-8 text-2xl font-bold">$577 USD a week</p>
-              <p className="mt-1 text-sm opacity-80">Billed monthly at $2,500 USD.</p>
+              <p className="mt-8 text-2xl font-bold">Monthly retainer agreed in advance</p>
+              <p className="mt-1 text-sm opacity-80">
+                We agree the scope of the ongoing work and a monthly price before we start.
+              </p>
               <h3 className="mt-8 text-sm font-bold uppercase tracking-wider opacity-80">
-                What's included
+                What’s included
               </h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed opacity-90">
-                {BM_INCLUDES.map((i) => (
+                {OM_INCLUDES.map((i) => (
                   <li key={i}>{i}</li>
                 ))}
               </ul>
               <div className="mt-auto pt-10">
                 <p className="rounded-2xl bg-background/10 p-5 text-sm leading-relaxed">
-                  <span className="font-bold">Our promise.</span> We agree a first-month plan with
-                  you. If we don't deliver it, you don't pay for that month.
+                  <span className="font-bold">Our promise.</span> We agree the scope of the ongoing
+                  work with you. If we don’t deliver it, you don’t pay for that month.
                 </p>
                 <a
-                  href={`${SITE_ORIGIN}/business-manager`}
+                  href={`${SITE_ORIGIN}/ai-operations-manager`}
                   className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
                 >
-                  More about the Business Manager
+                  More about the AI Operations Manager
                 </a>
               </div>
             </div>
@@ -229,18 +225,36 @@ function PricingPage() {
                 <p className="bg-cream p-6 font-bold text-foreground">{row.label}</p>
                 <p className="p-6 text-muted-foreground">
                   <span className="mb-1 block text-xs font-semibold uppercase tracking-wider md:hidden">
-                    Automation Lab
+                    AI Work Sprints
                   </span>
-                  {row.lab}
+                  {row.sprint}
                 </p>
                 <p className="p-6 text-muted-foreground">
                   <span className="mb-1 block text-xs font-semibold uppercase tracking-wider md:hidden">
-                    Business Manager
+                    AI Operations Manager
                   </span>
-                  {row.bm}
+                  {row.om}
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className={SECTION}>
+          <p className={EYEBROW}>Start small</p>
+          <h2 className={`${H2} mt-4`}>Not ready for either? Try the workshop.</h2>
+          <div className="mt-8 max-w-xl rounded-[24px] border border-border bg-background p-8">
+            <p className="text-2xl font-bold text-foreground">$97 USD</p>
+            <p className="mt-2 leading-relaxed text-muted-foreground">
+              A live workshop to map one offer from first inquiry through delivery. A low-risk way
+              to see how we work before a Sprint or an Operations Manager.
+            </p>
+            <a
+              href={`${SITE_ORIGIN}/workshop`}
+              className="mt-6 inline-flex rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+            >
+              See the workshop
+            </a>
           </div>
         </section>
 
@@ -270,7 +284,7 @@ function PricingPage() {
             Not sure which one fits?
           </h2>
           <p className="mt-5 max-w-xl text-lg opacity-80">
-            Book a call. We'll ask what you want off your plate and tell you which way suits you.
+            Book a call. We’ll ask what you want off your plate and tell you which way suits you.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-6">
             <a

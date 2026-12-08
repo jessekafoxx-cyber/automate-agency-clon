@@ -194,6 +194,6 @@ export const FAQS = [
   },
   {
     q: "Is there a sales pitch at the end?",
-    a: "The three hours are spent installing. At the end we show the next step for people who want more handed over, which is the Automation Lab. Take it or leave it. What you install is yours and keeps working.",
+    a: "The three hours are spent installing. At the end we show the next step for people who want more handed over, which is AI Work Sprints. Take it or leave it. What you install is yours and keeps working.",
   },
 ];

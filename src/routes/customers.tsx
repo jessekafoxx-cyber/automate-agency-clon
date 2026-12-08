@@ -94,7 +94,7 @@ const GROUPS = [
   },
   {
     title: "Handing the work to our team",
-    body: "Owners who gave their marketing, admin and tech work to a Business Manager and our team.",
+    body: "Owners who gave their marketing, admin and tech work to an AI Operations Manager and our team.",
   },
 ];
 

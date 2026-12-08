@@ -69,11 +69,11 @@ export function Fit() {
           </ul>
           <div className="mt-auto space-y-3 pt-8 text-foreground">
             <p>
-              Already building with advanced AI systems? You're welcome to join, but the{" "}
-              <a href="/automation-lab" className="font-semibold underline underline-offset-4">
-                Automation Lab
+              Already building with advanced AI systems? You're welcome to join, but{" "}
+              <a href="/ai-work-sprints" className="font-semibold underline underline-offset-4">
+                AI Work Sprints
               </a>{" "}
-              is probably the better fit.
+              are probably the better fit.
             </p>
             <p>
               Want your AI team installed for you instead?{" "}
