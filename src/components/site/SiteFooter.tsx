@@ -89,7 +89,10 @@ export function SiteFooter() {
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    <a
+                      href={l.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
                       {l.label}
                     </a>
                   </li>
@@ -101,13 +104,19 @@ export function SiteFooter() {
         <div className="mt-14 flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
           <Logo />
           <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Automation Agency is an AI and marketing automation agency for small businesses, founded in 2014 by Carl
-            Taylor. Sydney, Australia.{" "}
-            <a href={`${SITE_ORIGIN}/privacy`} className="underline underline-offset-2 hover:text-foreground">
+            Automation Agency is an AI and marketing automation agency for small businesses, founded
+            in 2014 by Carl Taylor. Sydney, Australia.{" "}
+            <a
+              href={`${SITE_ORIGIN}/privacy`}
+              className="underline underline-offset-2 hover:text-foreground"
+            >
               Privacy
             </a>{" "}
             ·{" "}
-            <a href={`${SITE_ORIGIN}/terms-of-service`} className="underline underline-offset-2 hover:text-foreground">
+            <a
+              href={`${SITE_ORIGIN}/terms-of-service`}
+              className="underline underline-offset-2 hover:text-foreground"
+            >
               Terms
             </a>
           </p>
@@ -121,7 +130,10 @@ export function StickyBar() {
   return (
     <div className="fixed bottom-5 left-1/2 z-40 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 rounded-full bg-ink px-5 py-3 text-sm text-primary-foreground shadow-xl">
       <span className="font-medium">Two ways to work with us</span>
-      <a href="#ways" className="rounded-full bg-brand px-4 py-1.5 font-semibold text-brand-foreground">
+      <a
+        href="#ways"
+        className="rounded-full bg-brand px-4 py-1.5 font-semibold text-brand-foreground"
+      >
         See them
       </a>
     </div>

@@ -19,7 +19,14 @@ const BRIEF = [
   "Last week's leads followed up",
 ];
 
-const TRUSTED = ["Harv Eker", "Jairek Robbins", "David Jenyns", "Ari Meisel", "Howard Kingston", "Taki Moore"];
+const TRUSTED = [
+  "Harv Eker",
+  "Jairek Robbins",
+  "David Jenyns",
+  "Ari Meisel",
+  "Howard Kingston",
+  "Taki Moore",
+];
 
 export function HeroSection() {
   return (
@@ -39,8 +46,8 @@ export function HeroSection() {
             </span>
           </h1>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            We set up AI to do your marketing, sales and admin work. Learn to run it with our help, or have a
-            person on our team run it for you.
+            We set up AI to do your marketing, sales and admin work. Learn to run it with our help,
+            or have a person on our team run it for you.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -69,7 +76,8 @@ export function HeroSection() {
               ))}
             </div>
             <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">1,000+ owners</span> since 2014 · 4.5 on Trustpilot
+              <span className="font-semibold text-foreground">1,000+ owners</span> since 2014 · 4.5
+              on Trustpilot
             </p>
           </div>
         </div>
@@ -92,7 +100,10 @@ export function HeroSection() {
             </div>
             <ul className="space-y-2.5">
               {BRIEF.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-[13px] leading-snug text-foreground">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-[13px] leading-snug text-foreground"
+                >
                   <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-success text-[10px] font-bold text-primary-foreground">
                     ✓
                   </span>

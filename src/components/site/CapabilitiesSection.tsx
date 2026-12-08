@@ -16,7 +16,8 @@ export function CapabilitiesSection() {
         What your AI employees take on.
       </h2>
       <p className="mt-4 max-w-xl text-muted-foreground">
-        The work we did by hand for 12 years. Now AI does it, with a person making sure it&apos;s right.
+        The work we did by hand for 12 years. Now AI does it, with a person making sure it&apos;s
+        right.
       </p>
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CAPABILITIES.map((c) => (

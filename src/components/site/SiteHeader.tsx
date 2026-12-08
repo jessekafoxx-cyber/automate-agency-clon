@@ -30,9 +30,16 @@ export function SiteHeader() {
   return (
     <header className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-6">
       <Logo />
-      <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-medium text-foreground lg:flex">
+      <nav
+        aria-label="Main"
+        className="hidden items-center gap-6 text-sm font-medium text-foreground lg:flex"
+      >
         {NAV.map((item) => (
-          <a key={item.label} href={item.href} className="transition-colors hover:text-muted-foreground">
+          <a
+            key={item.label}
+            href={item.href}
+            className="transition-colors hover:text-muted-foreground"
+          >
             {item.label}
           </a>
         ))}
@@ -50,11 +57,18 @@ export function SiteHeader() {
           </summary>
           <div className="absolute right-0 top-12 z-50 flex w-56 flex-col rounded-2xl border border-border bg-background p-2 shadow-lg">
             {NAV.map((item) => (
-              <a key={item.label} href={item.href} className="rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">
+              <a
+                key={item.label}
+                href={item.href}
+                className="rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted"
+              >
                 {item.label}
               </a>
             ))}
-            <a href="https://portal.automationagency.com/" className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted">
+            <a
+              href="https://portal.automationagency.com/"
+              className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted"
+            >
               Client login
             </a>
           </div>

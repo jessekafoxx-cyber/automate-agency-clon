@@ -35,22 +35,28 @@ export function StorySection() {
           first.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Automation Agency is an AI and marketing automation agency for small businesses. We started in 2014, doing
-          marketing and tech tasks by hand for owners who had no time for them. So we know what good looks like, and
-          where AI needs a person watching.
+          Automation Agency is an AI and marketing automation agency for small businesses. We
+          started in 2014, doing marketing and tech tasks by hand for owners who had no time for
+          them. So we know what good looks like, and where AI needs a person watching.
         </p>
 
         <div className="mt-12 grid gap-8 border-b border-border pb-14 sm:grid-cols-3">
           <div>
-            <p className="text-5xl font-extrabold tracking-tight text-foreground md:text-6xl">2014</p>
+            <p className="text-5xl font-extrabold tracking-tight text-foreground md:text-6xl">
+              2014
+            </p>
             <p className="mt-2 text-muted-foreground">The year we started.</p>
           </div>
           <div>
-            <p className="text-5xl font-extrabold tracking-tight text-foreground md:text-6xl">750,000+</p>
+            <p className="text-5xl font-extrabold tracking-tight text-foreground md:text-6xl">
+              750,000+
+            </p>
             <p className="mt-2 text-muted-foreground">Tasks done.</p>
           </div>
           <div>
-            <p className="text-5xl font-extrabold tracking-tight text-foreground md:text-6xl">1,000+</p>
+            <p className="text-5xl font-extrabold tracking-tight text-foreground md:text-6xl">
+              1,000+
+            </p>
             <p className="mt-2 text-muted-foreground">Businesses served.</p>
           </div>
         </div>
@@ -64,15 +70,20 @@ export function StorySection() {
           />
           <div className="max-w-2xl">
             <blockquote className="text-2xl font-semibold leading-snug tracking-[-0.01em] text-foreground md:text-3xl">
-              &ldquo;We help business owners stay on top of the AI shift, without having to figure it all out on their
-              own.&rdquo;
+              &ldquo;We help business owners stay on top of the AI shift, without having to figure
+              it all out on their own.&rdquo;
             </blockquote>
-            <p className="mt-4 text-muted-foreground">Carl Taylor, founder. 25 years in business.</p>
+            <p className="mt-4 text-muted-foreground">
+              Carl Taylor, founder. 25 years in business.
+            </p>
             <div className="mt-5 flex flex-wrap gap-5 font-semibold text-foreground">
               <a href={`${SITE_ORIGIN}/about`} className="underline underline-offset-4">
                 Read our story
               </a>
-              <a href="https://www.youtube.com/@carltaylor" className="underline underline-offset-4">
+              <a
+                href="https://www.youtube.com/@carltaylor"
+                className="underline underline-offset-4"
+              >
                 Watch Carl on YouTube
               </a>
             </div>
@@ -90,11 +101,17 @@ export function StorySection() {
               key={n.title}
               href={n.href}
               className={`group rounded-3xl border p-8 transition-transform hover:-translate-y-1 ${
-                n.featured ? "border-brand bg-brand text-brand-foreground" : "border-border bg-background text-foreground"
+                n.featured
+                  ? "border-brand bg-brand text-brand-foreground"
+                  : "border-border bg-background text-foreground"
               }`}
             >
               <h3 className="text-xl font-bold">{n.title}</h3>
-              <p className={`mt-3 leading-relaxed ${n.featured ? "opacity-95" : "text-muted-foreground"}`}>{n.body}</p>
+              <p
+                className={`mt-3 leading-relaxed ${n.featured ? "opacity-95" : "text-muted-foreground"}`}
+              >
+                {n.body}
+              </p>
             </a>
           ))}
         </div>

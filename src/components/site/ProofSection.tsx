@@ -39,17 +39,28 @@ export function ProofSection() {
             </span>
           </div>
           <blockquote className="mt-10 text-[clamp(1.6rem,3vw,2.5rem)] font-semibold leading-snug tracking-[-0.02em] text-foreground">
-            &ldquo;I made it responsible for the ads. It took responsibility for it. Some days we&apos;re getting 25
-            leads.&rdquo;
+            &ldquo;I made it responsible for the ads. It took responsibility for it. Some days
+            we&apos;re getting 25 leads.&rdquo;
           </blockquote>
           <div className="mt-8 flex items-center gap-4">
-            <img src={IMG.alex} alt="Alex Ryan Coulson" loading="lazy" className="h-12 w-12 rounded-full object-cover" />
+            <img
+              src={IMG.alex}
+              alt="Alex Ryan Coulson"
+              loading="lazy"
+              className="h-12 w-12 rounded-full object-cover"
+            />
             <div>
               <p className="font-semibold text-foreground">Alex Ryan Coulson</p>
-              <p className="text-sm text-muted-foreground">Amazon business coach, on his AI media buyer</p>
+              <p className="text-sm text-muted-foreground">
+                Amazon business coach, on his AI media buyer
+              </p>
             </div>
           </div>
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Choose a client story">
+          <div
+            className="mt-8 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Choose a client story"
+          >
             {CHIPS.map((name) => (
               <button
                 key={name}
@@ -68,7 +79,9 @@ export function ProofSection() {
           </div>
         </div>
 
-        <h3 className="mt-20 text-2xl font-bold tracking-tight text-foreground">Watch owners tell it.</h3>
+        <h3 className="mt-20 text-2xl font-bold tracking-tight text-foreground">
+          Watch owners tell it.
+        </h3>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {VIDEOS.map((v) => (
             <a
@@ -90,7 +103,10 @@ export function ProofSection() {
             </a>
           ))}
         </div>
-        <a href={`${SITE_ORIGIN}/customers`} className="mt-8 inline-block font-semibold text-foreground underline underline-offset-4">
+        <a
+          href={`${SITE_ORIGIN}/customers`}
+          className="mt-8 inline-block font-semibold text-foreground underline underline-offset-4"
+        >
           See all the client stories
         </a>
       </div>

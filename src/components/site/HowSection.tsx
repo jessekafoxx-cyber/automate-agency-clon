@@ -25,8 +25,8 @@ export function HowSection() {
         How it works.
       </h2>
       <p className="mt-4 max-w-xl text-muted-foreground">
-        AI can do this work now. The hard part is setting it up so it knows your business and you can trust what
-        comes back. That part is our job.
+        AI can do this work now. The hard part is setting it up so it knows your business and you
+        can trust what comes back. That part is our job.
       </p>
       <div className="mt-12 grid gap-5 md:grid-cols-3">
         {STEPS.map((s) => (

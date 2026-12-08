@@ -45,14 +45,20 @@ export function FaqSection() {
             <details key={f.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-foreground [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="text-2xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                <span
+                  className="text-2xl leading-none transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
                   +
                 </span>
               </summary>
               <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
                 {f.a}{" "}
                 {f.link ? (
-                  <a href={f.link.href} className="font-semibold text-foreground underline underline-offset-4">
+                  <a
+                    href={f.link.href}
+                    className="font-semibold text-foreground underline underline-offset-4"
+                  >
                     {f.link.label}
                   </a>
                 ) : null}

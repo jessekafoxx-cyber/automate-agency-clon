@@ -1,15 +1,17 @@
 import { Scribble } from "./Scribble";
 
 const QUOTES_ROW_1 = [
-  { text: "\"It all has to pass through me.\"", tone: "light" },
-  { text: "\"There's kind of stuff everywhere.\"", tone: "dark" },
+  { text: '"It all has to pass through me."', tone: "light" },
+  { text: '"There\'s kind of stuff everywhere."', tone: "dark" },
 ];
-const QUOTES_ROW_2 = [{ text: "\"I just got dragged back in.\"", tone: "light" }];
+const QUOTES_ROW_2 = [{ text: '"I just got dragged back in."', tone: "light" }];
 const QUOTES_ROW_3 = [
-  { text: "\"I've paid three or four different people for video editing.\"", tone: "light" },
+  { text: '"I\'ve paid three or four different people for video editing."', tone: "light" },
 ];
-const QUOTES_ROW_4 = [{ text: "\"I don't have time off.\"", tone: "dark" }];
-const QUOTES_ROW_5 = [{ text: "\"All things web and automation makes my head hurt.\"", tone: "light" }];
+const QUOTES_ROW_4 = [{ text: '"I don\'t have time off."', tone: "dark" }];
+const QUOTES_ROW_5 = [
+  { text: '"All things web and automation makes my head hurt."', tone: "light" },
+];
 
 const ALL_ROWS = [QUOTES_ROW_1, QUOTES_ROW_2, QUOTES_ROW_3, QUOTES_ROW_4, QUOTES_ROW_5];
 
@@ -55,8 +57,8 @@ export function ObjectionsSection() {
           ))}
         </div>
         <p className="mt-8 max-w-xl text-muted-foreground">
-          Owners say these to us every week. AI can take a lot of it off you now. Setting it up so you can trust it is
-          our job.
+          Owners say these to us every week. AI can take a lot of it off you now. Setting it up so
+          you can trust it is our job.
         </p>
       </section>
 
@@ -72,7 +74,9 @@ export function ObjectionsSection() {
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             <div className="rounded-3xl bg-background p-8">
               <h3 className="text-2xl font-bold text-foreground">Monday now</h3>
-              <p className="mt-2 text-muted-foreground">You open the laptop and it all lands at once.</p>
+              <p className="mt-2 text-muted-foreground">
+                You open the laptop and it all lands at once.
+              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {MONDAY_NOTES.map((n) => (
                   <span
@@ -86,16 +90,24 @@ export function ObjectionsSection() {
             </div>
             <div className="rounded-3xl border border-border bg-background p-8">
               <h3 className="text-2xl font-bold text-foreground">Monday with AI doing the work</h3>
-              <p className="mt-2 text-muted-foreground">A short briefing is waiting. A few things need your eye.</p>
+              <p className="mt-2 text-muted-foreground">
+                A short briefing is waiting. A few things need your eye.
+              </p>
               <ul className="mt-8 space-y-4">
                 {MONDAY_DONE.map((item) => (
                   <li key={item} className="flex items-center gap-3 text-foreground">
-                    <span className="h-3.5 w-3.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
+                    <span
+                      className="h-3.5 w-3.5 shrink-0 rounded-full bg-success"
+                      aria-hidden="true"
+                    />
                     {item}
                   </li>
                 ))}
                 <li className="flex items-center gap-3 text-foreground">
-                  <span className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-foreground" aria-hidden="true" />
+                  <span
+                    className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-foreground"
+                    aria-hidden="true"
+                  />
                   Two things for you to decide
                 </li>
               </ul>

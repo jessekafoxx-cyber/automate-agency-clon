@@ -79,10 +79,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Automation Agency | AI Marketing & Sales Automation" },
-      { name: "description", content: "Automation Agency sets up AI to run your marketing, sales and admin work. Learn to run it yourself or have our team run it for you." },
+      {
+        name: "description",
+        content:
+          "Automation Agency sets up AI to run your marketing, sales and admin work. Learn to run it yourself or have our team run it for you.",
+      },
       { name: "author", content: "Automation Agency" },
       { property: "og:title", content: "Automation Agency | AI Marketing & Sales Automation" },
-      { property: "og:description", content: "Set up AI to do your marketing, sales and admin work. Learn to run it, or have a person on our team run it for you." },
+      {
+        property: "og:description",
+        content:
+          "Set up AI to do your marketing, sales and admin work. Learn to run it, or have a person on our team run it for you.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
