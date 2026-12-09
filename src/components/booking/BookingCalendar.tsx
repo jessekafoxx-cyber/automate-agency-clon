@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   addMonths,
   eachDayOfInterval,
@@ -18,13 +17,23 @@ import { isBookableDay } from "@/lib/booking";
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 type BookingCalendarProps = {
+  month: Date;
+  onMonthChange: (month: Date) => void;
   selected: Date | null;
   onSelect: (date: Date) => void;
+  availableDays: Set<string>;
+  loading: boolean;
 };
 
-export function BookingCalendar({ selected, onSelect }: BookingCalendarProps) {
+export function BookingCalendar({
+  month,
+  onMonthChange,
+  selected,
+  onSelect,
+  availableDays,
+  loading,
+}: BookingCalendarProps) {
   const today = startOfDay(new Date());
-  const [month, setMonth] = useState(() => startOfMonth(today));
 
   const days = eachDayOfInterval({
     start: startOfWeek(month, { weekStartsOn: 1 }),
@@ -47,7 +56,7 @@ export function BookingCalendar({ selected, onSelect }: BookingCalendarProps) {
             type="button"
             aria-label="Previous month"
             disabled={!canGoBack}
-            onClick={() => setMonth(addMonths(month, -1))}
+            onClick={() => onMonthChange(addMonths(month, -1))}
             className="taffy-secondary h-9 w-9 p-0 disabled:pointer-events-none disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -55,7 +64,7 @@ export function BookingCalendar({ selected, onSelect }: BookingCalendarProps) {
           <button
             type="button"
             aria-label="Next month"
-            onClick={() => setMonth(addMonths(month, 1))}
+            onClick={() => onMonthChange(addMonths(month, 1))}
             className="taffy-secondary h-9 w-9 p-0"
           >
             <ChevronRight className="h-4 w-4" />
@@ -78,7 +87,8 @@ export function BookingCalendar({ selected, onSelect }: BookingCalendarProps) {
           }
 
           const past = isBefore(day, today);
-          const disabled = past || !isBookableDay(day);
+          const open = availableDays.has(format(day, "yyyy-MM-dd"));
+          const disabled = past || !isBookableDay(day) || !open;
           const isSelected = selected !== null && isSameDay(day, selected);
           const isToday = isSameDay(day, today);
 
@@ -110,7 +120,7 @@ export function BookingCalendar({ selected, onSelect }: BookingCalendarProps) {
       </div>
 
       <p className="mt-5 text-xs text-muted-foreground">
-        Weekdays only. Pick a day to see open times.
+        {loading ? "Checking availability…" : "Pick an open day to see times."}
       </p>
     </div>
   );

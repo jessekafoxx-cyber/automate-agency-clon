@@ -1,24 +1,17 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { format } from "date-fns";
+import { endOfMonth, format, startOfMonth } from "date-fns";
 import { ArrowLeft, Check } from "lucide-react";
 import { BookingCalendar } from "./BookingCalendar";
-import { BOOKING_SLOTS, INTERESTS, TEAM_SIZES, submitBooking } from "@/lib/booking";
+import { INTERESTS, TEAM_SIZES, fetchFreeSlots, getTimezone, submitBooking } from "@/lib/booking";
+import type { BookingFormValues, SlotsByDay } from "@/lib/booking";
 
 type Step = 1 | 2 | 3;
 
-type FormState = {
-  name: string;
-  email: string;
-  website: string;
-  interest: string;
-  teamSize: string;
-  notes: string;
-};
-
-const EMPTY_FORM: FormState = {
+const EMPTY_FORM: BookingFormValues = {
   name: "",
   email: "",
+  phone: "",
   website: "",
   interest: "",
   teamSize: "",
@@ -30,15 +23,50 @@ const inputClass =
 
 const labelClass = "flex flex-col gap-1.5 text-xs font-medium text-muted-foreground";
 
+const dayKey = (date: Date) => format(date, "yyyy-MM-dd");
+
+const formatSlot = (iso: string) => format(new Date(iso), "h:mm a");
+
 export function BookingFlow() {
   const [step, setStep] = useState<Step>(1);
+  const [month, setMonth] = useState(() => startOfMonth(new Date()));
+  const [slotsByDay, setSlotsByDay] = useState<SlotsByDay>({});
+  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [slotsError, setSlotsError] = useState(false);
   const [date, setDate] = useState<Date | null>(null);
   const [time, setTime] = useState<string | null>(null);
-  const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [form, setForm] = useState<BookingFormValues>(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+
+  const availableDays = useMemo(() => new Set(Object.keys(slotsByDay)), [slotsByDay]);
+
+  // Load open slots for the visible month whenever the calendar moves.
+  useEffect(() => {
+    let cancelled = false;
+    setLoadingSlots(true);
+    setSlotsError(false);
+
+    fetchFreeSlots(startOfMonth(month).getTime(), endOfMonth(month).getTime())
+      .then((result) => {
+        if (!cancelled) setSlotsByDay(result);
+      })
+      .catch(() => {
+        if (!cancelled) setSlotsError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingSlots(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [month]);
+
+  const daySlots = date ? (slotsByDay[dayKey(date)] ?? []) : [];
 
   const setField =
-    (key: keyof FormState) =>
+    (key: keyof BookingFormValues) =>
     (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm((current) => ({ ...current, [key]: e.target.value }));
 
@@ -50,14 +78,23 @@ export function BookingFlow() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!date || !time) return;
+
     setSubmitting(true);
-    await submitBooking({
-      date: format(date, "yyyy-MM-dd"),
-      time,
-      ...form,
-    });
-    setSubmitting(false);
-    setStep(3);
+    setSubmitError(false);
+    try {
+      await submitBooking(form, time);
+      // Remove the booked slot locally so it can't be picked again this session.
+      const key = dayKey(date);
+      setSlotsByDay((prev) => ({
+        ...prev,
+        [key]: (prev[key] ?? []).filter((slot) => slot !== time),
+      }));
+      setStep(3);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -65,9 +102,11 @@ export function BookingFlow() {
     setDate(null);
     setTime(null);
     setForm(EMPTY_FORM);
+    setSubmitError(false);
   };
 
-  const selectedLabel = date && time ? `${format(date, "EEEE, MMMM d")} · ${time}` : null;
+  const selectedLabel =
+    date && time ? `${format(date, "EEEE, MMMM d")} · ${formatSlot(time)}` : null;
 
   return (
     <div className="rounded-[2rem] border border-border bg-card/80 p-6 shadow-[0_30px_80px_-30px_oklch(0.16_0.005_260/0.18),inset_0_1px_0_0_oklch(1_0_0/0.9)] backdrop-blur-xl md:p-10">
@@ -75,35 +114,65 @@ export function BookingFlow() {
 
       {step === 1 && (
         <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
-          <BookingCalendar selected={date} onSelect={handlePickDay} />
+          <BookingCalendar
+            month={month}
+            onMonthChange={(next) => {
+              setMonth(next);
+              setDate(null);
+              setTime(null);
+            }}
+            selected={date}
+            onSelect={handlePickDay}
+            availableDays={availableDays}
+            loading={loadingSlots}
+          />
 
           <div className="flex flex-col">
             <p className="text-sm font-semibold text-foreground">
               {date ? format(date, "EEEE, MMMM d") : "Select a day"}
             </p>
 
-            {date ? (
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
-                {BOOKING_SLOTS.map((slot) => {
-                  const isChosen = time === slot;
-                  return (
-                    <button
-                      key={slot}
-                      type="button"
-                      aria-pressed={isChosen}
-                      onClick={() => setTime(slot)}
-                      className={
-                        isChosen
-                          ? "taffy-cta px-4 py-2.5 text-sm"
-                          : "taffy-secondary px-4 py-2.5 text-sm"
-                      }
-                    >
-                      {slot}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
+            {slotsError && (
+              <p className="mt-4 text-sm text-destructive">
+                We couldn&apos;t load open times. Please refresh and try again.
+              </p>
+            )}
+
+            {!slotsError && date && daySlots.length > 0 && (
+              <>
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  {daySlots.map((slot) => {
+                    const isChosen = time === slot;
+                    return (
+                      <button
+                        key={slot}
+                        type="button"
+                        aria-pressed={isChosen}
+                        onClick={() => setTime(slot)}
+                        className={
+                          isChosen
+                            ? "taffy-cta px-4 py-2.5 text-sm"
+                            : "taffy-secondary px-4 py-2.5 text-sm"
+                        }
+                      >
+                        {formatSlot(slot)}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  Times shown in {getTimezone()}.
+                </p>
+              </>
+            )}
+
+            {!slotsError && date && daySlots.length === 0 && (
+              <p className="mt-4 text-sm text-muted-foreground">
+                No open times on this day. Try another date.
+              </p>
+            )}
+
+            {!slotsError && !date && (
               <p className="mt-4 text-sm text-muted-foreground">
                 Open times appear here once you pick a day.
               </p>
@@ -163,16 +232,29 @@ export function BookingFlow() {
             </label>
           </div>
 
-          <label className={labelClass}>
-            Website or sales page
-            <input
-              type="text"
-              value={form.website}
-              onChange={setField("website")}
-              placeholder="yourbusiness.com"
-              className={inputClass}
-            />
-          </label>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className={labelClass}>
+              Phone
+              <input
+                type="tel"
+                required
+                value={form.phone}
+                onChange={setField("phone")}
+                placeholder="(555) 123-4567"
+                className={inputClass}
+              />
+            </label>
+            <label className={labelClass}>
+              Website or sales page
+              <input
+                type="text"
+                value={form.website}
+                onChange={setField("website")}
+                placeholder="yourbusiness.com"
+                className={inputClass}
+              />
+            </label>
+          </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className={labelClass}>
@@ -193,11 +275,7 @@ export function BookingFlow() {
             </label>
             <label className={labelClass}>
               Team size
-              <select
-                value={form.teamSize}
-                onChange={setField("teamSize")}
-                className={inputClass}
-              >
+              <select value={form.teamSize} onChange={setField("teamSize")} className={inputClass}>
                 <option value="">Choose one</option>
                 {TEAM_SIZES.map((option) => (
                   <option key={option} value={option}>
@@ -218,6 +296,12 @@ export function BookingFlow() {
               className={`${inputClass} resize-none`}
             />
           </label>
+
+          {submitError && (
+            <p className="text-sm text-destructive">
+              That booking didn&apos;t go through. Please try again or pick another time.
+            </p>
+          )}
 
           <button
             type="submit"

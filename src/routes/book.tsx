@@ -93,8 +93,8 @@ function BookPage() {
 
             <figure className="rounded-[2rem] border border-border bg-peach/50 p-8">
               <blockquote className="text-lg leading-relaxed text-foreground">
-                “Every call is with me. You&apos;ll leave with a clear next step, even if that
-                means we&apos;re not the right fit.”
+                “Every call is with me. You&apos;ll leave with a clear next step, even if that means
+                we&apos;re not the right fit.”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
                 <img

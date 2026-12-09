@@ -1,12 +1,15 @@
-export const BOOKING_SLOTS = [
-  "9:00 AM",
-  "10:00 AM",
-  "11:00 AM",
-  "1:00 PM",
-  "2:00 PM",
-  "3:00 PM",
-  "4:00 PM",
-] as const;
+export const CALENDAR_ID = "0u2Mzi6NJL4NfteNbjEB";
+export const LOCATION_ID = "LHmMLBTTKCZVhTKmMjpJ";
+
+const BOOKING_API_URL = "https://backend.leadconnectorhq.com";
+const VIBE_API_URL = "https://backend.leadconnectorhq.com/vibe-ai";
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Registered custom field IDs for the booking questions. */
+const CUSTOM_FIELD_IDS = {
+  interest: "8TaHqvbDEhes7QOyQVi5",
+  teamSize: "832izCa9RxhPLxfCtygT",
+} as const;
 
 export const INTERESTS = [
   "AI Work Sprint",
@@ -17,16 +20,24 @@ export const INTERESTS = [
 
 export const TEAM_SIZES = ["Just me", "2–5 people", "6–20 people", "20+ people"] as const;
 
-export type BookingPayload = {
-  date: string;
-  time: string;
+export type BookingFormValues = {
   name: string;
   email: string;
+  phone: string;
   website: string;
   interest: string;
   teamSize: string;
   notes: string;
 };
+
+/** Map of "yyyy-MM-dd" to ISO slot strings returned by the calendar. */
+export type SlotsByDay = Record<string, string[]>;
+
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+export function getTimezone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
 
 /** Weekdays only. Weekends are never bookable. */
 export function isBookableDay(date: Date): boolean {
@@ -34,11 +45,65 @@ export function isBookableDay(date: Date): boolean {
   return day !== 0 && day !== 6;
 }
 
-/**
- * Placeholder until the calendar integration is connected.
- * Replace the body with the calendar booking call once it is wired up.
- */
-export async function submitBooking(payload: BookingPayload): Promise<void> {
-  void payload;
-  await new Promise((resolve) => setTimeout(resolve, 600));
+/** Fetches open slots between two epoch-ms timestamps, clamped to today and a 31-day window. */
+export async function fetchFreeSlots(startMs: number, endMs: number): Promise<SlotsByDay> {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const startDate = Math.max(startMs, today.getTime());
+  const endDate = Math.min(Math.max(endMs, startDate), startDate + 31 * DAY_MS);
+  if (endDate <= startDate) return {};
+
+  const params = new URLSearchParams({
+    startDate: String(startDate),
+    endDate: String(endDate),
+    timezone: getTimezone(),
+  });
+
+  const response = await fetch(`${BOOKING_API_URL}/calendars/${CALENDAR_ID}/free-slots?${params}`);
+  if (!response.ok) throw new Error("Failed to load availability");
+
+  const data = (await response.json()) as Record<string, { slots?: string[] } | undefined>;
+  const result: SlotsByDay = {};
+
+  for (const [day, value] of Object.entries(data)) {
+    if (DAY_KEY.test(day) && Array.isArray(value?.slots) && value.slots.length > 0) {
+      result[day] = value.slots;
+    }
+  }
+
+  return result;
+}
+
+/** Submits the booking with the chosen ISO slot and the visitor's details. */
+export async function submitBooking(values: BookingFormValues, selectedSlot: string) {
+  const [firstName = "", ...rest] = values.name.trim().split(/\s+/);
+  const lastName = rest.join(" ") || "-";
+
+  const customFields = [
+    { id: CUSTOM_FIELD_IDS.interest, field_value: values.interest },
+    { id: CUSTOM_FIELD_IDS.teamSize, field_value: values.teamSize },
+  ].filter((field) => field.field_value.length > 0);
+
+  const response = await fetch(`${VIBE_API_URL}/booking/submit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      locationId: LOCATION_ID,
+      calendarId: CALENDAR_ID,
+      firstName,
+      lastName,
+      email: values.email,
+      phone: values.phone,
+      website: values.website,
+      notes: values.notes,
+      selectedSlot,
+      selectedTimezone: getTimezone(),
+      sessionId: crypto.randomUUID(),
+      customFields,
+    }),
+  });
+
+  if (!response.ok) throw new Error("Booking submission failed");
+  return response.json();
 }
