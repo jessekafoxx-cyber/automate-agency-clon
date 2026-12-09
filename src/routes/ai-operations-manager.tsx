@@ -302,18 +302,22 @@ function FounderBio() {
         </figure>
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
           <p>
-            My background is in computer science, marketing, and business operations. Since 2019,
-            I've worked with agencies, ecommerce brands, coaching companies, and nonprofits in roles
-            ranging from advertising account management to fractional COO.
+            I've spent years working behind the scenes of agencies, coaching companies, and digital
+            businesses, helping founders figure out how to sell more of what they offer and deliver
+            it profitably.
           </p>
           <p>
-            I've managed creative teams, overseen digital product launches, supported advertising
-            campaigns generating millions in conversion value, and managed operations for
-            communities serving thousands of customers.
+            And honestly, I've become increasingly interested in how much of a business you can run
+            with one experienced operator and a small team of AI employees.
           </p>
           <p>
-            Today, I use AI to help business owners accomplish more of that work with fewer people,
-            shorter production timelines, and less day-to-day involvement from the founder.
+            I believe you should be able to build a profitable agency, launch new offers, and serve
+            more clients without every increase in revenue coming with another hire, another
+            meeting, or more demands on your time.
+          </p>
+          <p>
+            That's the kind of business I'm building for myself through Subtasks.ai, and it's the
+            kind of business I help my clients build and operate.
           </p>
           <p>
             <a
