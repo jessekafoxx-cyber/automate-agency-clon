@@ -120,6 +120,9 @@ function Hero() {
               <span className="font-semibold text-foreground">One</span> dedicated AI operator
             </li>
             <li>
+              A team of <span className="font-semibold text-foreground">AI specialists</span>
+            </li>
+            <li>
               A written <span className="font-semibold text-foreground">90-day</span> execution plan
             </li>
             <li>
