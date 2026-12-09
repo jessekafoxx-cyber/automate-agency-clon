@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiOperationsManagerRouteImport } from './routes/ai-operations-manager'
 import { Route as AiWorkSprintsRouteImport } from './routes/ai-work-sprints'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -43,6 +44,11 @@ const AiWorkSprintsRoute = AiWorkSprintsRouteImport.update({
 const BookRoute = BookRouteImport.update({
   id: '/book',
   path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomersRoute = CustomersRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/ai-operations-manager': typeof AiOperationsManagerRoute
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
+  '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/ai-operations-manager': typeof AiOperationsManagerRoute
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
+  '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/ai-operations-manager': typeof AiOperationsManagerRoute
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
+  '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/ai-operations-manager'
     | '/ai-work-sprints'
     | '/book'
+    | '/checkout'
     | '/customers'
     | '/portal'
     | '/pricing'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/ai-operations-manager'
     | '/ai-work-sprints'
     | '/book'
+    | '/checkout'
     | '/customers'
     | '/portal'
     | '/pricing'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/ai-operations-manager'
     | '/ai-work-sprints'
     | '/book'
+    | '/checkout'
     | '/customers'
     | '/portal'
     | '/pricing'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   AiOperationsManagerRoute: typeof AiOperationsManagerRoute
   AiWorkSprintsRoute: typeof AiWorkSprintsRoute
   BookRoute: typeof BookRoute
+  CheckoutRoute: typeof CheckoutRoute
   CustomersRoute: typeof CustomersRoute
   PortalRoute: typeof PortalRoute
   PricingRoute: typeof PricingRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/book'
       fullPath: '/book'
       preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/customers': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiOperationsManagerRoute: AiOperationsManagerRoute,
   AiWorkSprintsRoute: AiWorkSprintsRoute,
   BookRoute: BookRoute,
+  CheckoutRoute: CheckoutRoute,
   CustomersRoute: CustomersRoute,
   PortalRoute: PortalRoute,
   PricingRoute: PricingRoute,

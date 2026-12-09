@@ -2,7 +2,7 @@ export const WORKSHOP_TITLE = "AI Operations Workshop: Productize, Automate & Hi
 export const WORKSHOP_DESCRIPTION =
   "A hands-on workshop to map out a service you can sell repeatedly, identify where AI can take over the work, and hire Claude for its first job inside your business. $97 USD, with a 7-day refund.";
 
-export const BUY_ANCHOR = "#register";
+export const BUY_ANCHOR = "/checkout";
 
 export const PAIN_POINTS = [
   "I know what I'm good at. I need to turn it into something people can buy.",
