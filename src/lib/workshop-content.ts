@@ -88,9 +88,11 @@ export const TOOLS = [
   "HighLevel",
   "ClickUp",
   "Google Workspace",
-  "Make",
-  "Zapier",
-  "Kajabi",
+  "Replit",
+  "Base44",
+  "Higgsfield",
+  "Apify",
+  "Viktor",
 ];
 
 export const FAQS = [
