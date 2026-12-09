@@ -4,6 +4,8 @@ export const IMG = {
   logo: "https://vibe.filesafe.space/1796739051909256960/attachments/1fba6cd2-a24c-4d2c-9b70-03fbc974220b.png",
   founder:
     "https://vibe.filesafe.space/1796739051909256960/attachments/847f5064-4377-450e-80ed-639c4c69c6a7.jpg",
+  workshopMeeting:
+    "https://vibe.filesafe.space/1796739051909256960/attachments/fdac1536-68e6-4d80-a151-95f2f0b0a4be.jpg",
   david: `${BASE}80c55fde-1148-4d9d-97bc-079b862a8c76.jpg`,
   gianluca: `${BASE}8b6c6a23-3060-4a0b-b0c8-212564d67c14.jpg`,
   domonique: `${BASE}074d2cdc-9cf8-41cf-8f45-596f9a1ff1f9.jpg`,

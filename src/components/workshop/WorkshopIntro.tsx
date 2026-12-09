@@ -48,10 +48,10 @@ export function Hero() {
             style={{ animationDelay: "200ms" }}
           >
             <img
-              src={IMG.founder}
-              alt="Subtasks.ai founder"
+              src={IMG.workshopMeeting}
+              alt="AI Operations Workshop collaborative planning session"
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover object-top"
+              className="aspect-[4/5] w-full object-cover object-center"
             />
             <span className="absolute left-5 top-5 rounded-full bg-background/90 px-3 py-1 text-sm font-semibold text-foreground shadow-xs">
               AI Operations Workshop
