@@ -4,32 +4,32 @@ const OPEN_TASKS = [
   {
     label: "Edit that video from last week",
     rotate: "-rotate-1",
-    tone: "border-[#fde047]/40 bg-[#fde047]/15",
+    tone: "border-[#fde047]/70 bg-[#fde047]/85 text-[#1a1a1a]",
   },
   {
     label: "Post something on socials",
     rotate: "rotate-1",
-    tone: "border-[#fdba74]/40 bg-[#fdba74]/15",
+    tone: "border-[#fdba74]/70 bg-[#fdba74]/85 text-[#1a1a1a]",
   },
   {
     label: "Check the ads",
     rotate: "rotate-0",
-    tone: "border-[#7dd3fc]/40 bg-[#7dd3fc]/15",
+    tone: "border-[#7dd3fc]/70 bg-[#7dd3fc]/85 text-[#1a1a1a]",
   },
   {
     label: "Send the newsletter",
     rotate: "-rotate-1",
-    tone: "border-[#fdba74]/40 bg-[#fdba74]/15",
+    tone: "border-[#fdba74]/70 bg-[#fdba74]/85 text-[#1a1a1a]",
   },
   {
     label: "Fix the website on mobile",
     rotate: "rotate-1",
-    tone: "border-[#fde047]/40 bg-[#fde047]/15",
+    tone: "border-[#fde047]/70 bg-[#fde047]/85 text-[#1a1a1a]",
   },
   {
     label: "Follow up last week's leads",
     rotate: "-rotate-0.5",
-    tone: "border-[#7dd3fc]/40 bg-[#7dd3fc]/15",
+    tone: "border-[#7dd3fc]/70 bg-[#7dd3fc]/85 text-[#1a1a1a]",
   },
 ];
 
@@ -60,7 +60,7 @@ export function MondayComparison() {
             {OPEN_TASKS.map((task) => (
               <span
                 key={task.label}
-                className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold text-white shadow-[0_4px_20px_-6px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/10 backdrop-blur-md transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] ${task.rotate} ${task.tone}`}
+                className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold shadow-[0_4px_20px_-6px_rgba(0,0,0,0.45)] transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm ${task.rotate} ${task.tone}`}
               >
                 {task.label}
               </span>
