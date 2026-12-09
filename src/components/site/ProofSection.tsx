@@ -361,10 +361,10 @@ export function ProofSection() {
 
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
               <span className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-                {CASE_ECOMMERCE.metric}
+                {CASE_ECOMMERCE.metrics.value}
               </span>
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {CASE_ECOMMERCE.label}
+                {CASE_ECOMMERCE.metrics.label}
               </span>
             </div>
 
@@ -374,38 +374,38 @@ export function ProofSection() {
           </div>
 
           <div className="mt-8">
-            <AdPerformanceChart />
+            <EcommerceChart />
           </div>
         </div>
 
         {/* Card 2: Hook Testing (1 col) */}
         <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm ${TONE_BG[CASE_HOOKS.tone]}`}
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm ${TONE_BG[CASE_LAUNCH.tone]}`}
         >
           <div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
-                <span className="text-sky-500">🧪</span> {CASE_HOOKS.tag}
+                <span className="text-sky-500">🧪</span> {CASE_LAUNCH.tag}
               </span>
               <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-sky-800">
-                {CASE_HOOKS.badge}
+                {CASE_LAUNCH.badge}
               </span>
             </div>
 
             <div className="mt-5">
               <div className="text-3xl font-extrabold tracking-tight text-foreground">
-                {CASE_HOOKS.metric}
+                {CASE_LAUNCH.metrics.value}
               </div>
               <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {CASE_HOOKS.label}
+                {CASE_LAUNCH.metrics.label}
               </p>
             </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{CASE_HOOKS.body}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{CASE_LAUNCH.body}</p>
           </div>
 
           <div className="mt-5">
-            <HookTestWidget />
+            <HookTest />
           </div>
         </div>
 
@@ -425,10 +425,10 @@ export function ProofSection() {
 
             <div className="mt-5">
               <div className="text-3xl font-extrabold tracking-tight text-foreground">
-                {CASE_COMMUNITY.metric}
+                {CASE_COMMUNITY.metrics.value}
               </div>
               <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {CASE_COMMUNITY.label}
+                {CASE_COMMUNITY.metrics.label}
               </p>
             </div>
 
@@ -438,7 +438,7 @@ export function ProofSection() {
           </div>
 
           <div className="mt-5">
-            <QueueTriageWidget />
+            <CommunityQueue />
           </div>
         </div>
 
@@ -458,10 +458,10 @@ export function ProofSection() {
 
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
               <span className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-                {CASE_WORKFORCE.metric}
+                {CASE_WORKFORCE.metrics.value}
               </span>
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {CASE_WORKFORCE.label}
+                {CASE_WORKFORCE.metrics.label}
               </span>
             </div>
 
