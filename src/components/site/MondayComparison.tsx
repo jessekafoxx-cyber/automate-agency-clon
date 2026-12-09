@@ -13,7 +13,7 @@ export function MondayComparison() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {/* Left card: Monday now */}
-        <div className="flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.4)] backdrop-blur-md md:p-10">
+        <div className="flex flex-col justify-between rounded-[28px] border border-white/15 bg-white/[0.07] p-8 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl md:p-10">
           <div>
             <h3 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
               Monday now
