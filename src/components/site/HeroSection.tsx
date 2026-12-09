@@ -22,12 +22,12 @@ export function HeroSection() {
             className="taffy-rise text-[clamp(2.9rem,6.4vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-foreground"
             style={{ animationDelay: "80ms" }}
           >
-            Put AI to work on your next{" "}
+            Hand your business to a{" "}
             <span className={`relative inline-block ${ACCENT}`}>
-              launch
+              tiny AI crew
               <Scribble variant="circle" />
             </span>{" "}
-            and the work that follows.
+            and give it more capacity.
           </h1>
           <p
             className="taffy-rise mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground"
