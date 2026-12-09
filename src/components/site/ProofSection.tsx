@@ -69,6 +69,261 @@ const TONE_BG = {
   sky: "bg-gradient-to-br from-[oklch(0.97_0.03_230)] via-[oklch(0.985_0.01_230)] to-[oklch(0.96_0.025_250)] border-border",
 };
 
+function EcommerceChart() {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-border/60 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span className="text-xs font-bold text-foreground">ROAS & Conversion Value</span>
+        </div>
+        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+          4.8× average
+        </span>
+      </div>
+
+      <div className="mt-4 flex items-end justify-between">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+            Recorded value
+          </p>
+          <p className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            $2.9M
+          </p>
+        </div>
+        <div className="text-right">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/80 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+            ▲ +142% vs baseline
+          </span>
+          <p className="mt-1 text-[11px] text-muted-foreground">ad spend: $426K</p>
+        </div>
+      </div>
+
+      <div className="mt-4 h-24 w-full">
+        <svg
+          viewBox="0 0 400 100"
+          className="h-full w-full overflow-visible"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="oklch(0.72 0.17 150)" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="oklch(0.72 0.17 150)" stopOpacity="0.0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,85 C50,80 90,65 140,55 C190,45 230,50 280,30 C330,12 370,18 400,8 L400,100 L0,100 Z"
+            fill="url(#chartGrad)"
+          />
+          <path
+            d="M0,85 C50,80 90,65 140,55 C190,45 230,50 280,30 C330,12 370,18 400,8"
+            fill="none"
+            stroke="oklch(0.35 0.12 155)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <circle cx="400" cy="8" r="4.5" fill="oklch(0.35 0.12 155)" />
+        </svg>
+      </div>
+
+      <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
+        <span>Week 1 · Launch</span>
+        <span>Week 4 · Iteration</span>
+        <span>Week 8 · Scale</span>
+      </div>
+    </div>
+  );
+}
+
+function HookTest() {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-border/60 pb-3">
+        <div>
+          <p className="text-xs font-bold text-foreground">Hook test · 3 AI variants</p>
+          <p className="text-[11px] text-muted-foreground">Spend: $4,000 → Revenue: $22,000+</p>
+        </div>
+        <span className="font-serif text-xs italic text-muted-foreground">week 2 test</span>
+      </div>
+
+      <div className="mt-3 flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-50/50 p-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-xs font-bold text-white shadow-2xs">
+          A
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-semibold text-foreground">
+            “I let AI manage my Monday morning inbox for 30 days”
+          </p>
+          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200">
+            <div className="h-full w-[88%] rounded-full bg-emerald-600" />
+          </div>
+        </div>
+        <div className="text-right">
+          <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white uppercase">
+            winner
+          </span>
+          <p className="text-xs font-extrabold text-emerald-900">4.8% CTR</p>
+        </div>
+      </div>
+
+      <div className="mt-2 flex items-center gap-3 rounded-xl border border-border/50 bg-white/70 p-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 text-xs font-bold text-foreground">
+          B
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium text-foreground/80">
+            “Stop rewriting your launch emails every single time”
+          </p>
+          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/10">
+            <div className="h-full w-[58%] rounded-full bg-foreground/60" />
+          </div>
+        </div>
+        <p className="text-xs font-semibold text-muted-foreground">3.1% CTR</p>
+      </div>
+
+      <div className="mt-2 flex items-center gap-3 rounded-xl border border-border/50 bg-white/70 p-2.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 text-xs font-bold text-foreground">
+          C
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium text-foreground/80">
+            “The exact AI skill we use to brief our sales team”
+          </p>
+          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/10">
+            <div className="h-full w-[42%] rounded-full bg-foreground/40" />
+          </div>
+        </div>
+        <p className="text-xs font-semibold text-muted-foreground">2.2% CTR</p>
+      </div>
+    </div>
+  );
+}
+
+function CommunityQueue() {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-border/60 pb-3">
+        <div>
+          <p className="text-xs font-bold text-foreground">Community Operations Queue</p>
+          <p className="text-[11px] text-muted-foreground">3,000+ member education group</p>
+        </div>
+        <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
+          AI + Human triage
+        </span>
+      </div>
+
+      <div className="mt-3 space-y-2">
+        <div className="flex items-center justify-between rounded-xl bg-white/80 px-3 py-2 text-xs border border-border/40">
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-[11px] font-bold text-muted-foreground">09:15</span>
+            <span className="font-medium text-foreground">
+              New member access & welcome sequence
+            </span>
+          </div>
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Auto-routed
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl bg-white/80 px-3 py-2 text-xs border border-border/40">
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-[11px] font-bold text-muted-foreground">11:40</span>
+            <span className="font-medium text-foreground">
+              Billing exception & custom seat request
+            </span>
+          </div>
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+            Operator flagged
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl bg-white/80 px-3 py-2 text-xs border border-border/40">
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-[11px] font-bold text-muted-foreground">14:00</span>
+            <span className="font-medium text-foreground">
+              Weekly content drop & event reminders
+            </span>
+          </div>
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Delivered
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WorkforceScore() {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-border/60 pb-3">
+        <div>
+          <p className="text-xs font-bold text-foreground">Funder Participation Report</p>
+          <p className="text-[11px] text-muted-foreground">Workforce Development Initiative</p>
+        </div>
+        <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-900">
+          Live verification
+        </span>
+      </div>
+
+      <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+        <div className="rounded-xl border border-border/40 bg-white/90 p-3">
+          <p className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+            3,140
+          </p>
+          <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Registered
+          </p>
+        </div>
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-50/60 p-3">
+          <p className="text-2xl font-extrabold tracking-tight text-emerald-800 sm:text-3xl">84%</p>
+          <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+            Verified intake
+          </p>
+        </div>
+        <div className="rounded-xl border border-border/40 bg-white/90 p-3">
+          <p className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">100%</p>
+          <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Funder audited
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between rounded-lg bg-black/[0.03] px-3 py-1.5 text-[11px] text-muted-foreground">
+        <span>App: Custom React + SMS attendance check-in</span>
+        <span className="font-semibold text-emerald-700">Board approved ✓</span>
+      </div>
+    </div>
+  );
+}
+
+function CardHeader({ emoji, color, title }: { emoji: string; color: string; title: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className={`text-sm font-bold ${color}`}>{emoji}</span>
+      <h3 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">{title}</h3>
+    </div>
+  );
+}
+
+function Pills({ items }: { items: string[] }) {
+  return (
+    <div className="mt-6 flex flex-wrap gap-2">
+      {items.map((p) => (
+        <span
+          key={p}
+          className="rounded-full border border-black/5 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground/80 shadow-2xs"
+        >
+          {p}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function ProofSection() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 py-24">
@@ -88,356 +343,105 @@ export function ProofSection() {
         </p>
       </div>
 
-      {/* Taffy Bento 2-column large cards top + 2-column bottom */}
-      <div className="mt-14 grid gap-6 lg:grid-cols-2">
-        {/* Card 1: Large Ecommerce card with chart illustration */}
+      {/* Bento grid: asymmetric layout */}
+      <div className="mt-14 grid auto-rows-[minmax(0,1fr)] gap-6 lg:grid-cols-3">
+        {/* Card 1: Large featured Ecommerce — spans 2 cols & 2 rows */}
         <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 ${TONE_BG[CASE_ECOMMERCE.tone]}`}
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-2 lg:row-span-2 ${TONE_BG[CASE_ECOMMERCE.tone]}`}
         >
-          {/* Top visual graphic styled like Taffy bento */}
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-border/60 pb-3">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                <span className="text-xs font-bold text-foreground">ROAS & Conversion Value</span>
-              </div>
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                4.8× average
-              </span>
-            </div>
-
-            {/* Sparkline & metric view */}
-            <div className="mt-4 flex items-end justify-between">
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Recorded value
-                </p>
-                <p className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-                  $2.9M
-                </p>
-              </div>
-              <div className="text-right">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/80 px-2 py-0.5 text-xs font-semibold text-emerald-800">
-                  ▲ +142% vs baseline
-                </span>
-                <p className="mt-1 text-[11px] text-muted-foreground">ad spend: $426K</p>
-              </div>
-            </div>
-
-            {/* Simulated smooth SVG area chart */}
-            <div className="mt-4 h-24 w-full">
-              <svg
-                viewBox="0 0 400 100"
-                className="h-full w-full overflow-visible"
-                preserveAspectRatio="none"
-              >
-                <defs>
-                  <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="oklch(0.72 0.17 150)" stopOpacity="0.45" />
-                    <stop offset="100%" stopColor="oklch(0.72 0.17 150)" stopOpacity="0.0" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0,85 C50,80 90,65 140,55 C190,45 230,50 280,30 C330,12 370,18 400,8 L400,100 L0,100 Z"
-                  fill="url(#chartGrad)"
-                />
-                <path
-                  d="M0,85 C50,80 90,65 140,55 C190,45 230,50 280,30 C330,12 370,18 400,8"
-                  fill="none"
-                  stroke="oklch(0.35 0.12 155)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <circle cx="400" cy="8" r="4.5" fill="oklch(0.35 0.12 155)" />
-              </svg>
-            </div>
-
-            <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-              <span>Week 1 · Launch</span>
-              <span>Week 4 · Iteration</span>
-              <span>Week 8 · Scale</span>
-            </div>
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+              <span className="text-amber-500">⚡</span> {CASE_ECOMMERCE.tag}
+            </span>
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+              {CASE_ECOMMERCE.badge}
+            </span>
           </div>
 
-          {/* Text and badges */}
+          <div className="my-8 flex-1">
+            <EcommerceChart />
+          </div>
+
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-amber-600">⚡</span>
-              <h3 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-                {CASE_ECOMMERCE.title}
-              </h3>
-            </div>
+            <CardHeader emoji="⚡" color="text-amber-600" title={CASE_ECOMMERCE.title} />
             <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
               {CASE_ECOMMERCE.body}
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {CASE_ECOMMERCE.pills.map((p) => (
-                <span
-                  key={p}
-                  className="rounded-full border border-black/5 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground/80 shadow-2xs"
-                >
-                  {p}
-                </span>
-              ))}
-            </div>
+            <Pills items={CASE_ECOMMERCE.pills} />
           </div>
         </div>
 
-        {/* Card 2: Hook testing & UGC Ad variants */}
+        {/* Card 2: Hook test — spans 1 col, 1 row (top right) */}
         <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 ${TONE_BG[CASE_LAUNCH.tone]}`}
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 ${TONE_BG[CASE_LAUNCH.tone]}`}
         >
-          {/* Top visual: Hook test cards like Taffy creator & UGC ads mockup */}
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-border/60 pb-3">
-              <div>
-                <p className="text-xs font-bold text-foreground">Hook test · 3 AI variants</p>
-                <p className="text-[11px] text-muted-foreground">
-                  Spend: $4,000 → Revenue: $22,000+
-                </p>
-              </div>
-              <span className="font-serif text-xs italic text-muted-foreground">week 2 test</span>
-            </div>
-
-            {/* Variant 1 Winner */}
-            <div className="mt-3 flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-50/50 p-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-xs font-bold text-white shadow-2xs">
-                A
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-foreground">
-                  “I let AI manage my Monday morning inbox for 30 days”
-                </p>
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200">
-                  <div className="h-full w-[88%] rounded-full bg-emerald-600" />
-                </div>
-              </div>
-              <div className="text-right">
-                <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white uppercase">
-                  winner
-                </span>
-                <p className="text-xs font-extrabold text-emerald-900">4.8% CTR</p>
-              </div>
-            </div>
-
-            {/* Variant 2 */}
-            <div className="mt-2 flex items-center gap-3 rounded-xl border border-border/50 bg-white/70 p-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 text-xs font-bold text-foreground">
-                B
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-medium text-foreground/80">
-                  “Stop rewriting your launch emails every single time”
-                </p>
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/10">
-                  <div className="h-full w-[58%] rounded-full bg-foreground/60" />
-                </div>
-              </div>
-              <p className="text-xs font-semibold text-muted-foreground">3.1% CTR</p>
-            </div>
-
-            {/* Variant 3 */}
-            <div className="mt-2 flex items-center gap-3 rounded-xl border border-border/50 bg-white/70 p-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 text-xs font-bold text-foreground">
-                C
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-medium text-foreground/80">
-                  “The exact AI skill we use to brief our sales team”
-                </p>
-                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-black/10">
-                  <div className="h-full w-[42%] rounded-full bg-foreground/40" />
-                </div>
-              </div>
-              <p className="text-xs font-semibold text-muted-foreground">2.2% CTR</p>
-            </div>
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+              <span className="text-emerald-500">⚡</span> {CASE_LAUNCH.tag}
+            </span>
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+              {CASE_LAUNCH.badge}
+            </span>
           </div>
 
-          {/* Text and badges */}
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-emerald-600">⚡</span>
-              <h3 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-                {CASE_LAUNCH.title}
-              </h3>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {CASE_LAUNCH.body}
-            </p>
+          <div className="my-5 flex-1">
+            <HookTest />
+          </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {CASE_LAUNCH.pills.map((p) => (
-                <span
-                  key={p}
-                  className="rounded-full border border-black/5 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground/80 shadow-2xs"
-                >
-                  {p}
-                </span>
-              ))}
-            </div>
+          <div>
+            <CardHeader emoji="⚡" color="text-emerald-600" title={CASE_LAUNCH.title} />
+            <p className="mt-3 text-sm leading-relaxed text-foreground/75">{CASE_LAUNCH.body}</p>
           </div>
         </div>
 
-        {/* Card 3: Community Operations with Live Queue Mockup */}
+        {/* Card 3: Community queue — spans 1 col, 1 row (bottom right) */}
         <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 ${TONE_BG[CASE_COMMUNITY.tone]}`}
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 ${TONE_BG[CASE_COMMUNITY.tone]}`}
         >
-          {/* Top visual: Today's queue & automated triage */}
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-border/60 pb-3">
-              <div>
-                <p className="text-xs font-bold text-foreground">Community Operations Queue</p>
-                <p className="text-[11px] text-muted-foreground">3,000+ member education group</p>
-              </div>
-              <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
-                AI + Human triage
-              </span>
-            </div>
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+              <span className="text-purple-500">⚡</span> {CASE_COMMUNITY.tag}
+            </span>
+            <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
+              {CASE_COMMUNITY.badge}
+            </span>
+          </div>
 
-            <div className="mt-3 space-y-2">
-              <div className="flex items-center justify-between rounded-xl bg-white/80 px-3 py-2 text-xs border border-border/40">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-[11px] font-bold text-muted-foreground">
-                    09:15
-                  </span>
-                  <span className="font-medium text-foreground">
-                    New member access & welcome sequence
-                  </span>
-                </div>
-                <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  Auto-routed
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between rounded-xl bg-white/80 px-3 py-2 text-xs border border-border/40">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-[11px] font-bold text-muted-foreground">
-                    11:40
-                  </span>
-                  <span className="font-medium text-foreground">
-                    Billing exception & custom seat request
-                  </span>
-                </div>
-                <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                  Operator flagged
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between rounded-xl bg-white/80 px-3 py-2 text-xs border border-border/40">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-[11px] font-bold text-muted-foreground">
-                    14:00
-                  </span>
-                  <span className="font-medium text-foreground">
-                    Weekly content drop & event reminders
-                  </span>
-                </div>
-                <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  Delivered
-                </span>
-              </div>
-            </div>
+          <div className="my-5 flex-1">
+            <CommunityQueue />
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-purple-600">⚡</span>
-              <h3 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-                {CASE_COMMUNITY.title}
-              </h3>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {CASE_COMMUNITY.body}
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {CASE_COMMUNITY.pills.map((p) => (
-                <span
-                  key={p}
-                  className="rounded-full border border-black/5 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground/80 shadow-2xs"
-                >
-                  {p}
-                </span>
-              ))}
-            </div>
+            <CardHeader emoji="⚡" color="text-purple-600" title={CASE_COMMUNITY.title} />
+            <p className="mt-3 text-sm leading-relaxed text-foreground/75">{CASE_COMMUNITY.body}</p>
           </div>
         </div>
 
-        {/* Card 4: Workforce Development with Funder Reporting Score */}
+        {/* Card 4: Workforce — full-width banner spanning all 3 cols */}
         <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 ${TONE_BG[CASE_WORKFORCE.tone]}`}
+          className={`taffy-lift relative flex flex-col overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-3 ${TONE_BG[CASE_WORKFORCE.tone]}`}
         >
-          {/* Top visual: Funder report score & metrics widget */}
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-white/80 bg-white/85 p-5 shadow-sm backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-border/60 pb-3">
-              <div>
-                <p className="text-xs font-bold text-foreground">Funder Participation Report</p>
-                <p className="text-[11px] text-muted-foreground">
-                  Workforce Development Initiative
-                </p>
-              </div>
-              <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-900">
-                Live verification
-              </span>
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            {/* Left: visual */}
+            <div className="lg:col-span-7">
+              <WorkforceScore />
             </div>
 
-            <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-xl border border-border/40 bg-white/90 p-3">
-                <p className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                  3,140
-                </p>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Registered
-                </p>
-              </div>
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-50/60 p-3">
-                <p className="text-2xl font-extrabold tracking-tight text-emerald-800 sm:text-3xl">
-                  84%
-                </p>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
-                  Verified intake
-                </p>
-              </div>
-              <div className="rounded-xl border border-border/40 bg-white/90 p-3">
-                <p className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                  100%
-                </p>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Funder audited
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-3 flex items-center justify-between rounded-lg bg-black/[0.03] px-3 py-1.5 text-[11px] text-muted-foreground">
-              <span>App: Custom React + SMS attendance check-in</span>
-              <span className="font-semibold text-emerald-700">Board approved ✓</span>
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-sky-600">⚡</span>
-              <h3 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-                {CASE_WORKFORCE.title}
-              </h3>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {CASE_WORKFORCE.body}
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {CASE_WORKFORCE.pills.map((p) => (
-                <span
-                  key={p}
-                  className="rounded-full border border-black/5 bg-white/80 px-3 py-1 text-xs font-semibold text-foreground/80 shadow-2xs"
-                >
-                  {p}
+            {/* Right: text */}
+            <div className="lg:col-span-5">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+                  <span className="text-sky-500">⚡</span> {CASE_WORKFORCE.tag}
                 </span>
-              ))}
+                <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-900">
+                  {CASE_WORKFORCE.badge}
+                </span>
+              </div>
+              <CardHeader emoji="⚡" color="text-sky-600" title={CASE_WORKFORCE.title} />
+              <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
+                {CASE_WORKFORCE.body}
+              </p>
+              <Pills items={CASE_WORKFORCE.pills} />
             </div>
           </div>
         </div>
