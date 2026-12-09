@@ -408,7 +408,7 @@ function SprintStickyBar() {
 
 function AiWorkSprintsPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="taffy min-h-screen text-foreground">
       <SiteHeader />
       <main>
         <Hero />

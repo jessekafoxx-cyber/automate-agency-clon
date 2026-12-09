@@ -67,7 +67,7 @@ const BELIEFS = [
 
 function AboutPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="taffy min-h-screen text-foreground">
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-6 md:pt-10">

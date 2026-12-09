@@ -100,7 +100,7 @@ const GROUPS = [
 
 function CustomersPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="taffy min-h-screen text-foreground">
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pb-16 pt-6 md:pt-10">

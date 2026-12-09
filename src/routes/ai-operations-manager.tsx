@@ -373,7 +373,7 @@ function OperationsManagerStickyBar() {
 
 function AiOperationsManagerPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="taffy min-h-screen text-foreground">
       <SiteHeader />
       <main>
         <Hero />
