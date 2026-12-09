@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Loader2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Loader2 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import {
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/checkout")({
       { title: "Checkout · AI Operations Workshop · Subtasks" },
       {
         name: "description",
-        content: "Reserve your seat in the AI Operations Workshop. $97 USD with a 7-day refund.",
+        content: "Reserve your seat in the AI Operations Workshop for $97 USD.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -93,8 +93,7 @@ function CheckoutPage() {
               Reserve your <span className="font-serif font-normal italic text-sky">seat</span>
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {product?.name ?? "AI Operations Workshop"} · {PRICE_LABEL} · 7-day no-questions
-              refund.
+              {product?.name ?? "AI Operations Workshop"} · {PRICE_LABEL}
             </p>
           </div>
           <div className="taffy-rise rounded-[20px] border border-border bg-card px-6 py-4 text-right">
@@ -148,11 +147,6 @@ function CheckoutPage() {
             </ul>
           </div>
         </section>
-
-        <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-          <ShieldCheck className="h-4 w-4 text-foreground" />
-          Covered by a 7-day, no-questions refund.
-        </p>
 
         {status === "loading" && (
           <div className="mt-12 flex items-center gap-3 text-muted-foreground">
