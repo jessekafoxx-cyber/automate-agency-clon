@@ -59,9 +59,10 @@ function Column({ heading, items }: { heading: string; items: Item[] }) {
 export function CapabilitiesSection() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 py-24">
+      <span className="pill-label mb-6 flex w-fit">Where AI works</span>
       <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
         Choose where AI works{" "}
-        <span className="relative inline-block">
+        <span className="relative inline-block font-serif font-normal italic text-sky">
           on your business and in it.
           <Scribble />
         </span>

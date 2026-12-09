@@ -17,9 +17,7 @@ export function ProofSection() {
   return (
     <section className="bg-cream py-24">
       <div className="mx-auto max-w-[1200px] px-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-          See the work behind the results
-        </p>
+        <span className="pill-label flex w-fit">See the work behind the results</span>
         <h2 className="mt-4 max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
           More than 3,000 people registered. The organization could also show who participated.
         </h2>

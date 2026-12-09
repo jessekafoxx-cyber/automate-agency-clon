@@ -21,6 +21,7 @@ const STEPS = [
 export function HowSection() {
   return (
     <section id="how" className="mx-auto max-w-[1200px] px-6 py-24">
+      <span className="pill-label mb-6 flex w-fit">How it works</span>
       <MondayComparison />
 
       <h3 className="mt-20 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">

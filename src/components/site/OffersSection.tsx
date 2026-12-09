@@ -4,10 +4,11 @@ import { Scribble } from "./Scribble";
 export function OffersSection() {
   return (
     <section id="ways" className="mx-auto max-w-[1200px] scroll-mt-8 px-6 py-24">
+      <span className="pill-label mb-6 flex w-fit">Two ways to work with us</span>
       <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.75rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground">
         Two ways to get it working.
         <span className="block">
-          <span className="relative inline-block whitespace-nowrap">
+          <span className="relative inline-block whitespace-nowrap font-serif font-normal italic text-sky">
             You choose
             <Scribble />
           </span>{" "}
@@ -19,7 +20,7 @@ export function OffersSection() {
         {/* Left card: AI Work Sprints */}
         <div className="flex flex-col rounded-[28px] bg-brand p-8 text-brand-foreground md:p-10">
           <div>
-            <span className="inline-flex items-center rounded-full bg-[#fde047] px-3.5 py-1 text-xs font-bold text-zinc-900 shadow-xs">
+            <span className="inline-flex items-center rounded-full bg-background px-3.5 py-1 text-xs font-bold text-foreground shadow-xs">
               Done for you
             </span>
           </div>

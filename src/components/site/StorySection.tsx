@@ -30,9 +30,10 @@ export function StorySection() {
   return (
     <>
       <section className="mx-auto max-w-[1200px] px-6 py-24">
+        <span className="pill-label mb-6 flex w-fit">About us</span>
         <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
           We’ve been responsible for{" "}
-          <span className="relative inline-block">
+          <span className="relative inline-block font-serif font-normal italic text-sky">
             what happens after
             <Scribble />
           </span>{" "}

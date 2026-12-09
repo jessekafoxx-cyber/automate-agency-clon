@@ -27,6 +27,7 @@ export function FaqSection() {
   return (
     <>
       <section className="mx-auto max-w-[1200px] px-6 py-24">
+        <span className="pill-label mb-6 flex w-fit">FAQ</span>
         <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
           A few details before you get started.
         </h2>
@@ -49,7 +50,7 @@ export function FaqSection() {
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 pb-24">
-        <div className="rounded-[32px] bg-ink px-8 py-16 text-primary-foreground md:px-16">
+        <div className="glow-panel rounded-[32px] px-8 py-16 md:px-16">
           <h2 className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
             What’s the first job you want AI to take on?
           </h2>
@@ -60,7 +61,7 @@ export function FaqSection() {
           <div className="mt-9 flex flex-wrap items-center gap-6">
             <a
               href="#ways"
-              className="rounded-full bg-brand px-7 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+              className="rounded-full bg-background px-7 py-3.5 font-semibold text-foreground transition-opacity hover:opacity-90"
             >
               Explore AI Work Sprints
             </a>

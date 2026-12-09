@@ -10,6 +10,7 @@ export function ObjectionsSection() {
   return (
     <section className="bg-cream py-24">
       <div className="mx-auto max-w-[1200px] px-6">
+        <span className="pill-label mb-6 flex w-fit">Why it stalls</span>
         <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
           You know what needs to happen. It’s still on your list.
         </h2>

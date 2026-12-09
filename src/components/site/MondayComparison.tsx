@@ -5,7 +5,7 @@ export function MondayComparison() {
     <div className="w-full">
       <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.75rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground">
         Picture Monday morning with most of the list{" "}
-        <span className="relative inline-block whitespace-nowrap">
+        <span className="relative inline-block whitespace-nowrap font-serif font-normal italic text-sky">
           already done.
           <Scribble />
         </span>

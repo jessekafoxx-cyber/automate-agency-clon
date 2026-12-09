@@ -13,9 +13,12 @@ export function HeroSection() {
     <section className="mx-auto max-w-[1200px] px-6 pb-16 pt-6 md:pt-10">
       <div className="grid items-center gap-12 md:grid-cols-[1.05fr_1fr]">
         <div>
+          <span className="pill-label mb-8 flex w-fit">
+            AI Work Sprints · AI Operations Manager
+          </span>
           <h1 className="text-[clamp(2.9rem,6.4vw,5.6rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-foreground">
             Put AI to work on your next{" "}
-            <span className="relative inline-block">
+            <span className="relative inline-block font-serif font-normal italic text-sky">
               launch
               <Scribble variant="circle" />
             </span>{" "}
