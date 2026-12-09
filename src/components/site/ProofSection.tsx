@@ -344,82 +344,91 @@ export function ProofSection() {
       </div>
 
       {/* Bento grid: asymmetric layout */}
-      <div className="mt-14 grid auto-rows-[minmax(0,1fr)] gap-6 lg:grid-cols-3">
-        {/* Card 1: Large featured Ecommerce — spans 2 cols & 2 rows */}
-        <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-2 lg:row-span-2 ${TONE_BG[CASE_ECOMMERCE.tone]}`}
-        >
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
-              <span className="text-amber-500">⚡</span> {CASE_ECOMMERCE.tag}
-            </span>
-            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-              {CASE_ECOMMERCE.badge}
-            </span>
+      <div className="mt-14 space-y-6">
+        <div className="grid gap-6 lg:grid-cols-3">
+          {/* Card 1: Large featured Ecommerce — spans 2 cols & 2 rows */}
+          <div
+            className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-2 ${TONE_BG[CASE_ECOMMERCE.tone]}`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+                <span className="text-amber-500">⚡</span> {CASE_ECOMMERCE.tag}
+              </span>
+              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                {CASE_ECOMMERCE.badge}
+              </span>
+            </div>
+
+            <div className="my-8 flex-1">
+              <EcommerceChart />
+            </div>
+
+            <div>
+              <CardHeader emoji="⚡" color="text-amber-600" title={CASE_ECOMMERCE.title} />
+              <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
+                {CASE_ECOMMERCE.body}
+              </p>
+              <Pills items={CASE_ECOMMERCE.pills} />
+            </div>
           </div>
 
-          <div className="my-8 flex-1">
-            <EcommerceChart />
-          </div>
+          {/* Right column: stacked cards */}
+          <div className="flex flex-col gap-6">
+            {/* Card 2: Hook test */}
+            <div
+              className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 flex-1 ${TONE_BG[CASE_LAUNCH.tone]}`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+                  <span className="text-emerald-500">⚡</span> {CASE_LAUNCH.tag}
+                </span>
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                  {CASE_LAUNCH.badge}
+                </span>
+              </div>
 
-          <div>
-            <CardHeader emoji="⚡" color="text-amber-600" title={CASE_ECOMMERCE.title} />
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {CASE_ECOMMERCE.body}
-            </p>
-            <Pills items={CASE_ECOMMERCE.pills} />
-          </div>
-        </div>
+              <div className="my-5 flex-1">
+                <HookTest />
+              </div>
 
-        {/* Card 2: Hook test — spans 1 col, 1 row (top right) */}
-        <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 ${TONE_BG[CASE_LAUNCH.tone]}`}
-        >
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
-              <span className="text-emerald-500">⚡</span> {CASE_LAUNCH.tag}
-            </span>
-            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-              {CASE_LAUNCH.badge}
-            </span>
-          </div>
+              <div>
+                <CardHeader emoji="⚡" color="text-emerald-600" title={CASE_LAUNCH.title} />
+                <p className="mt-3 text-sm leading-relaxed text-foreground/75">
+                  {CASE_LAUNCH.body}
+                </p>
+              </div>
+            </div>
 
-          <div className="my-5 flex-1">
-            <HookTest />
-          </div>
+            {/* Card 3: Community queue — spans 1 col, 1 row (bottom right) */}
+            <div
+              className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 flex-1 ${TONE_BG[CASE_COMMUNITY.tone]}`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+                  <span className="text-purple-500">⚡</span> {CASE_COMMUNITY.tag}
+                </span>
+                <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
+                  {CASE_COMMUNITY.badge}
+                </span>
+              </div>
 
-          <div>
-            <CardHeader emoji="⚡" color="text-emerald-600" title={CASE_LAUNCH.title} />
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75">{CASE_LAUNCH.body}</p>
-          </div>
-        </div>
+              <div className="my-5 flex-1">
+                <CommunityQueue />
+              </div>
 
-        {/* Card 3: Community queue — spans 1 col, 1 row (bottom right) */}
-        <div
-          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 ${TONE_BG[CASE_COMMUNITY.tone]}`}
-        >
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
-              <span className="text-purple-500">⚡</span> {CASE_COMMUNITY.tag}
-            </span>
-            <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
-              {CASE_COMMUNITY.badge}
-            </span>
-          </div>
-
-          <div className="my-5 flex-1">
-            <CommunityQueue />
-          </div>
-
-          <div>
-            <CardHeader emoji="⚡" color="text-purple-600" title={CASE_COMMUNITY.title} />
-            <p className="mt-3 text-sm leading-relaxed text-foreground/75">{CASE_COMMUNITY.body}</p>
+              <div>
+                <CardHeader emoji="⚡" color="text-purple-600" title={CASE_COMMUNITY.title} />
+                <p className="mt-3 text-sm leading-relaxed text-foreground/75">
+                  {CASE_COMMUNITY.body}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Card 4: Workforce — full-width banner spanning all 3 cols */}
         <div
-          className={`taffy-lift relative flex flex-col overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-3 ${TONE_BG[CASE_WORKFORCE.tone]}`}
+          className={`taffy-lift relative flex flex-col overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 ${TONE_BG[CASE_WORKFORCE.tone]}`}
         >
           <div className="grid items-center gap-8 lg:grid-cols-12">
             {/* Left: visual */}
