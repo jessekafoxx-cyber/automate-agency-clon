@@ -307,6 +307,11 @@ function FounderBio() {
             it profitably.
           </p>
           <p>
+            I've managed creative teams, overseen digital product launches, supported advertising
+            campaigns generating millions in conversion value, and managed operations for
+            communities serving thousands of customers.
+          </p>
+          <p>
             And honestly, I've become increasingly interested in how much of a business you can run
             with one experienced operator and a small team of AI employees.
           </p>
@@ -318,6 +323,10 @@ function FounderBio() {
           <p>
             That's the kind of business I'm building for myself through Subtasks.ai, and it's the
             kind of business I help my clients build and operate.
+          </p>
+          <p>
+            Today, I use AI to help business owners accomplish more of that work with fewer people,
+            shorter production timelines, and less day-to-day involvement from the founder.
           </p>
           <p>
             <a
