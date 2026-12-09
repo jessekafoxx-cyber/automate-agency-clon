@@ -6,9 +6,9 @@ interface SystemPillar {
     label: string;
     sublabel?: string;
   };
-  metricNumber: string;
-  metricUnit: string;
-  title: string;
+  headline: string;
+  kicker: string;
+  runBy: string;
   description: string;
 }
 
@@ -16,50 +16,50 @@ const ON_BUSINESS_PILLARS: SystemPillar[] = [
   {
     chip: {
       type: "icons",
-      label: "Web & Pages",
+      label: "Agent · Web build",
       sublabel: "🌐 📄 ⚡",
     },
-    metricNumber: "5",
-    metricUnit: "days",
-    title: "to first sales page live",
+    headline: "Sales page system",
+    kicker: "built and live",
+    runBy: "Run by an AI agent",
     description:
-      "Web design & sales pages that give buyers a clear place to understand your offer, see your work, and book or buy.",
+      "A page that shows buyers your offer, your work, and a clear path to book or buy, built from your existing copy and approved answers.",
   },
   {
     chip: {
       type: "avatars",
-      label: "Spokesperson",
-      sublabel: "+3 weekly",
+      label: "Agent · Content",
+      sublabel: "Scripts approved",
     },
-    metricNumber: "3",
-    metricUnit: "scripts",
-    title: "approved each week",
+    headline: "Video pipeline",
+    kicker: "scripts to finished",
+    runBy: "Run by an AI agent",
     description:
-      "AI content creation turning your expertise or product demo into spokesperson ads, video clips, and promotional emails.",
+      "Your expertise or product demo turned into spokesperson videos, short clips, and promotional emails, ready for your approval.",
   },
   {
     chip: {
       type: "dark",
-      label: "▲ Launch Date",
+      label: "▲ Launch sync",
       sublabel: "All synced",
     },
-    metricNumber: "4",
-    metricUnit: "assets",
-    title: "synced around one launch",
+    headline: "Launch campaign kit",
+    kicker: "one date, every asset",
+    runBy: "Run by AI ops",
     description:
-      "Product and service launches connecting the landing page, creative assets, email sequences, and checkout for day one.",
+      "Landing page, creative, email sequence, and checkout prepared together around one launch date, so nothing ships out of step.",
   },
   {
     chip: {
       type: "live",
-      label: "● Live test",
+      label: "● Creative agent",
       sublabel: "Weekly",
     },
-    metricNumber: "12",
-    metricUnit: "angles",
-    title: "tested with real buyers",
+    headline: "Creative testing loop",
+    kicker: "angles from real buyers",
+    runBy: "Run by an AI agent",
     description:
-      "Creative testing that develops fresh angles from real customer questions and produces ad variations you can test.",
+      "Fresh hook angles drawn from real customer questions, produced as ad variations and tested against each other every week.",
   },
 ];
 
@@ -67,50 +67,50 @@ const IN_BUSINESS_PILLARS: SystemPillar[] = [
   {
     chip: {
       type: "live",
-      label: "● 24/7 routing",
-      sublabel: "Instant",
+      label: "● Follow-up agent",
+      sublabel: "Always on",
     },
-    metricNumber: "< 2",
-    metricUnit: "min",
-    title: "lead follow-up response",
+    headline: "Lead follow-up system",
+    kicker: "answered, then routed",
+    runBy: "Run by an AI agent",
     description:
-      "Respond to inquiries, check in on open quotes, and bring conversations back to your team when a person is needed.",
+      "Inquiries get an answer from your approved replies, open quotes get checked in on, and anything needing judgment goes to your team.",
   },
   {
     chip: {
       type: "avatars",
-      label: "Intake Brief",
+      label: "Onboarding agent",
       sublabel: "Per client",
     },
-    metricNumber: "1",
-    metricUnit: "brief",
-    title: "prepared before every call",
+    headline: "Client intake brief",
+    kicker: "ready before kickoff",
+    runBy: "Run by an AI agent",
     description:
-      "Send access links, collect intake forms, and give coaches or account managers a concise briefing before kickoff.",
+      "Access links sent, intake forms collected, and a one-page brief written for each coach or account manager before the first call.",
   },
   {
     chip: {
       type: "dark",
-      label: "▲ Stack Synced",
+      label: "▲ Ops automation",
       sublabel: "CRM + Stripe",
     },
-    metricNumber: "0",
-    metricUnit: "gaps",
-    title: "in marketing automation",
+    headline: "Marketing automation stack",
+    kicker: "forms, CRM, calendar, email",
+    runBy: "Run by AI ops",
     description:
-      "Connect your forms, CRM, calendar, and email so the next step happens the moment a customer takes action.",
+      "Your tools connected so the next step fires the moment a customer acts, with every handoff mapped and tested before launch.",
   },
   {
     chip: {
       type: "icons",
-      label: "Ops & Board",
+      label: "Ops · Reporting",
       sublabel: "📊 📈 🎯",
     },
-    metricNumber: "1",
-    metricUnit: "view",
-    title: "weekly campaign reporting",
+    headline: "Campaign reporting view",
+    kicker: "one weekly picture",
+    runBy: "Run by AI ops",
     description:
-      "See inquiries, bookings, and sales together in one clear view so you know exactly where people stop moving forward.",
+      "Inquiries, bookings, and sales in one clear view, so you can see exactly where people stop moving forward.",
   },
 ];
 
@@ -236,31 +236,29 @@ export function CapabilitiesSection() {
 
         {/* 4 Pillars with vertical dividers, matching the Taffy reference */}
         <div className="relative z-10 mt-14 grid grid-cols-1 divide-y divide-black/[0.06] sm:grid-cols-2 sm:divide-y-0 sm:gap-6 lg:grid-cols-4 lg:divide-x lg:divide-black/[0.06] lg:gap-0">
-          {pillars.map((pillar, idx) => (
+          {pillars.map((pillar) => (
             <div
-              key={pillar.title}
-              className={`flex flex-col items-center text-center p-6 sm:p-8 lg:px-7 ${
-                idx !== 0 ? "lg:border-l-0" : ""
-              }`}
+              key={pillar.headline}
+              className="flex flex-col items-center text-center p-6 sm:p-8 lg:px-7"
             >
-              {/* Floating chip above stat */}
+              {/* Floating chip above system name */}
               <div className="h-8 flex items-center justify-center">
                 <ChipBadge chip={pillar.chip} />
               </div>
 
-              {/* Big distinctive stat */}
-              <div className="mt-5 flex items-baseline justify-center gap-1.5">
-                <span className="text-[clamp(3rem,4.5vw,4.25rem)] font-extrabold leading-none tracking-[-0.04em] text-foreground">
-                  {pillar.metricNumber}
+              {/* System delivered */}
+              <div className="mt-5 flex flex-col items-center gap-1.5">
+                <span className="text-[clamp(1.75rem,2.6vw,2.4rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground">
+                  {pillar.headline}
                 </span>
-                <span className="font-serif text-2xl sm:text-3xl font-normal italic text-foreground/80">
-                  {pillar.metricUnit}
+                <span className="font-serif text-lg sm:text-xl font-normal italic text-foreground/80">
+                  {pillar.kicker}
                 </span>
               </div>
 
-              {/* Label */}
-              <p className="mt-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-muted-foreground">
-                {pillar.title}
+              {/* Who runs it */}
+              <p className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                {pillar.runBy}
               </p>
 
               {/* Description */}
