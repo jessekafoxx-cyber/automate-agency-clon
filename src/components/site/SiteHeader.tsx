@@ -9,7 +9,7 @@ const NAV = [
   { label: "About", to: "/about" },
 ] as const;
 
-export function Logo({ className = "h-22" }: { className?: string }) {
+export function Logo({ className = "h-25" }: { className?: string }) {
   return (
     <a href="/" aria-label="Subtasks.ai home" className="flex items-center gap-2.5">
       <img
