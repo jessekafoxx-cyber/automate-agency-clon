@@ -41,9 +41,6 @@ export function BookingFlow() {
 
   const availableDays = useMemo(() => new Set(Object.keys(slotsByDay)), [slotsByDay]);
 
-  // Times stay blurred until the visitor enters their name.
-  const unlocked = form.name.trim().length > 0;
-
   // Load open slots for the visible month whenever the calendar moves.
   useEffect(() => {
     let cancelled = false;
@@ -78,7 +75,14 @@ export function BookingFlow() {
     setTime(null);
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  // Step 1: collect details, then unlock the calendar.
+  const handleDetailsSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStep(2);
+  };
+
+  // Step 2: book the selected slot with the details already collected.
+  const handleBookingSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!date || !time) return;
 
@@ -86,7 +90,6 @@ export function BookingFlow() {
     setSubmitError(false);
     try {
       await submitBooking(form, time);
-      // Remove the booked slot locally so it can't be picked again this session.
       const key = dayKey(date);
       setSlotsByDay((prev) => ({
         ...prev,
@@ -115,60 +118,197 @@ export function BookingFlow() {
     <div className="rounded-[2rem] border border-border bg-card/80 p-6 shadow-[0_30px_80px_-30px_oklch(0.16_0.005_260/0.18),inset_0_1px_0_0_oklch(1_0_0/0.9)] backdrop-blur-xl md:p-10">
       <Stepper step={step} />
 
+      {/* STEP 1 — Details first, calendar blurred until submitted */}
       {step === 1 && (
-        <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
-          <BookingCalendar
-            month={month}
-            onMonthChange={(next) => {
-              setMonth(next);
-              setDate(null);
-              setTime(null);
-            }}
-            selected={date}
-            onSelect={handlePickDay}
-            availableDays={availableDays}
-            loading={loadingSlots}
-          />
+        <div className="grid gap-8 md:grid-cols-[1fr_1.1fr]">
+          <form onSubmit={handleDetailsSubmit} className="space-y-5">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+                Your <span className="font-serif font-normal italic">details</span>
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Tell us about your business first. Scheduling opens once you submit.
+              </p>
+            </div>
 
-          <div className="flex flex-col">
-            <p className="text-sm font-semibold text-foreground">
-              {date ? format(date, "EEEE, MMMM d") : "Select a day"}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className={labelClass}>
+                Name
+                <input
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={setField("name")}
+                  placeholder="Jamie Rivera"
+                  className={inputClass}
+                  autoComplete="name"
+                />
+              </label>
+              <label className={labelClass}>
+                Work email
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={setField("email")}
+                  placeholder="you@business.com"
+                  className={inputClass}
+                  autoComplete="email"
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className={labelClass}>
+                Phone
+                <input
+                  type="tel"
+                  required
+                  value={form.phone}
+                  onChange={setField("phone")}
+                  placeholder="(555) 123-4567"
+                  className={inputClass}
+                />
+              </label>
+              <label className={labelClass}>
+                Website or sales page
+                <input
+                  type="text"
+                  value={form.website}
+                  onChange={setField("website")}
+                  placeholder="yourbusiness.com"
+                  className={inputClass}
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className={labelClass}>
+                What are you interested in?
+                <select
+                  required
+                  value={form.interest}
+                  onChange={setField("interest")}
+                  className={inputClass}
+                >
+                  <option value="">Choose one</option>
+                  {INTERESTS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className={labelClass}>
+                Team size
+                <select
+                  value={form.teamSize}
+                  onChange={setField("teamSize")}
+                  className={inputClass}
+                >
+                  <option value="">Choose one</option>
+                  {TEAM_SIZES.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label className={labelClass}>
+              Anything we should know?
+              <textarea
+                rows={3}
+                value={form.notes}
+                onChange={setField("notes")}
+                placeholder="What you sell, what takes up your time, what you've tried so far…"
+                className={`${inputClass} resize-none`}
+              />
+            </label>
+
+            <button type="submit" className="taffy-cta w-full px-6 py-3.5 text-sm">
+              Continue to scheduling
+            </button>
+          </form>
+
+          {/* Blurred calendar preview — unlocks after the form above is submitted */}
+          <div className="relative">
+            <div className="pointer-events-none select-none blur-[7px]" aria-hidden>
+              <BookingCalendar
+                month={month}
+                onMonthChange={() => {}}
+                selected={null}
+                onSelect={() => {}}
+                availableDays={availableDays}
+                loading={loadingSlots}
+              />
+            </div>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-card/30 text-center backdrop-blur-[1px]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-muted-foreground">
+                <Lock className="h-5 w-5" />
+              </span>
+              <p className="max-w-[15rem] text-sm font-medium text-muted-foreground">
+                Submit your details to unlock open days and times.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* STEP 2 — Calendar unblurred, pick day + time, then book */}
+      {step === 2 && (
+        <form onSubmit={handleBookingSubmit} className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary px-4 py-3">
+            <p className="text-sm">
+              <span className="text-muted-foreground">Booking for:</span>{" "}
+              <span className="font-semibold text-foreground">{form.name}</span>{" "}
+              <span className="text-muted-foreground">· {form.email}</span>
             </p>
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Edit details
+            </button>
+          </div>
 
-            {slotsError && (
-              <p className="mt-4 text-sm text-destructive">
-                We couldn&apos;t load open times. Please refresh and try again.
+          <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
+            <BookingCalendar
+              month={month}
+              onMonthChange={(next) => {
+                setMonth(next);
+                setDate(null);
+                setTime(null);
+              }}
+              selected={date}
+              onSelect={handlePickDay}
+              availableDays={availableDays}
+              loading={loadingSlots}
+            />
+
+            <div className="flex flex-col">
+              <p className="text-sm font-semibold text-foreground">
+                {date ? format(date, "EEEE, MMMM d") : "Select a day"}
               </p>
-            )}
 
-            {!slotsError && !date && (
-              <p className="mt-4 text-sm text-muted-foreground">
-                Open times appear here once you pick a day.
-              </p>
-            )}
+              {slotsError && (
+                <p className="mt-4 text-sm text-destructive">
+                  We couldn&apos;t load open times. Please refresh and try again.
+                </p>
+              )}
 
-            {!slotsError && date && (
-              <>
-                {/* Name gate — times stay blurred until a name is entered. */}
-                <label className={`${labelClass} mt-4`}>
-                  Your name
-                  <input
-                    type="text"
-                    value={form.name}
-                    onChange={setField("name")}
-                    placeholder="Type your name to unlock times"
-                    className={inputClass}
-                    autoComplete="name"
-                  />
-                </label>
+              {!slotsError && !date && (
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Open times appear here once you pick a day.
+                </p>
+              )}
 
-                <div className="relative mt-5">
-                  <div
-                    className={`grid grid-cols-2 gap-2.5 transition-all duration-300 ${
-                      unlocked ? "" : "pointer-events-none select-none blur-[6px]"
-                    }`}
-                    aria-hidden={!unlocked}
-                  >
+              {!slotsError && date && (
+                <div className="mt-5">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {daySlots.length > 0 ? (
                       daySlots.map((slot) => {
                         const isChosen = time === slot;
@@ -177,7 +317,6 @@ export function BookingFlow() {
                             key={slot}
                             type="button"
                             aria-pressed={isChosen}
-                            disabled={!unlocked}
                             onClick={() => setTime(slot)}
                             className={
                               isChosen
@@ -196,144 +335,23 @@ export function BookingFlow() {
                     )}
                   </div>
 
-                  {!unlocked && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl bg-card/40 text-center backdrop-blur-[1px]">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-muted-foreground">
-                        <Lock className="h-4 w-4" />
-                      </span>
-                      <p className="max-w-[14rem] text-xs font-medium text-muted-foreground">
-                        Enter your name above to reveal open times.
-                      </p>
-                    </div>
+                  {daySlots.length > 0 && (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      Times shown in {getTimezone()}.
+                    </p>
                   )}
                 </div>
+              )}
 
-                {unlocked && daySlots.length > 0 && (
-                  <p className="mt-3 text-xs text-muted-foreground">
-                    Times shown in {getTimezone()}.
-                  </p>
-                )}
-              </>
-            )}
-
-            <button
-              type="button"
-              disabled={!date || !time}
-              onClick={() => setStep(2)}
-              className="taffy-cta mt-auto w-full px-6 py-3.5 text-sm disabled:pointer-events-none disabled:opacity-40"
-            >
-              Continue
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === 2 && (
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary px-4 py-3">
-            <p className="text-sm">
-              <span className="text-muted-foreground">Your call:</span>{" "}
-              <span className="font-semibold text-foreground">{selectedLabel}</span>
-            </p>
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Change time
-            </button>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className={labelClass}>
-              Name
-              <input
-                type="text"
-                required
-                value={form.name}
-                onChange={setField("name")}
-                placeholder="Jamie Rivera"
-                className={inputClass}
-              />
-            </label>
-            <label className={labelClass}>
-              Work email
-              <input
-                type="email"
-                required
-                value={form.email}
-                onChange={setField("email")}
-                placeholder="you@business.com"
-                className={inputClass}
-              />
-            </label>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className={labelClass}>
-              Phone
-              <input
-                type="tel"
-                required
-                value={form.phone}
-                onChange={setField("phone")}
-                placeholder="(555) 123-4567"
-                className={inputClass}
-              />
-            </label>
-            <label className={labelClass}>
-              Website or sales page
-              <input
-                type="text"
-                value={form.website}
-                onChange={setField("website")}
-                placeholder="yourbusiness.com"
-                className={inputClass}
-              />
-            </label>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className={labelClass}>
-              What are you interested in?
-              <select
-                required
-                value={form.interest}
-                onChange={setField("interest")}
-                className={inputClass}
+              <button
+                type="submit"
+                disabled={!date || !time || submitting}
+                className="taffy-cta mt-auto w-full px-6 py-3.5 text-sm disabled:pointer-events-none disabled:opacity-40"
               >
-                <option value="">Choose one</option>
-                {INTERESTS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className={labelClass}>
-              Team size
-              <select value={form.teamSize} onChange={setField("teamSize")} className={inputClass}>
-                <option value="">Choose one</option>
-                {TEAM_SIZES.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </label>
+                {submitting ? "Booking…" : "Book my call"}
+              </button>
+            </div>
           </div>
-
-          <label className={labelClass}>
-            Anything we should know?
-            <textarea
-              rows={4}
-              value={form.notes}
-              onChange={setField("notes")}
-              placeholder="What you sell, what takes up your time, what you've tried so far…"
-              className={`${inputClass} resize-none`}
-            />
-          </label>
 
           {submitError && (
             <p className="text-sm text-destructive">
@@ -341,19 +359,13 @@ export function BookingFlow() {
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="taffy-cta w-full px-6 py-3.5 text-sm disabled:opacity-60"
-          >
-            {submitting ? "Booking…" : "Book my call"}
-          </button>
           <p className="text-center text-xs text-muted-foreground">
             No pitch deck. 15 minutes. You leave with a next step either way.
           </p>
         </form>
       )}
 
+      {/* STEP 3 — Confirmation */}
       {step === 3 && (
         <div className="flex flex-col items-center py-10 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-success">
@@ -379,7 +391,7 @@ export function BookingFlow() {
 }
 
 function Stepper({ step }: { step: Step }) {
-  const items = ["Pick a time", "Your details"];
+  const items = ["Your details", "Pick a time"];
 
   return (
     <ol className="mb-8 flex flex-wrap items-center gap-2">
