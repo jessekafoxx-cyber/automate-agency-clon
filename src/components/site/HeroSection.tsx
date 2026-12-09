@@ -38,16 +38,10 @@ export function HeroSection() {
             your business week to week.
           </p>
           <div className="taffy-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
-            <a
-              href="#ways"
-              className="taffy-cta inline-flex items-center justify-center rounded-full px-6 py-3.5 text-[15px] font-semibold"
-            >
+            <a href="#ways" className="taffy-cta px-7 py-3.5 text-[15px] font-semibold">
               See the two ways to work with us
             </a>
-            <a
-              href="#how"
-              className="inline-flex items-center justify-center rounded-full border border-border bg-background px-6 py-3.5 text-[15px] font-semibold text-foreground shadow-xs transition-colors hover:bg-muted"
-            >
+            <a href="#how" className="taffy-secondary px-7 py-3.5 text-[15px]">
               See how it works
             </a>
           </div>

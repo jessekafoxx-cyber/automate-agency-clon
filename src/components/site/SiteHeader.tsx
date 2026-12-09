@@ -31,21 +31,24 @@ export function SiteHeader() {
   return (
     <header className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-6">
       <Logo />
+
+      {/* Taffy floating pill nav bar */}
       <nav
         aria-label="Main"
-        className="hidden items-center gap-6 text-sm font-medium text-foreground lg:flex"
+        className="hidden items-center gap-1 rounded-full border border-black/5 bg-white/70 px-4 py-2 shadow-[0_6px_20px_-8px_oklch(0.16_0.005_260_/_0.08),inset_0_1px_0_0_oklch(1_0_0_/_0.9)] backdrop-blur-md lg:flex"
       >
         {NAV.map((item) => (
           <Link
             key={item.label}
             to={item.to}
-            className="transition-colors hover:text-muted-foreground"
+            className="rounded-full px-3.5 py-1 text-sm font-medium text-foreground/80 transition-colors hover:bg-black/5 hover:text-foreground"
           >
             {item.label}
           </Link>
         ))}
       </nav>
-      <div className="flex items-center gap-4">
+
+      <div className="flex items-center gap-3">
         <a
           href="https://portal.automationagency.com/"
           className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:inline"
@@ -53,7 +56,7 @@ export function SiteHeader() {
           Client login
         </a>
         <details className="group relative lg:hidden">
-          <summary className="cursor-pointer list-none rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
+          <summary className="taffy-secondary cursor-pointer list-none px-4 py-2 text-sm [&::-webkit-details-marker]:hidden">
             Menu
           </summary>
           <div className="absolute right-0 top-12 z-50 flex w-56 flex-col rounded-2xl border border-border bg-card p-2 shadow-lg">
@@ -74,7 +77,10 @@ export function SiteHeader() {
             </a>
           </div>
         </details>
-        <a href={CALENDLY_URL} className="taffy-cta rounded-full px-5 py-2.5 text-sm font-semibold">
+        <a
+          href={CALENDLY_URL}
+          className="taffy-cta px-6 py-2.5 text-sm font-semibold tracking-tight shadow-md"
+        >
           Book a call
         </a>
       </div>
