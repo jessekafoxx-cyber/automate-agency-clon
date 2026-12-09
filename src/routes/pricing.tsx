@@ -32,27 +32,6 @@ const AVATARS = [
   { src: IMG.matt, alt: "Matt Knight" },
 ];
 
-const SPRINT_STEPS = [
-  {
-    n: "1",
-    title: "Book your Sprint Planning Call",
-    price: "$500",
-    note: "Applied to your first sprint",
-    body: "We scope the work, agree on the deliverable, and define what counts as a finished sprint. The $500 planning fee is credited toward your first sprint — so it costs you nothing unless you move forward.",
-    fallback:
-      "Not ready to commit? Book a free fit call instead and we'll help you decide what makes sense.",
-  },
-  {
-    n: "2",
-    title: "Run your AI Work Sprint",
-    price: "$1,500",
-    note: "Per sprint",
-    body: "We build the agreed deliverable with AI, test it against a real use case, and hand it off with a walkthrough. A sprint can run days or weeks depending on the task — that window is the sprint.",
-    fallback:
-      "Some businesses need more than one sprint. You can book additional sprints as your offers grow.",
-  },
-];
-
 const SPRINT_INCLUDES = [
   "A defined deliverable, timeline, and price agreed before work starts",
   "Built with AI, then tested with a real use case before handoff",
@@ -170,8 +149,8 @@ function PricingPage() {
             <div className="rounded-[28px] bg-cream p-8">
               <p className={EYEBROW}>How it works</p>
               <p className="mt-4 text-2xl font-bold text-foreground">
-                Step one is a $500 Sprint Planning Call. It's credited toward your first $1,500
-                sprint. Not ready? Book a free fit call instead.
+                Two ways to work with us. We run a done-for-you build to finish a specific project,
+                or we manage the work ongoing as your AI Operations Manager. See both below.
               </p>
               <a
                 href="#ways"
@@ -180,35 +159,6 @@ function PricingPage() {
                 See the two ways
               </a>
             </div>
-          </div>
-        </section>
-
-        {/* Sprint flow */}
-        <section className="mx-auto max-w-[1200px] px-6 pb-10">
-          <div className="grid gap-6 md:grid-cols-2">
-            {SPRINT_STEPS.map((s) => (
-              <div
-                key={s.n}
-                className="rounded-[28px] border border-border bg-background p-8 taffy-lift"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-lg font-bold text-primary-foreground">
-                    {s.n}
-                  </span>
-                  <span className="rounded-full bg-mint/60 px-3 py-1 text-xs font-semibold text-foreground">
-                    {s.note}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-2xl font-bold text-foreground">{s.title}</h3>
-                <p className="mt-1 text-4xl font-extrabold tracking-[-0.03em] text-foreground">
-                  {s.price}
-                </p>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{s.body}</p>
-                <p className="mt-4 rounded-2xl bg-cream p-4 text-sm leading-relaxed text-muted-foreground">
-                  {s.fallback}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
 
@@ -235,6 +185,24 @@ function PricingPage() {
                 Plus a $500 Sprint Planning Call credited toward your first sprint. A sprint can run
                 days or weeks depending on the task — that window is the sprint.
               </p>
+              <div className="mt-6 space-y-3">
+                <div className="rounded-2xl bg-background/15 p-4">
+                  <p className="text-sm font-bold">Step 1 · Sprint Planning Call — $500</p>
+                  <p className="mt-1 text-sm leading-relaxed opacity-90">
+                    We scope the work, agree on the deliverable, and define what counts as a
+                    finished sprint. The $500 is credited toward your first sprint — so it costs you
+                    nothing unless you move forward.
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-background/15 p-4">
+                  <p className="text-sm font-bold">Step 2 · Run your sprint — $1,500</p>
+                  <p className="mt-1 text-sm leading-relaxed opacity-90">
+                    We build the agreed deliverable with AI, test it against a real use case, and
+                    hand it off with a walkthrough. Some businesses need more than one sprint as
+                    their offers grow.
+                  </p>
+                </div>
+              </div>
               <h3 className="mt-8 text-sm font-bold uppercase tracking-wider opacity-90">
                 What's included
               </h3>
