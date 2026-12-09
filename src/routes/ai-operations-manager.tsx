@@ -34,7 +34,7 @@ const HEARD = [
 const STEPS = [
   {
     title: "We establish priorities.",
-    body: "We look at your business model, offers, revenue goals, and current capacity. Together, we determine what I'll take ownership of and establish a plan for the first 30 days.",
+    body: "We look at your business model, offers, revenue goals, and current capacity. Together, we determine what I'll take ownership of and establish a plan for the first 90 days.",
   },
   {
     title: "I assemble your AI team.",
@@ -120,7 +120,7 @@ function Hero() {
               <span className="font-semibold text-foreground">One</span> dedicated AI operator
             </li>
             <li>
-              A written <span className="font-semibold text-foreground">30-day</span> execution plan
+              A written <span className="font-semibold text-foreground">90-day</span> execution plan
             </li>
             <li>
               Ongoing <span className="font-semibold text-foreground">production</span>, management,
