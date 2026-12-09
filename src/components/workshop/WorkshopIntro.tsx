@@ -1,101 +1,81 @@
-import { Scribble } from "@/components/site/Scribble";
 import { IMG } from "@/lib/site-content";
-import { BUY_ANCHOR, GLANCE } from "@/lib/workshop-content";
-import { BUTTON, CARD, EYEBROW, H2, SECTION } from "./styles";
-
-export function LiveTimes() {
-  return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="rounded-[24px] border border-border bg-background p-7">
-        <p className="text-sm font-semibold text-muted-foreground">
-          Bonus live session · Australia / New Zealand
-        </p>
-        <p className="mt-2 text-2xl font-bold text-foreground">Thursday 14 January</p>
-        <p className="mt-2 text-muted-foreground">8am Sydney · 5am Perth · 10am Auckland</p>
-      </div>
-      <div className="rounded-[24px] border border-border bg-background p-7">
-        <p className="text-sm font-semibold text-muted-foreground">Americas</p>
-        <p className="mt-2 text-2xl font-bold text-foreground">Wednesday 13 January</p>
-        <p className="mt-2 text-muted-foreground">1pm Los Angeles · 3pm Chicago · 4pm New York</p>
-      </div>
-    </div>
-  );
-}
+import { BUY_ANCHOR, STEPS } from "@/lib/workshop-content";
+import { CARD, EYEBROW, H2, SECTION } from "./styles";
 
 export function Hero() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-6 md:pt-10">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <div className="grid items-center gap-12 md:grid-cols-[1.05fr_1fr]">
         <div>
-          <p className={EYEBROW}>On-demand AI workshop for business owners</p>
-          <h1 className="mt-5 text-[clamp(2.7rem,5.6vw,4.8rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground">
-            Hire your first (or next){" "}
-            <span className="relative inline-block">
-              AI employee
-              <Scribble variant="circle" />
-            </span>{" "}
-            in 3 hours.
+          <span className="pill-label taffy-rise mb-8 flex w-fit">The AI Operations Workshop</span>
+          <h1
+            className="taffy-rise text-[clamp(2.5rem,5.2vw,4.4rem)] font-extrabold leading-[1.03] tracking-[-0.04em] text-foreground"
+            style={{ animationDelay: "80ms" }}
+          >
+            Find out what to{" "}
+            <span className="font-serif font-normal italic text-sky">productize</span>, what to{" "}
+            <span className="font-serif font-normal italic text-sky">automate</span>, and what to{" "}
+            <span className="font-serif font-normal italic text-sky">hand off to Claude</span>.
           </h1>
-          <p className="mt-5 text-xl font-semibold text-muted-foreground">
-            For work you'd otherwise hire someone to do.
+          <p
+            className="taffy-rise mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
+            style={{ animationDelay: "160ms" }}
+          >
+            In this hands-on workshop, we'll help you map out a service you can sell repeatedly,
+            identify where AI can take over the work, and hire Claude for its first job inside your
+            business.
           </p>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            AI already helps you. It just isn't helping all the way. Together we move it from
-            assistant to team member, ready to do real jobs in your business. Start the install the
-            moment you book, and by the end its first job runs every morning without you asking.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={BUY_ANCHOR} className={BUTTON}>
-              Start the install now · $97 USD
+          <div className="taffy-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
+            <a href={BUY_ANCHOR} className="taffy-cta px-7 py-3.5 text-[15px] font-semibold">
+              Save your seat →
+            </a>
+            <a href="#how" className="taffy-secondary px-7 py-3.5 text-[15px]">
+              See how the workshop works
             </a>
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">
-            No technical skills needed · I walk you through every step · 7-day refund
+          <p
+            className="taffy-rise mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground"
+            style={{ animationDelay: "320ms" }}
+          >
+            Bring a business idea, an existing offer, or a service you already deliver. Leave with a
+            plan for how to sell it, deliver it, and put AI to work behind it.
           </p>
         </div>
 
-        <figure className="overflow-hidden rounded-[28px]">
-          <img
-            src={IMG.carl}
-            alt="Carl Taylor, founder of Automation Agency"
-            loading="lazy"
-            className="aspect-[3/4] w-full object-cover"
-          />
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-export function BonusStrip() {
-  return (
-    <section className="mx-auto max-w-[1200px] px-6 pb-8">
-      <div className="rounded-[28px] bg-cream p-8 md:p-12">
-        <p className={EYEBROW}>Bonus with every ticket</p>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-foreground">
-          A seat at a live session, the next one or any after it. Come and finish your install with
-          me, and bring your questions.
-        </p>
-        <div className="mt-8">
-          <LiveTimes />
+        <div className="relative">
+          <div
+            className="taffy-rise relative overflow-hidden rounded-[28px] bg-mint"
+            style={{ animationDelay: "200ms" }}
+          >
+            <img
+              src={IMG.founder}
+              alt="Subtasks.ai founder"
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover object-top"
+            />
+            <span className="absolute left-5 top-5 rounded-full bg-background/90 px-3 py-1 text-sm font-semibold text-foreground shadow-xs">
+              AI Operations Workshop
+            </span>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export function Glance() {
+export function Steps() {
   return (
-    <section className={SECTION}>
-      <p className={EYEBROW}>In 3 hours</p>
-      <h2 className={`${H2} mt-4`}>Train it. Connect it. Put it to work.</h2>
+    <section id="how" className={`${SECTION} scroll-mt-24`}>
+      <p className={EYEBROW}>Bring one offer</p>
+      <h2 className={`${H2} mt-4 max-w-3xl`}>We'll work through it together.</h2>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        There are probably parts of your business you could package, charge for, or hand off to AI
+        today. We'll help you identify which ones are worth starting with.
+      </p>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {GLANCE.map((s, i) => (
-          <div key={s.title} className={CARD}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-foreground">
-              {i + 1}
-            </span>
-            <h3 className="mt-6 text-xl font-bold text-foreground">{s.title}</h3>
+        {STEPS.map((s) => (
+          <div key={s.title} className={`${CARD} taffy-lift`}>
+            <h3 className="text-xl font-bold text-foreground">{s.title}</h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">{s.body}</p>
           </div>
         ))}

@@ -3,15 +3,16 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { IMG } from "@/lib/site-content";
 import { WORKSHOP_DESCRIPTION, WORKSHOP_TITLE } from "@/lib/workshop-content";
-import { BonusStrip, Glance, Hero } from "@/components/workshop/WorkshopIntro";
-import { Familiar, NotYou, SameJob, WhyNow } from "@/components/workshop/WorkshopProblem";
-import { Brain, FirstJob, HowItWorks, Levels, WalkAway } from "@/components/workshop/WorkshopBuild";
+import { Hero, Steps } from "@/components/workshop/WorkshopIntro";
+import { PainPoints } from "@/components/workshop/WorkshopProblem";
+import { Areas, HireClaude, WalkAway } from "@/components/workshop/WorkshopBuild";
 import {
+  Closing,
   Faq,
-  Fit,
   FinalCta,
-  Owner,
+  Fit,
   Pricing,
+  Tools,
   WorkshopStickyBar,
 } from "@/components/workshop/WorkshopOffer";
 
@@ -23,9 +24,9 @@ export const Route = createFileRoute("/workshop")({
       { property: "og:title", content: WORKSHOP_TITLE },
       { property: "og:description", content: WORKSHOP_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: IMG.carl },
+      { property: "og:image", content: IMG.founder },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: IMG.carl },
+      { name: "twitter:image", content: IMG.founder },
     ],
   }),
   component: WorkshopPage,
@@ -37,19 +38,14 @@ function WorkshopPage() {
       <SiteHeader />
       <main>
         <Hero />
-        <BonusStrip />
-        <Glance />
-        <Familiar />
-        <NotYou />
-        <WhyNow />
-        <SameJob />
-        <Brain />
-        <FirstJob />
-        <Levels />
-        <HowItWorks />
+        <PainPoints />
+        <Steps />
+        <Areas />
+        <HireClaude />
         <WalkAway />
-        <Owner />
         <Fit />
+        <Closing />
+        <Tools />
         <Pricing />
         <Faq />
         <FinalCta />
