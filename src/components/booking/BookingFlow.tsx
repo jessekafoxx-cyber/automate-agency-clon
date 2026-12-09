@@ -1,0 +1,293 @@
+import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
+import { format } from "date-fns";
+import { ArrowLeft, Check } from "lucide-react";
+import { BookingCalendar } from "./BookingCalendar";
+import { BOOKING_SLOTS, INTERESTS, TEAM_SIZES, submitBooking } from "@/lib/booking";
+
+type Step = 1 | 2 | 3;
+
+type FormState = {
+  name: string;
+  email: string;
+  website: string;
+  interest: string;
+  teamSize: string;
+  notes: string;
+};
+
+const EMPTY_FORM: FormState = {
+  name: "",
+  email: "",
+  website: "",
+  interest: "",
+  teamSize: "",
+  notes: "",
+};
+
+const inputClass =
+  "w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-foreground/40 focus:outline-none";
+
+const labelClass = "flex flex-col gap-1.5 text-xs font-medium text-muted-foreground";
+
+export function BookingFlow() {
+  const [step, setStep] = useState<Step>(1);
+  const [date, setDate] = useState<Date | null>(null);
+  const [time, setTime] = useState<string | null>(null);
+  const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [submitting, setSubmitting] = useState(false);
+
+  const setField =
+    (key: keyof FormState) =>
+    (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+      setForm((current) => ({ ...current, [key]: e.target.value }));
+
+  const handlePickDay = (day: Date) => {
+    setDate(day);
+    setTime(null);
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!date || !time) return;
+    setSubmitting(true);
+    await submitBooking({
+      date: format(date, "yyyy-MM-dd"),
+      time,
+      ...form,
+    });
+    setSubmitting(false);
+    setStep(3);
+  };
+
+  const handleReset = () => {
+    setStep(1);
+    setDate(null);
+    setTime(null);
+    setForm(EMPTY_FORM);
+  };
+
+  const selectedLabel = date && time ? `${format(date, "EEEE, MMMM d")} · ${time}` : null;
+
+  return (
+    <div className="rounded-[2rem] border border-border bg-card/80 p-6 shadow-[0_30px_80px_-30px_oklch(0.16_0.005_260/0.18),inset_0_1px_0_0_oklch(1_0_0/0.9)] backdrop-blur-xl md:p-10">
+      <Stepper step={step} />
+
+      {step === 1 && (
+        <div className="grid gap-8 md:grid-cols-[1.2fr_1fr]">
+          <BookingCalendar selected={date} onSelect={handlePickDay} />
+
+          <div className="flex flex-col">
+            <p className="text-sm font-semibold text-foreground">
+              {date ? format(date, "EEEE, MMMM d") : "Select a day"}
+            </p>
+
+            {date ? (
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                {BOOKING_SLOTS.map((slot) => {
+                  const isChosen = time === slot;
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      aria-pressed={isChosen}
+                      onClick={() => setTime(slot)}
+                      className={
+                        isChosen
+                          ? "taffy-cta px-4 py-2.5 text-sm"
+                          : "taffy-secondary px-4 py-2.5 text-sm"
+                      }
+                    >
+                      {slot}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="mt-4 text-sm text-muted-foreground">
+                Open times appear here once you pick a day.
+              </p>
+            )}
+
+            <button
+              type="button"
+              disabled={!date || !time}
+              onClick={() => setStep(2)}
+              className="taffy-cta mt-auto w-full px-6 py-3.5 text-sm disabled:pointer-events-none disabled:opacity-40"
+            >
+              Continue
+            </button>
+          </div>
+        </div>
+      )}
+
+      {step === 2 && (
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary px-4 py-3">
+            <p className="text-sm">
+              <span className="text-muted-foreground">Your call:</span>{" "}
+              <span className="font-semibold text-foreground">{selectedLabel}</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Change time
+            </button>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className={labelClass}>
+              Name
+              <input
+                type="text"
+                required
+                value={form.name}
+                onChange={setField("name")}
+                placeholder="Jamie Rivera"
+                className={inputClass}
+              />
+            </label>
+            <label className={labelClass}>
+              Work email
+              <input
+                type="email"
+                required
+                value={form.email}
+                onChange={setField("email")}
+                placeholder="you@business.com"
+                className={inputClass}
+              />
+            </label>
+          </div>
+
+          <label className={labelClass}>
+            Website or sales page
+            <input
+              type="text"
+              value={form.website}
+              onChange={setField("website")}
+              placeholder="yourbusiness.com"
+              className={inputClass}
+            />
+          </label>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className={labelClass}>
+              What are you interested in?
+              <select
+                required
+                value={form.interest}
+                onChange={setField("interest")}
+                className={inputClass}
+              >
+                <option value="">Choose one</option>
+                {INTERESTS.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={labelClass}>
+              Team size
+              <select
+                value={form.teamSize}
+                onChange={setField("teamSize")}
+                className={inputClass}
+              >
+                <option value="">Choose one</option>
+                {TEAM_SIZES.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label className={labelClass}>
+            Anything we should know?
+            <textarea
+              rows={4}
+              value={form.notes}
+              onChange={setField("notes")}
+              placeholder="What you sell, what takes up your time, what you've tried so far…"
+              className={`${inputClass} resize-none`}
+            />
+          </label>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="taffy-cta w-full px-6 py-3.5 text-sm disabled:opacity-60"
+          >
+            {submitting ? "Booking…" : "Book my call"}
+          </button>
+          <p className="text-center text-xs text-muted-foreground">
+            No pitch deck. 30 minutes. You leave with a next step either way.
+          </p>
+        </form>
+      )}
+
+      {step === 3 && (
+        <div className="flex flex-col items-center py-10 text-center">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-success">
+            <Check className="h-6 w-6" />
+          </span>
+          <h2 className="mt-6 text-3xl font-semibold tracking-tight text-foreground">
+            You&apos;re <span className="font-serif font-normal italic">booked in</span>
+          </h2>
+          <p className="mt-3 max-w-sm text-muted-foreground">
+            {selectedLabel}. We&apos;ll confirm the details at {form.email}.
+          </p>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="taffy-secondary mt-8 px-6 py-3 text-sm"
+          >
+            Book another time
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Stepper({ step }: { step: Step }) {
+  const items = ["Pick a time", "Your details"];
+
+  return (
+    <ol className="mb-8 flex flex-wrap items-center gap-2">
+      {items.map((label, index) => {
+        const number = index + 1;
+        const done = step > number;
+        const active = step === number;
+
+        return (
+          <li key={label} className="flex items-center gap-2">
+            <span
+              className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
+                active
+                  ? "border-foreground bg-foreground text-background"
+                  : done
+                    ? "border-border bg-card text-foreground"
+                    : "border-border bg-card text-muted-foreground"
+              }`}
+            >
+              {done ? (
+                <Check className="h-3.5 w-3.5" />
+              ) : (
+                <span className="font-serif italic">{number}</span>
+              )}
+              {label}
+            </span>
+            {index < items.length - 1 && <span className="h-px w-6 bg-border" />}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
