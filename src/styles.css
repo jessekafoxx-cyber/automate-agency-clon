@@ -63,6 +63,9 @@
   --color-ink: var(--ink);
   --color-sky: var(--sky);
   --color-success: var(--success);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+  --color-lilac: var(--lilac);
 }
 
 :root {
@@ -174,6 +177,96 @@
     radial-gradient(60% 42% at 50% 0%, oklch(0.6 0.25 293 / 0.55) 0%, transparent 70%),
     radial-gradient(40% 30% at 100% 100%, oklch(0.6 0.25 293 / 0.18) 0%, transparent 70%);
   background-repeat: no-repeat;
+}
+
+/* Taffy-inspired light theme: warm off-white, pastel haze, black pill CTAs.
+   Scoped to .taffy so other pages keep their palette. */
+.taffy {
+  --background: oklch(0.985 0.003 85);
+  --foreground: oklch(0.16 0.005 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.005 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.005 260);
+  --primary: oklch(0.16 0.005 260);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.004 85);
+  --secondary-foreground: oklch(0.16 0.005 260);
+  --muted: oklch(0.955 0.004 85);
+  --muted-foreground: oklch(0.5 0.012 260);
+  --accent: oklch(0.955 0.004 85);
+  --accent-foreground: oklch(0.16 0.005 260);
+  --border: oklch(0.92 0.004 260);
+  --input: oklch(0.92 0.004 260);
+  --ring: oklch(0.16 0.005 260);
+  --brand: oklch(0.16 0.005 260);
+  --brand-foreground: oklch(0.99 0 0);
+  --cream: oklch(0.955 0.004 85);
+  --ink: oklch(0.16 0.005 260);
+  --sky: oklch(0.16 0.005 260);
+  --success: oklch(0.72 0.17 150);
+  --mint: oklch(0.935 0.055 165);
+  --peach: oklch(0.936 0.05 55);
+  --lilac: oklch(0.925 0.045 300);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(55% 40% at 8% 0%, oklch(0.935 0.055 165 / 0.9) 0%, transparent 70%),
+    radial-gradient(50% 38% at 96% 4%, oklch(0.936 0.05 55 / 0.9) 0%, transparent 70%),
+    radial-gradient(45% 30% at 50% 18%, oklch(0.925 0.045 300 / 0.6) 0%, transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Black gradient pill CTA with the inset highlight Taffy uses. */
+@utility taffy-cta {
+  background-image: linear-gradient(180deg, oklch(0.3 0.005 260) 0%, oklch(0.16 0.005 260) 100%);
+  box-shadow:
+    inset 0 2px 0 0 oklch(1 0 0 / 0.18),
+    inset 0 -2px 0 0 oklch(0 0 0 / 0.35),
+    0 10px 18px -8px oklch(0 0 0 / 0.35);
+  color: oklch(0.99 0 0);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Soft lift on cards and chips. */
+@utility taffy-lift {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px oklch(0.16 0.005 260 / 0.25);
+  }
+}
+
+@keyframes taffy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.taffy-rise {
+  animation: taffy-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taffy-rise {
+    animation: none;
+  }
+  .taffy-lift {
+    transition: none;
+  }
 }
 
 @utility pill-label {

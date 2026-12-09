@@ -30,13 +30,19 @@ export const Route = createFileRoute("/workshop-2")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: IMG.founder },
     ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+      },
+    ],
   }),
   component: Workshop2Page,
 });
 
 function Workshop2Page() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="taffy min-h-screen text-foreground">
       <SiteHeader />
       <main>
         <W2Hero />
