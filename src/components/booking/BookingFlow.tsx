@@ -3,7 +3,14 @@ import type { ChangeEvent, FormEvent } from "react";
 import { endOfMonth, format, startOfMonth } from "date-fns";
 import { ArrowLeft, Check, Lock } from "lucide-react";
 import { BookingCalendar } from "./BookingCalendar";
-import { INTERESTS, TEAM_SIZES, fetchFreeSlots, getTimezone, submitBooking } from "@/lib/booking";
+import {
+  INTERESTS,
+  TEAM_SIZES,
+  START_TIMELINES,
+  fetchFreeSlots,
+  getTimezone,
+  submitBooking,
+} from "@/lib/booking";
 import type { BookingFormValues, SlotsByDay } from "@/lib/booking";
 
 type Step = 1 | 2 | 3;
@@ -12,7 +19,7 @@ const EMPTY_FORM: BookingFormValues = {
   name: "",
   email: "",
   phone: "",
-  website: "",
+  startTimeline: "",
   interest: "",
   teamSize: "",
   notes: "",
@@ -209,14 +216,20 @@ export function BookingFlow() {
                 />
               </label>
               <label className={labelClass}>
-                Website or sales page
-                <input
-                  type="text"
-                  value={form.website}
-                  onChange={setField("website")}
-                  placeholder="yourbusiness.com"
+                When would you like to start?
+                <select
+                  required
+                  value={form.startTimeline}
+                  onChange={setField("startTimeline")}
                   className={inputClass}
-                />
+                >
+                  <option value="">Choose one</option>
+                  {START_TIMELINES.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
               </label>
             </div>
 

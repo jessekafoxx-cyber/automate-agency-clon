@@ -9,6 +9,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const CUSTOM_FIELD_IDS = {
   interest: "8TaHqvbDEhes7QOyQVi5",
   teamSize: "832izCa9RxhPLxfCtygT",
+  startTimeline: "p1cJ3jc4zJ97E7stEQIZ",
 } as const;
 
 export const INTERESTS = [
@@ -20,11 +21,18 @@ export const INTERESTS = [
 
 export const TEAM_SIZES = ["Just me", "2–5 people", "6–20 people", "20+ people"] as const;
 
+export const START_TIMELINES = [
+  "ASAP",
+  "Within 2 weeks",
+  "Within a month",
+  "Just exploring",
+] as const;
+
 export type BookingFormValues = {
   name: string;
   email: string;
   phone: string;
-  website: string;
+  startTimeline: string;
   interest: string;
   teamSize: string;
   notes: string;
@@ -83,6 +91,7 @@ export async function submitBooking(values: BookingFormValues, selectedSlot: str
   const customFields = [
     { id: CUSTOM_FIELD_IDS.interest, field_value: values.interest },
     { id: CUSTOM_FIELD_IDS.teamSize, field_value: values.teamSize },
+    { id: CUSTOM_FIELD_IDS.startTimeline, field_value: values.startTimeline },
   ].filter((field) => field.field_value.length > 0);
 
   const response = await fetch(`${VIBE_API_URL}/booking/submit`, {
@@ -95,7 +104,6 @@ export async function submitBooking(values: BookingFormValues, selectedSlot: str
       lastName,
       email: values.email,
       phone: values.phone,
-      website: values.website,
       notes: values.notes,
       selectedSlot,
       selectedTimezone: getTimezone(),
