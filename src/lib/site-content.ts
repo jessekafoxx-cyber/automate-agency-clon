@@ -1,6 +1,8 @@
 const BASE = "https://vibe.filesafe.space/1796739051909256960/assets/";
 
 export const IMG = {
+  founder:
+    "https://vibe.filesafe.space/1796739051909256960/attachments/847f5064-4377-450e-80ed-639c4c69c6a7.jpg",
   david: `${BASE}80c55fde-1148-4d9d-97bc-079b862a8c76.jpg`,
   gianluca: `${BASE}8b6c6a23-3060-4a0b-b0c8-212564d67c14.jpg`,
   domonique: `${BASE}074d2cdc-9cf8-41cf-8f45-596f9a1ff1f9.jpg`,

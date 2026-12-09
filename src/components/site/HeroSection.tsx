@@ -45,12 +45,12 @@ export function HeroSection() {
         <div className="relative">
           <div className="relative overflow-hidden rounded-[28px] bg-cream">
             <img
-              src={IMG.carl}
-              alt="Carl Taylor, founder of Automation Agency"
-              className="aspect-[4/5] w-full object-cover"
+              src={IMG.founder}
+              alt="Jesseka Foxx, Founder"
+              className="aspect-[4/5] w-full object-cover object-top"
             />
-            <span className="absolute left-5 top-5 rounded-full bg-background/90 px-3 py-1 text-sm font-semibold text-foreground">
-              Carl Taylor, founder
+            <span className="absolute left-5 top-5 rounded-full bg-background/90 px-3 py-1 text-sm font-semibold text-foreground shadow-xs">
+              Jesseka Foxx, Founder
             </span>
           </div>
           <div className="absolute -bottom-6 -left-4 w-[78%] rounded-2xl border border-border bg-background p-5 shadow-xl md:-left-10">
