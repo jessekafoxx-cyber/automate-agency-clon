@@ -7,7 +7,7 @@ import { CARD, EYEBROW, H2, SECTION } from "@/components/workshop/styles";
 
 const TITLE = "Pricing | Subtasks.ai";
 const DESCRIPTION =
-  "Two ways to work with us: AI Work Sprints for a project you want finished, and an AI Operations Manager for ongoing work. Plus the $97 USD workshop.";
+  "Start with a $500 Sprint Planning Call (applied to your first sprint). AI Work Sprints are $1,500 each. The AI Operations Manager starts at $3,500 per owned ops area. All prices in US dollars.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -32,11 +32,47 @@ const AVATARS = [
   { src: IMG.matt, alt: "Matt Knight" },
 ];
 
+const SPRINT_STEPS = [
+  {
+    n: "1",
+    title: "Book your Sprint Planning Call",
+    price: "$500",
+    note: "Applied to your first sprint",
+    body: "We scope the work, agree on the deliverable, and define what counts as a finished sprint. The $500 planning fee is credited toward your first sprint — so it costs you nothing unless you move forward.",
+    fallback:
+      "Not ready to commit? Book a free fit call instead and we'll help you decide what makes sense.",
+  },
+  {
+    n: "2",
+    title: "Run your AI Work Sprint",
+    price: "$1,500",
+    note: "Per sprint",
+    body: "We build the agreed deliverable with AI, test it against a real use case, and hand it off with a walkthrough. A sprint can run days or weeks depending on the task — that window is the sprint.",
+    fallback:
+      "Some businesses need more than one sprint. You can book additional sprints as your offers grow.",
+  },
+];
+
 const SPRINT_INCLUDES = [
   "A defined deliverable, timeline, and price agreed before work starts",
   "Built with AI, then tested with a real use case before handoff",
   "A walkthrough so your team can run it with the next offer",
   "A reusable AI skill where the project calls for one",
+];
+
+const OM_AREAS = [
+  {
+    name: "Delivery",
+    body: "Onboarding, intake, access, and the work that happens after someone pays.",
+  },
+  {
+    name: "Traffic",
+    body: "Content, ads, and promotion that keep your offers in front of buyers.",
+  },
+  {
+    name: "Conversion",
+    body: "Sales pages, follow-up, and the steps that turn interest into revenue.",
+  },
 ];
 
 const OM_INCLUDES = [
@@ -63,24 +99,32 @@ const COMPARE = [
     om: "Work that keeps coming back.",
   },
   {
-    label: "Price",
-    sprint: "Scoped per project, agreed before work begins.",
-    om: "A monthly retainer, agreed in advance.",
+    label: "Starting price",
+    sprint: "$500 planning call (credited to your first $1,500 sprint).",
+    om: "$3,500 per owned ops area, per month.",
   },
 ];
 
 const FAQS = [
   {
-    q: "How is pricing decided?",
-    a: "It depends on the job, the tools involved, and who will manage it. We agree on the scope and price before any work begins — for a Sprint or for an Operations Manager.",
+    q: "How does the Sprint Planning Call work?",
+    a: "You book a $500 planning call. We scope the work, agree on the deliverable, and define the sprint. The $500 is credited toward your first sprint — so if you move forward, the planning call is effectively free. If you're not ready, you can book a free fit call instead.",
+  },
+  {
+    q: "How long is a Work Sprint?",
+    a: "A sprint can run days or weeks depending on the task chosen. That time window is the sprint — we agree on the deliverable and the deadline before work starts, and the price is $1,500 per sprint. Some businesses need more than one sprint as their offers grow.",
+  },
+  {
+    q: "What does an owned ops area mean?",
+    a: "The AI Operations Manager takes responsibility for one area of your business — delivery, traffic, or conversion. You can start with one and mix and match as needed. Each owned area starts at $3,500 per month.",
   },
   {
     q: "Can I move between the two?",
-    a: "Yes. Start with an AI Work Sprint to get a launch ready, then move to an AI Operations Manager to keep the work running. Or move the other way when you’re ready to run it yourself.",
+    a: "Yes. Start with an AI Work Sprint to get a launch ready, then move to an AI Operations Manager to keep the work running. Or move the other way when you're ready to run it yourself.",
   },
   {
-    q: "Does my plan change if I’m already a client?",
-    a: "No. Your current plan stays as it is. Later on, we’ll give you the option to move to one of these.",
+    q: "Does my plan change if I'm already a client?",
+    a: "No. Your current plan stays as it is. Later on, we'll give you the option to move to one of these.",
   },
 ];
 
@@ -101,8 +145,9 @@ function PricingPage() {
                 to work with us.
               </h1>
               <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-                Bring us a project to finish, or give an operator an ongoing part of your business.
-                Every price on this page is in US dollars.
+                Start with a $500 Sprint Planning Call that goes toward your first sprint, or bring
+                in an AI Operations Manager to own an area of your business. Every price on this
+                page is in US dollars.
               </p>
               <div className="mt-8 flex items-center gap-4">
                 <div className="flex -space-x-2">
@@ -123,23 +168,53 @@ function PricingPage() {
               </div>
             </div>
             <div className="rounded-[28px] bg-cream p-8">
-              <p className={EYEBROW}>Pick the one that fits</p>
+              <p className={EYEBROW}>How it works</p>
               <p className="mt-4 text-2xl font-bold text-foreground">
-                Want a project finished? Choose AI Work Sprints. Want it run for you every week?
-                Choose the AI Operations Manager.
+                Step one is a $500 Sprint Planning Call. It's credited toward your first $1,500
+                sprint. Not ready? Book a free fit call instead.
               </p>
               <a
                 href="#ways"
                 className="mt-8 inline-flex rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-brand-foreground transition-opacity hover:opacity-90"
               >
-                Compare the two
+                See the two ways
               </a>
             </div>
           </div>
         </section>
 
+        {/* Sprint flow */}
+        <section className="mx-auto max-w-[1200px] px-6 pb-10">
+          <div className="grid gap-6 md:grid-cols-2">
+            {SPRINT_STEPS.map((s) => (
+              <div
+                key={s.n}
+                className="rounded-[28px] border border-border bg-background p-8 taffy-lift"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-lg font-bold text-primary-foreground">
+                    {s.n}
+                  </span>
+                  <span className="rounded-full bg-mint/60 px-3 py-1 text-xs font-semibold text-foreground">
+                    {s.note}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-2xl font-bold text-foreground">{s.title}</h3>
+                <p className="mt-1 text-4xl font-extrabold tracking-[-0.03em] text-foreground">
+                  {s.price}
+                </p>
+                <p className="mt-4 leading-relaxed text-muted-foreground">{s.body}</p>
+                <p className="mt-4 rounded-2xl bg-cream p-4 text-sm leading-relaxed text-muted-foreground">
+                  {s.fallback}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section id="ways" className="mx-auto max-w-[1200px] scroll-mt-8 px-6 pb-24">
           <div className="grid gap-6 md:grid-cols-2">
+            {/* AI Work Sprints */}
             <div className="flex flex-col rounded-[28px] bg-brand p-9 text-brand-foreground">
               <span className="w-fit rounded-full bg-[#fde047] px-3.5 py-1 text-xs font-bold text-zinc-900 shadow-xs">
                 Done for you
@@ -150,12 +225,18 @@ function PricingPage() {
               <h2 className="mt-2 text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold leading-none tracking-[-0.03em]">
                 AI Work Sprints
               </h2>
-              <p className="mt-8 text-2xl font-bold">Pricing agreed before work begins</p>
-              <p className="mt-1 text-sm opacity-90">
-                We scope the deliverable, timeline, and price together, then start.
+              <div className="mt-8 flex items-baseline gap-3">
+                <p className="text-4xl font-extrabold tracking-[-0.03em]">$1,500</p>
+                <p className="text-sm font-semibold uppercase tracking-wider opacity-90">
+                  per sprint
+                </p>
+              </div>
+              <p className="mt-2 text-sm opacity-90">
+                Plus a $500 Sprint Planning Call credited toward your first sprint. A sprint can run
+                days or weeks depending on the task — that window is the sprint.
               </p>
               <h3 className="mt-8 text-sm font-bold uppercase tracking-wider opacity-90">
-                What’s included
+                What's included
               </h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed opacity-95">
                 {SPRINT_INCLUDES.map((i) => (
@@ -165,7 +246,7 @@ function PricingPage() {
               <div className="mt-auto pt-10">
                 <p className="rounded-2xl bg-background/15 p-5 text-sm leading-relaxed">
                   <span className="font-bold">Our promise.</span> We agree the deliverable and price
-                  before work starts. You know what you’re paying for and when it’s due.
+                  before work starts. You know what you're paying for and when it's due.
                 </p>
                 <a
                   href={`${SITE_ORIGIN}/ai-work-sprints`}
@@ -176,9 +257,10 @@ function PricingPage() {
               </div>
             </div>
 
+            {/* AI Operations Manager */}
             <div className="flex flex-col rounded-[28px] bg-ink p-9 text-primary-foreground">
               <span className="w-fit rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white/95 shadow-xs">
-                Fractional COO &amp; Business Management
+                Fractional COO & Business Management
               </span>
               <p className="mt-6 text-sm font-semibold uppercase tracking-wider opacity-80">
                 We run it for you · Ongoing work, owned every week
@@ -186,12 +268,27 @@ function PricingPage() {
               <h2 className="mt-2 text-[clamp(2.5rem,4vw,3.5rem)] font-extrabold leading-none tracking-[-0.03em]">
                 AI Operations Manager
               </h2>
-              <p className="mt-8 text-2xl font-bold">Monthly retainer agreed in advance</p>
-              <p className="mt-1 text-sm opacity-80">
-                We agree the scope of the ongoing work and a monthly price before we start.
+              <div className="mt-8 flex items-baseline gap-3">
+                <p className="text-4xl font-extrabold tracking-[-0.03em]">$3,500</p>
+                <p className="text-sm font-semibold uppercase tracking-wider opacity-80">
+                  /month · per owned ops area
+                </p>
+              </div>
+              <p className="mt-2 text-sm opacity-80">
+                Starting price. Choose the area you need owned — delivery, traffic, or conversion —
+                and mix and match as your business grows.
               </p>
+              {/* Owned ops areas */}
+              <div className="mt-6 space-y-2">
+                {OM_AREAS.map((a) => (
+                  <div key={a.name} className="rounded-xl bg-white/5 px-4 py-3">
+                    <p className="text-sm font-bold text-white">{a.name}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed opacity-75">{a.body}</p>
+                  </div>
+                ))}
+              </div>
               <h3 className="mt-8 text-sm font-bold uppercase tracking-wider opacity-80">
-                What’s included
+                What's included
               </h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed opacity-90">
                 {OM_INCLUDES.map((i) => (
@@ -201,7 +298,7 @@ function PricingPage() {
               <div className="mt-auto pt-10">
                 <p className="rounded-2xl bg-background/10 p-5 text-sm leading-relaxed">
                   <span className="font-bold">Our promise.</span> We agree the scope of the ongoing
-                  work with you. If we don’t deliver it, you don’t pay for that month.
+                  work with you. If we don't deliver it, you don't pay for that month.
                 </p>
                 <a
                   href={`${SITE_ORIGIN}/ai-operations-manager`}
@@ -284,14 +381,15 @@ function PricingPage() {
             Not sure which one fits?
           </h2>
           <p className="mt-5 max-w-xl text-lg opacity-80">
-            Book a call. We’ll ask what you want off your plate and tell you which way suits you.
+            Book a free fit call. We'll ask what you want off your plate and tell you which way
+            suits you.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-6">
             <a
               href={CALENDLY_URL}
               className="rounded-full bg-brand px-7 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
             >
-              Book a call
+              Book a fit call
             </a>
             <a
               href={`${SITE_ORIGIN}/workshop`}
