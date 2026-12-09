@@ -46,7 +46,7 @@ export function MondayComparison() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {/* Left card: Monday now */}
-        <div className="flex flex-col justify-between rounded-[28px] border border-white/15 bg-white/[0.07] p-8 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl md:p-10">
+        <div className="flex flex-col justify-between rounded-[28px] border border-white/15 bg-white/[0.08] p-8 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.5)] md:p-10">
           <div>
             <h3 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
               Monday now
@@ -60,7 +60,7 @@ export function MondayComparison() {
             {OPEN_TASKS.map((task) => (
               <span
                 key={task.label}
-                className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold text-foreground shadow-[0_4px_20px_-6px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/10 backdrop-blur-md transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm ${task.rotate} ${task.tone}`}
+                className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold text-white shadow-[0_4px_20px_-6px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/10 backdrop-blur-md transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] ${task.rotate} ${task.tone}`}
               >
                 {task.label}
               </span>
