@@ -343,13 +343,13 @@ export function ProofSection() {
         </p>
       </div>
 
-      {/* Bento grid: asymmetric layout */}
-      <div className="mt-14 space-y-6">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {/* Card 1: Large featured Ecommerce — spans 2 cols & 2 rows */}
-          <div
-            className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-2 ${TONE_BG[CASE_ECOMMERCE.tone]}`}
-          >
+      {/* Clean Bento Grid: 2 columns on tablet, 3 columns on desktop */}
+      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+        {/* Card 1: Large Featured Card (Ecommerce Ad Ops) - Spans 2 cols */}
+        <div
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-2 ${TONE_BG[CASE_ECOMMERCE.tone]}`}
+        >
+          <div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
                 <span className="text-amber-500">⚡</span> {CASE_ECOMMERCE.tag}
@@ -359,99 +359,119 @@ export function ProofSection() {
               </span>
             </div>
 
-            <div className="my-8 flex-1">
-              <EcommerceChart />
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+              <span className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+                {CASE_ECOMMERCE.metric}
+              </span>
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {CASE_ECOMMERCE.label}
+              </span>
             </div>
 
-            <div>
-              <CardHeader emoji="⚡" color="text-amber-600" title={CASE_ECOMMERCE.title} />
-              <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
-                {CASE_ECOMMERCE.body}
-              </p>
-              <Pills items={CASE_ECOMMERCE.pills} />
-            </div>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {CASE_ECOMMERCE.body}
+            </p>
           </div>
 
-          {/* Right column: stacked cards */}
-          <div className="flex flex-col gap-6">
-            {/* Card 2: Hook test */}
-            <div
-              className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 flex-1 ${TONE_BG[CASE_LAUNCH.tone]}`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
-                  <span className="text-emerald-500">⚡</span> {CASE_LAUNCH.tag}
-                </span>
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                  {CASE_LAUNCH.badge}
-                </span>
-              </div>
-
-              <div className="my-5 flex-1">
-                <HookTest />
-              </div>
-
-              <div>
-                <CardHeader emoji="⚡" color="text-emerald-600" title={CASE_LAUNCH.title} />
-                <p className="mt-3 text-sm leading-relaxed text-foreground/75">
-                  {CASE_LAUNCH.body}
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3: Community queue — spans 1 col, 1 row (bottom right) */}
-            <div
-              className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-8 flex-1 ${TONE_BG[CASE_COMMUNITY.tone]}`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
-                  <span className="text-purple-500">⚡</span> {CASE_COMMUNITY.tag}
-                </span>
-                <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
-                  {CASE_COMMUNITY.badge}
-                </span>
-              </div>
-
-              <div className="my-5 flex-1">
-                <CommunityQueue />
-              </div>
-
-              <div>
-                <CardHeader emoji="⚡" color="text-purple-600" title={CASE_COMMUNITY.title} />
-                <p className="mt-3 text-sm leading-relaxed text-foreground/75">
-                  {CASE_COMMUNITY.body}
-                </p>
-              </div>
-            </div>
+          <div className="mt-8">
+            <AdPerformanceChart />
           </div>
         </div>
 
-        {/* Card 4: Workforce — full-width banner spanning all 3 cols */}
+        {/* Card 2: Hook Testing (1 col) */}
         <div
-          className={`taffy-lift relative flex flex-col overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 ${TONE_BG[CASE_WORKFORCE.tone]}`}
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm ${TONE_BG[CASE_HOOKS.tone]}`}
         >
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            {/* Left: visual */}
-            <div className="lg:col-span-7">
-              <WorkforceScore />
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+                <span className="text-sky-500">🧪</span> {CASE_HOOKS.tag}
+              </span>
+              <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-sky-800">
+                {CASE_HOOKS.badge}
+              </span>
             </div>
 
-            {/* Right: text */}
-            <div className="lg:col-span-5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
-                  <span className="text-sky-500">⚡</span> {CASE_WORKFORCE.tag}
-                </span>
-                <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-900">
-                  {CASE_WORKFORCE.badge}
-                </span>
+            <div className="mt-5">
+              <div className="text-3xl font-extrabold tracking-tight text-foreground">
+                {CASE_HOOKS.metric}
               </div>
-              <CardHeader emoji="⚡" color="text-sky-600" title={CASE_WORKFORCE.title} />
-              <p className="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base">
-                {CASE_WORKFORCE.body}
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {CASE_HOOKS.label}
               </p>
-              <Pills items={CASE_WORKFORCE.pills} />
             </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{CASE_HOOKS.body}</p>
+          </div>
+
+          <div className="mt-5">
+            <HookTestWidget />
+          </div>
+        </div>
+
+        {/* Card 3: Community Operations (1 col) */}
+        <div
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-7 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm ${TONE_BG[CASE_COMMUNITY.tone]}`}
+        >
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+                <span className="text-purple-500">💬</span> {CASE_COMMUNITY.tag}
+              </span>
+              <span className="rounded-full bg-purple-50 px-2.5 py-0.5 text-xs font-bold text-purple-800">
+                {CASE_COMMUNITY.badge}
+              </span>
+            </div>
+
+            <div className="mt-5">
+              <div className="text-3xl font-extrabold tracking-tight text-foreground">
+                {CASE_COMMUNITY.metric}
+              </div>
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {CASE_COMMUNITY.label}
+              </p>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {CASE_COMMUNITY.body}
+            </p>
+          </div>
+
+          <div className="mt-5">
+            <QueueTriageWidget />
+          </div>
+        </div>
+
+        {/* Card 4: Workforce Development (Spans 2 cols on lg) */}
+        <div
+          className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-2 ${TONE_BG[CASE_WORKFORCE.tone]}`}
+        >
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white/90 px-3 py-1 text-xs font-bold text-foreground shadow-xs">
+                <span className="text-sky-500">⚡</span> {CASE_WORKFORCE.tag}
+              </span>
+              <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-900">
+                {CASE_WORKFORCE.badge}
+              </span>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+              <span className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+                {CASE_WORKFORCE.metric}
+              </span>
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {CASE_WORKFORCE.label}
+              </span>
+            </div>
+
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {CASE_WORKFORCE.body}
+            </p>
+          </div>
+
+          <div className="mt-8">
+            <WorkforceScore />
           </div>
         </div>
       </div>
