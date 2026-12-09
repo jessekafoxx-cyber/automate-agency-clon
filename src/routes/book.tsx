@@ -5,9 +5,9 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { BookingFlow } from "@/components/booking/BookingFlow";
 import { IMG } from "@/lib/site-content";
 
-const TITLE = "Book a Call | Subtasks.ai";
+const TITLE = "Book a Fit Call | Subtasks.ai";
 const DESCRIPTION =
-  "Pick a time for a 30-minute call with Subtasks.ai to map where AI can take work off your plate, from sales to delivery.";
+  "Pick a time for a 15-minute fit call with Subtasks.ai to map where AI can take work off your plate, from sales to delivery.";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
@@ -38,7 +38,7 @@ const GET_ITEMS = [
 
 const FAQS = [
   {
-    q: "What happens on the strategy call?",
+    q: "What happens on the fit call?",
     a: "We review how you sell and deliver your offer today, identify where AI could take on real work, and sketch a plan. You keep the plan either way.",
   },
   {
@@ -61,9 +61,9 @@ function BookPage() {
       <SiteHeader />
       <main className="mx-auto max-w-[1200px] px-6 pb-24 pt-8 md:pt-14">
         <section className="taffy-rise mx-auto max-w-2xl text-center">
-          <span className="pill-label">30 min · Strategy call</span>
+          <span className="pill-label">15 min · Fit call</span>
           <h1 className="mt-6 text-5xl font-semibold tracking-tight text-foreground md:text-7xl">
-            Book your <span className="font-serif font-normal italic">strategy call</span>
+            Book your <span className="font-serif font-normal italic">fit call</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
             Pick a time, tell us about your business, and we&apos;ll come prepared with a clear next

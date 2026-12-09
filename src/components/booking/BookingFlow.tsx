@@ -311,7 +311,7 @@ export function BookingFlow() {
             {submitting ? "Booking…" : "Book my call"}
           </button>
           <p className="text-center text-xs text-muted-foreground">
-            No pitch deck. 30 minutes. You leave with a next step either way.
+            No pitch deck. 15 minutes. You leave with a next step either way.
           </p>
         </form>
       )}
