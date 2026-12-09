@@ -18,32 +18,32 @@ export function OffersSection() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {/* Left card: AI Work Sprints */}
-        <div className="flex flex-col rounded-[28px] bg-brand p-8 text-brand-foreground md:p-10">
+        <div className="taffy-lift flex flex-col rounded-[28px] bg-mint p-8 text-foreground md:p-10">
           <div>
             <span className="inline-flex items-center rounded-full bg-background px-3.5 py-1 text-xs font-bold text-foreground shadow-xs">
               Done for you
             </span>
           </div>
 
-          <p className="mt-6 text-sm font-semibold uppercase tracking-wider opacity-90">
+          <p className="mt-6 text-sm font-semibold uppercase tracking-wider opacity-80">
             We build it for you
           </p>
           <h3 className="mt-2 text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold leading-none tracking-[-0.03em]">
             AI Work Sprints
           </h3>
-          <p className="mt-6 leading-relaxed opacity-95">
+          <p className="mt-6 leading-relaxed opacity-90">
             Bring us a project you want finished. That could be a service page for your agency, a
             batch of AI spokesperson videos, a customer onboarding flow, or a custom AI skill your
             team can use again.
           </p>
-          <p className="mt-5 leading-relaxed opacity-95">
+          <p className="mt-5 leading-relaxed opacity-90">
             <span className="font-bold">A good fit when you can say:</span> “Here’s what I need
             ready for launch.”
           </p>
           <div className="mt-auto pt-10">
             <Link
               to="/ai-work-sprints"
-              className="inline-flex w-full items-center justify-center rounded-full bg-ink px-6 py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="taffy-cta inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 font-semibold"
             >
               See AI Work Sprints
             </Link>
@@ -51,10 +51,10 @@ export function OffersSection() {
         </div>
 
         {/* Right card: AI Operations Manager */}
-        <div className="flex flex-col rounded-[28px] bg-ink p-8 text-foreground md:p-10">
+        <div className="taffy-lift flex flex-col rounded-[28px] bg-ink p-8 text-primary-foreground md:p-10">
           <div>
             <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white/95 shadow-xs">
-              Fractional COO &amp; Business Management
+              Fractional COO & Business Management
             </span>
           </div>
 
@@ -76,7 +76,7 @@ export function OffersSection() {
           <div className="mt-auto pt-10">
             <Link
               to="/ai-operations-manager"
-              className="inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+              className="inline-flex w-full items-center justify-center rounded-full bg-background px-6 py-3.5 font-semibold text-foreground transition-opacity hover:opacity-90"
             >
               See the AI Operations Manager
             </Link>

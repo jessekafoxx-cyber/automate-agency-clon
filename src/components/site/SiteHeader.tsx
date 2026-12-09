@@ -53,10 +53,10 @@ export function SiteHeader() {
           Client login
         </a>
         <details className="group relative lg:hidden">
-          <summary className="cursor-pointer list-none rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
+          <summary className="cursor-pointer list-none rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
             Menu
           </summary>
-          <div className="absolute right-0 top-12 z-50 flex w-56 flex-col rounded-2xl border border-border bg-background p-2 shadow-lg">
+          <div className="absolute right-0 top-12 z-50 flex w-56 flex-col rounded-2xl border border-border bg-card p-2 shadow-lg">
             {NAV.map((item) => (
               <Link
                 key={item.label}
@@ -74,10 +74,7 @@ export function SiteHeader() {
             </a>
           </div>
         </details>
-        <a
-          href={CALENDLY_URL}
-          className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-        >
+        <a href={CALENDLY_URL} className="taffy-cta rounded-full px-5 py-2.5 text-sm font-semibold">
           Book a call
         </a>
       </div>

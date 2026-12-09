@@ -8,45 +8,63 @@ const CHECKLIST = [
   "Your coach has a brief for each onboarding call.",
 ];
 
+const ACCENT = "font-serif font-normal italic text-sky";
+
 export function HeroSection() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 pb-16 pt-6 md:pt-10">
       <div className="grid items-center gap-12 md:grid-cols-[1.05fr_1fr]">
         <div>
-          <span className="pill-label mb-8 flex w-fit">
+          <span className="pill-label taffy-rise mb-8 flex w-fit">
             AI Work Sprints · AI Operations Manager
           </span>
-          <h1 className="text-[clamp(2.9rem,6.4vw,5.6rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-foreground">
+          <h1
+            className="taffy-rise text-[clamp(2.9rem,6.4vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-foreground"
+            style={{ animationDelay: "80ms" }}
+          >
             Put AI to work on your next{" "}
-            <span className="relative inline-block font-serif font-normal italic text-sky">
+            <span className={`relative inline-block ${ACCENT}`}>
               launch
               <Scribble variant="circle" />
             </span>{" "}
             and the work that follows.
           </h1>
-          <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
+          <p
+            className="taffy-rise mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground"
+            style={{ animationDelay: "160ms" }}
+          >
             We use AI to build sales pages, produce campaign content, and manage what happens when
             leads and customers come in. Hire us to finish a specific project or run that part of
             your business week to week.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="taffy-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
             <a
               href="#ways"
-              className="rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+              className="taffy-cta inline-flex items-center justify-center rounded-full px-6 py-3.5 text-[15px] font-semibold"
             >
               See the two ways to work with us
             </a>
             <a
               href="#how"
-              className="rounded-full border border-border px-6 py-3.5 text-[15px] font-semibold text-foreground transition-colors hover:bg-muted"
+              className="inline-flex items-center justify-center rounded-full border border-border bg-background px-6 py-3.5 text-[15px] font-semibold text-foreground shadow-xs transition-colors hover:bg-muted"
             >
               See how it works
             </a>
           </div>
+          <p
+            className="taffy-rise mt-6 text-sm text-muted-foreground"
+            style={{ animationDelay: "320ms" }}
+          >
+            <span className="font-semibold text-foreground">Since 2019</span> in marketing and
+            operations · Coaches, agencies, ecommerce & nonprofits
+          </p>
         </div>
 
         <div className="relative">
-          <div className="relative overflow-hidden rounded-[28px] bg-cream">
+          <div
+            className="taffy-rise relative overflow-hidden rounded-[28px] bg-mint"
+            style={{ animationDelay: "200ms" }}
+          >
             <img
               src={IMG.founder}
               alt="Jesseka Foxx, Founder"
@@ -56,7 +74,10 @@ export function HeroSection() {
               Jesseka Foxx, Founder
             </span>
           </div>
-          <div className="absolute -bottom-6 -left-4 w-[78%] rounded-2xl border border-border bg-background p-5 shadow-xl md:-left-10">
+          <div
+            className="taffy-rise absolute -bottom-6 -left-4 w-[78%] rounded-2xl border border-border bg-card p-5 shadow-xl md:-left-10"
+            style={{ animationDelay: "420ms" }}
+          >
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-sm font-bold text-foreground">Ready for launch</h2>
               <span className="text-xs text-muted-foreground">Example handoff</span>
@@ -78,10 +99,18 @@ export function HeroSection() {
         </div>
       </div>
 
-      <p className="mt-24 border-y border-border py-5 text-sm text-muted-foreground">
-        Marketing and operations experience across agencies, coaching companies, digital product
-        businesses, ecommerce brands, and nonprofits since 2019.
-      </p>
+      <div className="mt-24 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-border py-5 text-sm text-muted-foreground">
+        <span className="font-semibold text-foreground">Experience across</span>
+        <span>Coaching companies</span>
+        <span aria-hidden>·</span>
+        <span>Digital product businesses</span>
+        <span aria-hidden>·</span>
+        <span>Marketing agencies</span>
+        <span aria-hidden>·</span>
+        <span>Ecommerce brands</span>
+        <span aria-hidden>·</span>
+        <span>Nonprofits</span>
+      </div>
     </section>
   );
 }

@@ -50,8 +50,20 @@ export function FaqSection() {
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 pb-24">
-        <div className="glow-panel rounded-[32px] px-8 py-16 md:px-16">
-          <h2 className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-ink px-8 py-16 text-primary-foreground md:px-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-peach opacity-50 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 left-1/3 -z-10 h-72 w-72 rounded-full bg-mint opacity-40 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-16 top-10 -z-10 h-64 w-64 rounded-full bg-lilac opacity-30 blur-3xl"
+          />
+          <h2 className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
             What’s the first job you want AI to take on?
           </h2>
           <p className="mt-5 max-w-xl text-lg opacity-80">

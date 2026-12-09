@@ -4,7 +4,7 @@ import { Scribble } from "./Scribble";
 
 const DECISIONS = [
   {
-    title: "Try the workshop first",
+    title: "Join the $97 workshop",
     body: "Spend a day with us building a real AI setup for one of your offers. You leave with a working draft and a clear picture of what an AI Work Sprint or AI Operations Manager would take on next.",
     cta: "Join the $97 workshop →",
     to: "/workshop" as const,
@@ -53,20 +53,21 @@ export function StorySection() {
 
       <section className="mx-auto max-w-[1200px] px-6 pb-24">
         <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-          Not ready to go all in? Consider these instead.
+          Not ready to go all in?{" "}
+          <span className="font-serif font-normal italic text-sky">Consider these instead.</span>
         </h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {DECISIONS.map((d) => {
-            const cls = `group flex flex-col rounded-3xl border p-8 transition-transform hover:-translate-y-1 ${
+            const cls = `taffy-lift group flex flex-col rounded-3xl border p-8 ${
               d.featured
-                ? "border-brand bg-brand text-brand-foreground"
-                : "border-border bg-background text-foreground"
+                ? "border-ink bg-ink text-primary-foreground"
+                : "border-border bg-card text-foreground hover:bg-cream"
             }`;
             const inner = (
               <>
                 <h3 className="text-xl font-bold">{d.title}</h3>
                 <p
-                  className={`mt-3 leading-relaxed ${d.featured ? "opacity-95" : "text-muted-foreground"}`}
+                  className={`mt-3 leading-relaxed ${d.featured ? "opacity-80" : "text-muted-foreground"}`}
                 >
                   {d.body}
                 </p>

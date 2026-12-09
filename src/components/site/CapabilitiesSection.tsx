@@ -40,15 +40,20 @@ const IN_BUSINESS = [
 
 type Item = { title: string; body: string };
 
-function Column({ heading, items }: { heading: string; items: Item[] }) {
+const COL_TONE = ["bg-mint", "bg-peach", "bg-lilac", "bg-card border border-border"];
+
+function Column({ heading, items, offset }: { heading: string; items: Item[]; offset: number }) {
   return (
     <div>
       <h3 className="text-2xl font-bold text-foreground">{heading}</h3>
-      <ul className="mt-8 divide-y divide-border border-y border-border">
-        {items.map((i) => (
-          <li key={i.title} className="py-6">
+      <ul className="mt-8 space-y-4">
+        {items.map((i, idx) => (
+          <li
+            key={i.title}
+            className={`taffy-lift rounded-2xl p-6 ${COL_TONE[(idx + offset) % COL_TONE.length]}`}
+          >
             <p className="font-bold text-foreground">{i.title}</p>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{i.body}</p>
+            <p className="mt-2 leading-relaxed text-foreground/75">{i.body}</p>
           </li>
         ))}
       </ul>
@@ -58,23 +63,25 @@ function Column({ heading, items }: { heading: string; items: Item[] }) {
 
 export function CapabilitiesSection() {
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-24">
-      <span className="pill-label mb-6 flex w-fit">Where AI works</span>
-      <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-        Choose where AI works{" "}
-        <span className="relative inline-block font-serif font-normal italic text-sky">
-          on your business and in it.
-          <Scribble />
-        </span>
-      </h2>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
-        We bring frameworks, reusable AI skills, and AI Double Agents to the jobs that span both
-        sides of a sale. You can start with the work that brings buyers in or the work that takes
-        care of them afterward.
-      </p>
-      <div className="mt-14 grid gap-12 md:grid-cols-2">
-        <Column heading="Work on the business" items={ON_BUSINESS} />
-        <Column heading="Work in the business" items={IN_BUSINESS} />
+    <section className="bg-cream py-24">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <span className="pill-label mb-6 flex w-fit">Where AI works</span>
+        <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
+          Choose where AI works{" "}
+          <span className="relative inline-block font-serif font-normal italic text-sky">
+            on your business and in it.
+            <Scribble />
+          </span>
+        </h2>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          We bring frameworks, reusable AI skills, and AI Double Agents to the jobs that span both
+          sides of a sale. You can start with the work that brings buyers in or the work that takes
+          care of them afterward.
+        </p>
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <Column heading="Work on the business" items={ON_BUSINESS} offset={0} />
+          <Column heading="Work in the business" items={IN_BUSINESS} offset={2} />
+        </div>
       </div>
     </section>
   );

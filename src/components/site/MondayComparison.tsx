@@ -4,7 +4,7 @@ const OPEN_TASKS = [
   {
     label: "Approve this week's invoices",
     rotate: "-rotate-1",
-    tone: "border-[#eab308] bg-[#fde047] text-[#1a1a1a]",
+    tone: "border-[#ca8a04] bg-[#fde047] text-[#1a1a1a]",
   },
   {
     label: "Review the hiring pipeline",
@@ -24,7 +24,7 @@ const OPEN_TASKS = [
   {
     label: "Prep the monthly ops review",
     rotate: "rotate-1",
-    tone: "border-[#eab308] bg-[#fde047] text-[#1a1a1a]",
+    tone: "border-[#ca8a04] bg-[#fde047] text-[#1a1a1a]",
   },
   {
     label: "Confirm contractor schedules",
@@ -46,7 +46,7 @@ export function MondayComparison() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {/* Left card: Monday now */}
-        <div className="flex flex-col justify-between rounded-[28px] border border-white/15 bg-white/[0.08] p-8 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.5)] md:p-10">
+        <div className="flex flex-col justify-between rounded-[28px] border border-border bg-card p-8 shadow-sm md:p-10">
           <div>
             <h3 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
               Monday now
@@ -60,7 +60,7 @@ export function MondayComparison() {
             {OPEN_TASKS.map((task) => (
               <span
                 key={task.label}
-                className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold shadow-[0_4px_20px_-6px_rgba(0,0,0,0.45)] transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm ${task.rotate} ${task.tone}`}
+                className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold shadow-sm transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm ${task.rotate} ${task.tone}`}
               >
                 {task.label}
               </span>
@@ -69,37 +69,37 @@ export function MondayComparison() {
         </div>
 
         {/* Right card: Monday with AI doing the work */}
-        <div className="flex flex-col justify-between rounded-[28px] border border-border bg-background p-8 shadow-sm md:p-10">
+        <div className="flex flex-col justify-between rounded-[28px] bg-ink p-8 text-primary-foreground md:p-10">
           <div>
-            <h3 className="text-xl font-bold tracking-tight text-foreground md:text-2xl">
+            <h3 className="text-xl font-bold tracking-tight md:text-2xl">
               Monday with AI doing the work
             </h3>
-            <p className="mt-1 text-sm text-muted-foreground md:text-base">
+            <p className="mt-1 text-sm text-primary-foreground/70 md:text-base">
               A short briefing is waiting. A few things need your eye.
             </p>
           </div>
 
-          <ul className="mt-8 space-y-4 text-sm font-medium text-foreground sm:text-[15px]">
+          <ul className="mt-8 space-y-4 text-sm font-medium sm:text-[15px]">
             <li className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
+              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-success" />
               <span>Invoices matched and sent for approval</span>
             </li>
             <li className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
+              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-success" />
               <span>Hiring pipeline updated and candidates scored</span>
             </li>
             <li className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
+              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-success" />
               <span>Team priorities posted with owners and dates</span>
             </li>
             <li className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
+              <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-success" />
               <span>Overdue payments chased with reminders</span>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex items-center gap-3 font-semibold">
               <span
                 aria-hidden="true"
-                className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-foreground/60"
+                className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-primary-foreground/60"
               />
               <span>Two things for you to decide</span>
             </li>

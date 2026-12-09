@@ -18,6 +18,8 @@ const STEPS = [
   },
 ];
 
+const PASTEL = ["bg-mint", "bg-peach", "bg-lilac"];
+
 export function HowSection() {
   return (
     <section id="how" className="mx-auto max-w-[1200px] px-6 py-24">
@@ -28,13 +30,13 @@ export function HowSection() {
         Start with the job. Build the AI setup around it.
       </h3>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
-        {STEPS.map((s) => (
-          <div key={s.n} className="rounded-3xl border border-border bg-background p-7">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand-foreground">
+        {STEPS.map((s, i) => (
+          <div key={s.n} className={`taffy-lift rounded-3xl p-7 ${PASTEL[i % 3]}`}>
+            <span className="taffy-cta flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold">
               {s.n}
             </span>
             <h4 className="mt-6 text-xl font-bold text-foreground">{s.title}</h4>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{s.body}</p>
+            <p className="mt-2 leading-relaxed text-foreground/75">{s.body}</p>
           </div>
         ))}
       </div>

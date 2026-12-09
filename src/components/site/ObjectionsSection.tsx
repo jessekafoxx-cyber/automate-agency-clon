@@ -6,19 +6,28 @@ const QUOTES = [
   "“We’re getting leads. I need someone to own what happens after that.”",
 ];
 
+const TONE = [
+  "bg-mint text-foreground",
+  "bg-ink text-primary-foreground",
+  "bg-peach text-foreground",
+  "bg-lilac text-foreground",
+  "bg-card border border-border text-foreground",
+];
+
 export function ObjectionsSection() {
   return (
     <section className="bg-cream py-24">
       <div className="mx-auto max-w-[1200px] px-6">
         <span className="pill-label mb-6 flex w-fit">Why it stalls</span>
         <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-          You know what needs to happen. It’s still on your list.
+          You know what needs to happen.{" "}
+          <span className="font-serif font-normal italic text-sky">It’s still on your list.</span>
         </h2>
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {QUOTES.map((q) => (
+        <ul className="mt-12 flex flex-wrap gap-4">
+          {QUOTES.map((q, i) => (
             <li
               key={q}
-              className="rounded-3xl bg-background p-7 text-lg font-semibold leading-snug text-foreground"
+              className={`taffy-lift max-w-md rounded-3xl p-7 text-lg font-semibold leading-snug ${TONE[i % TONE.length]}`}
             >
               {q}
             </li>

@@ -130,10 +130,7 @@ export function StickyBar() {
   return (
     <div className="fixed bottom-5 left-1/2 z-40 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 rounded-full bg-ink px-5 py-3 text-sm text-primary-foreground shadow-xl">
       <span className="font-medium">Two ways to work with us</span>
-      <a
-        href="#ways"
-        className="rounded-full bg-brand px-4 py-1.5 font-semibold text-brand-foreground"
-      >
+      <a href="#ways" className="taffy-cta rounded-full px-4 py-1.5 font-semibold">
         See them
       </a>
     </div>

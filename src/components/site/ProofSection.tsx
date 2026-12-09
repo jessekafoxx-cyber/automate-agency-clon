@@ -17,29 +17,29 @@ const DELIVERED = [
   },
 ];
 
+const TONE = ["bg-mint", "bg-peach", "bg-lilac", "bg-card border border-border"];
+
 export function ProofSection() {
   return (
-    <section className="bg-cream py-24">
-      <div className="mx-auto max-w-[1200px] px-6">
-        <span className="pill-label flex w-fit">What our AI processes delivered</span>
-        <h2 className="mt-4 max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-          The systems we built and the results they{" "}
-          <span className="font-serif font-normal italic text-sky">delivered.</span>
-        </h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          These are the AI processes and systems we set up for clients — and what they produced once
-          they were running.
-        </p>
+    <section className="mx-auto max-w-[1200px] px-6 py-24">
+      <span className="pill-label flex w-fit">What our AI processes delivered</span>
+      <h2 className="mt-4 max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
+        The systems we built and the results they{" "}
+        <span className="font-serif font-normal italic text-sky">delivered.</span>
+      </h2>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        These are the AI processes and systems we set up for clients — and what they produced once
+        they were running.
+      </p>
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-2">
-          {DELIVERED.map((c) => (
-            <li key={c.title} className="rounded-3xl bg-background p-8">
-              <h3 className="text-xl font-bold text-foreground">{c.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{c.body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="mt-12 grid gap-4 md:grid-cols-2">
+        {DELIVERED.map((c, i) => (
+          <li key={c.title} className={`taffy-lift rounded-3xl p-8 ${TONE[i % TONE.length]}`}>
+            <h3 className="text-xl font-bold text-foreground">{c.title}</h3>
+            <p className="mt-3 leading-relaxed text-foreground/75">{c.body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
