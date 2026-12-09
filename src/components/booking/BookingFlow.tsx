@@ -120,7 +120,7 @@ export function BookingFlow() {
 
       {/* STEP 1 — Details first, calendar blurred until submitted */}
       {step === 1 && (
-        <div className="grid gap-8 md:grid-cols-[1fr_1.1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
           <form onSubmit={handleDetailsSubmit} className="space-y-5">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-foreground">

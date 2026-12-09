@@ -71,7 +71,7 @@ function BookPage() {
           </p>
         </section>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <div className="mt-14 grid gap-6 lg:grid-cols-[2fr_1fr]">
           <BookingFlow />
 
           <aside className="flex flex-col gap-6">
