@@ -2,32 +2,32 @@ import { Scribble } from "./Scribble";
 
 const OPEN_TASKS = [
   {
-    label: "Edit that video from last week",
+    label: "Approve this week's invoices",
     rotate: "-rotate-1",
     tone: "border-[#fde047]/70 bg-[#fde047]/85 text-[#1a1a1a]",
   },
   {
-    label: "Post something on socials",
+    label: "Review the hiring pipeline",
     rotate: "rotate-1",
     tone: "border-[#fdba74]/70 bg-[#fdba74]/85 text-[#1a1a1a]",
   },
   {
-    label: "Check the ads",
+    label: "Set the team's priorities",
     rotate: "rotate-0",
     tone: "border-[#7dd3fc]/70 bg-[#7dd3fc]/85 text-[#1a1a1a]",
   },
   {
-    label: "Send the newsletter",
+    label: "Chase overdue client payments",
     rotate: "-rotate-1",
     tone: "border-[#fdba74]/70 bg-[#fdba74]/85 text-[#1a1a1a]",
   },
   {
-    label: "Fix the website on mobile",
+    label: "Prep the monthly ops review",
     rotate: "rotate-1",
     tone: "border-[#fde047]/70 bg-[#fde047]/85 text-[#1a1a1a]",
   },
   {
-    label: "Follow up last week's leads",
+    label: "Confirm contractor schedules",
     rotate: "-rotate-0.5",
     tone: "border-[#7dd3fc]/70 bg-[#7dd3fc]/85 text-[#1a1a1a]",
   },
@@ -82,19 +82,19 @@ export function MondayComparison() {
           <ul className="mt-8 space-y-4 text-sm font-medium text-foreground sm:text-[15px]">
             <li className="flex items-center gap-3">
               <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
-              <span>Your video edited, captioned and posted</span>
+              <span>Invoices matched and sent for approval</span>
             </li>
             <li className="flex items-center gap-3">
               <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
-              <span>Ads checked and adjusted</span>
+              <span>Hiring pipeline updated and candidates scored</span>
             </li>
             <li className="flex items-center gap-3">
               <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
-              <span>Newsletter written in your voice</span>
+              <span>Team priorities posted with owners and dates</span>
             </li>
             <li className="flex items-center gap-3">
               <span aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rounded-full bg-[#10b981]" />
-              <span>Leads followed up</span>
+              <span>Overdue payments chased with reminders</span>
             </li>
             <li className="flex items-center gap-3">
               <span
