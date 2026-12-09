@@ -6,7 +6,6 @@ const NAV = [
   { label: "AI Operations Manager", to: "/ai-operations-manager" },
   { label: "Workshop", to: "/workshop" },
   { label: "Pricing", to: "/pricing" },
-  { label: "Customers", to: "/customers" },
   { label: "About", to: "/about" },
 ] as const;
 

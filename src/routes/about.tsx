@@ -2,16 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Scribble } from "@/components/site/Scribble";
-import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
+import { CALENDLY_URL, IMG, SITE_ORIGIN } from "@/lib/site-content";
 import { CARD, EYEBROW, H2, SECTION } from "@/components/workshop/styles";
 
-const TITLE = "About Automation Agency | Since 2014";
+const TITLE = "About Subtasks.ai | AI Operations Since 2019";
 const DESCRIPTION =
-  "Automation Agency started in 2014 doing marketing and tech work for small businesses. Meet the team and see how we moved into AI.";
-const HERO_IMAGE =
-  "https://vibe.filesafe.space/1796739051909256960/assets/233bca96-d337-4112-8f6c-e34a3d988262.webp";
-const TEAM_IMAGE =
-  "https://vibe.filesafe.space/1796739051909256960/assets/f78d4d54-cd4f-4b75-bde5-ade7a2515c7c.webp";
+  "Subtasks.ai helps business owners productize what they sell, shorten their sales cycle, and deliver results with AI. Meet the founder and see the businesses we've helped operate.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -21,47 +17,63 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: HERO_IMAGE },
+      { property: "og:image", content: IMG.founder },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: HERO_IMAGE },
+      { name: "twitter:image", content: IMG.founder },
     ],
   }),
   component: AboutPage,
 });
 
-const TIMELINE = [
+const ACCENT = "font-serif font-normal italic text-sky";
+
+const AREAS = [
   {
-    year: "2014",
-    text: "Automation Agency starts, doing marketing and tech tasks for small businesses.",
+    title: "Traffic",
+    body: "Getting your offers in front of more potential customers.",
   },
   {
-    year: "2015 to 2016",
-    text: "We become certified consultants for Ontraport and ActiveCampaign, and start using AI to sort incoming work.",
+    title: "Conversion",
+    body: "Shortening the time it takes to turn interest into revenue.",
   },
-  { year: "2018", text: "Alvin, our first AI assistant, starts routing tasks." },
-  { year: "2023", text: "We launch AI copywriting for clients." },
   {
-    year: "2026",
-    text: "We launch AI Work Sprints and the AI Operations Manager to put AI to work on launches and the work that follows.",
+    title: "Delivery",
+    body: "Reducing the time, labor, and cost of delivering what you sell.",
   },
 ];
 
-const ROLES = [
-  { title: "Project managers", body: "Plan the work and make sure it's done on time." },
-  { title: "Graphic designers", body: "Lead magnets, slide decks and brand graphics." },
-  { title: "Video editors", body: "From raw footage to ready to publish." },
-  { title: "Web developers", body: "Landing pages, full sites and ongoing upkeep." },
-  { title: "Automation experts", body: "Email sequences, CRM setup and AI employees." },
-];
-
-const BELIEFS = [
+const STATS = [
   {
-    title: "Systemise the routine, humanise the exceptions",
-    body: "AI handles what's predictable. People bring judgement and care.",
+    value: "$2.89M+",
+    label: "In conversion value across an ecommerce advertising account we supported.",
+  },
+  { value: "3,000+", label: "New registrants generated for a workforce development organization." },
+  {
+    value: "3,000+",
+    label:
+      "Members supported through the backend operations of a digital business education community.",
   },
   {
-    title: "Own your mistakes and learn from them",
-    body: "We fix what we get wrong, and get better.",
+    value: "$22K+",
+    label: "In revenue generated from a new subscription launch with $4,000 in advertising spend.",
+  },
+];
+
+const WAYS = [
+  {
+    tag: "AI Ops Lab",
+    title: "AI Ops Lab",
+    body: "Productize your services and install the AI employees to help you sell and deliver them.",
+  },
+  {
+    tag: "AI Work Sprints",
+    title: "AI Work Sprints",
+    body: "Hire our operators to complete a defined project from planning through handoff.",
+  },
+  {
+    tag: "AI Operations Manager",
+    title: "AI Operations Manager",
+    body: "Bring in an experienced operator to manage your AI systems and oversee ongoing execution.",
   },
 ];
 
@@ -70,145 +82,210 @@ function AboutPage() {
     <div className="taffy min-h-screen text-foreground">
       <SiteHeader />
       <main>
+        {/* Hero */}
         <section className="mx-auto max-w-[1200px] px-6 pb-20 pt-6 md:pt-10">
           <div className="grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">
             <div>
               <h1 className="text-[clamp(2.7rem,5.6vw,4.8rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground">
-                Years of doing this work{" "}
-                <span className="relative inline-block">
-                  by hand
-                  <Scribble />
-                </span>
-                . Now AI does much of it.
+                We've spent years running businesses behind the scenes. Now we're building{" "}
+                <span className={ACCENT}>AI teams</span> to do the work.
               </h1>
               <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-                We began in 2014 as a small team doing marketing and tech jobs for owners. After
-                more than 750,000 tasks, we know which work AI can take on, and where a person still
-                needs to be involved.
+                Subtasks.ai helps business owners productize what they sell, shorten their sales
+                cycle, and deliver results for their customers with AI.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={`${SITE_ORIGIN}/#ways`}
-                  className="rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+                  className="taffy-cta px-7 py-3.5 text-[15px] font-semibold"
                 >
-                  See the two ways to work with us
+                  Explore ways to work with us
                 </a>
               </div>
             </div>
-            <div className="relative overflow-hidden rounded-[28px] bg-cream">
+            <div className="relative overflow-hidden rounded-[28px] bg-mint">
               <img
-                src={HERO_IMAGE}
-                alt="Carl Taylor, founder of Automation Agency"
-                className="aspect-[4/5] w-full object-cover"
+                src={IMG.founder}
+                alt="Jesseka Foxx, founder of Subtasks.ai"
+                className="aspect-[4/5] w-full object-cover object-top"
               />
-              <span className="absolute left-5 top-5 rounded-full bg-background/90 px-3 py-1 text-sm font-semibold text-foreground">
-                Carl Taylor, founder
+              <span className="absolute left-5 top-5 rounded-full bg-background/90 px-3 py-1 text-sm font-semibold text-foreground shadow-xs">
+                Jesseka Foxx, founder
               </span>
             </div>
           </div>
         </section>
 
+        {/* Our background */}
         <section className={SECTION}>
-          <h2 className={H2}>Why we exist.</h2>
-          <div className="mt-12 grid gap-12 md:grid-cols-2">
-            <div>
-              <p className="text-[26px] font-medium leading-[1.2] tracking-[-0.02em] text-foreground">
-                Our mission is to help business owners keep up with the AI shift, without having to
-                work out all of it alone.
-              </p>
-            </div>
+          <p className={EYEBROW}>Our background</p>
+          <h2 className={`${H2} mt-4 max-w-3xl`}>
+            The work behind the businesses we've helped operate.
+          </h2>
+          <div className="mt-12 grid gap-12 md:grid-cols-[1fr_1fr]">
             <div className="space-y-5 leading-relaxed text-muted-foreground">
               <p>
-                Carl Taylor has been in business for about 25 years. He started with websites, moved
-                into home automation, then ran an IT company for eight years. His team installed the
-                systems and then looked after them, so the owner didn't have to.
+                Our background is in marketing, technology, and business operations. We've managed
+                the campaigns, coordinated the teams, launched the products, and handled the work
+                that comes with serving thousands of customers.
               </p>
               <p>
-                In 2014 he started Automation Agency. Owners sent in the tasks they didn't have time
-                for, and our team, the Automation Heroes, got them done. More than 40 people have
-                worked on it over the years.
+                Today, we take those same frameworks and use them to build businesses that require
+                less of the owner's time to operate.
               </p>
-              <p>
-                In 2016 we began using AI inside our own business to sort incoming requests and send
-                each one to the right person. Today AI can do much of the work itself.
+            </div>
+            <div className="rounded-[28px] border-2 border-ink bg-background p-8">
+              <h3 className="text-2xl font-bold text-foreground">Meet Jesseka Foxx</h3>
+              <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                Founder of Subtasks.ai
               </p>
-              <p>
-                The job has come full circle. We install AI in your business and help you keep it
-                running, or we run it for you.
-              </p>
+              <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
+                <p>
+                  I've spent most of my career being the person business owners bring in when
+                  they're ready to grow beyond what they can manage themselves.
+                </p>
+                <p>
+                  My background is in computer science, marketing, and business operations. Since
+                  2019, I've worked with agencies, ecommerce brands, coaching companies, and
+                  nonprofits in roles ranging from account management and media buying to serving as
+                  a fractional COO.
+                </p>
+                <p>
+                  I've been responsible for figuring out how businesses acquire customers, generate
+                  sales, deliver their offers profitably, and manage the people and technology
+                  responsible for making it all happen.
+                </p>
+                <p>
+                  And somewhere along the way, I started questioning how much of that work actually
+                  required another hire, another meeting, or another monthly retainer.
+                </p>
+                <p className="font-semibold text-foreground">That's where Subtasks.ai comes in.</p>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* What we believe */}
         <section className={SECTION}>
-          <h2 className={H2}>How we got here.</h2>
-          <ol className="mt-12 space-y-8 border-l border-border pl-8">
-            {TIMELINE.map((t) => (
-              <li key={t.year} className="relative">
-                <span
-                  className="absolute -left-[37px] top-2 h-3 w-3 rounded-full bg-sky"
-                  aria-hidden="true"
-                />
-                <p className="text-2xl font-bold text-foreground">{t.year}</p>
-                <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">{t.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className={SECTION}>
-          <h2 className={H2}>The people behind it.</h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            More than 30 specialists work at Automation Agency, including project managers,
-            designers, video editors, web developers and automation experts. We call them the
-            Automation Heroes.
-          </p>
-          <img
-            src={TEAM_IMAGE}
-            alt="The Automation Agency team on a video call"
-            loading="lazy"
-            className="mt-12 w-full rounded-[28px] object-cover"
-          />
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {ROLES.map((r) => (
-              <div key={r.title} className="rounded-[24px] bg-cream p-7">
-                <h3 className="text-xl font-bold text-foreground">{r.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{r.body}</p>
-              </div>
-            ))}
+          <p className={EYEBROW}>What we believe</p>
+          <h2 className={`${H2} mt-4 max-w-3xl`}>
+            A small team should be able to run a much bigger business.
+          </h2>
+          <div className="mt-10 grid gap-12 md:grid-cols-[1.1fr_1fr]">
+            <div className="space-y-5 leading-relaxed text-muted-foreground">
+              <p>
+                You should be able to launch a new offer without spending months coordinating a
+                team. You should be able to take on another client without immediately looking for
+                another contractor. And you should be able to make money from your expertise before
+                committing to weeks of implementation.
+              </p>
+              <p>
+                AI makes a lot of that possible when you have the right business model and operating
+                systems behind it.
+              </p>
+            </div>
+            <div className="rounded-[24px] bg-cream p-8">
+              <p className="text-lg leading-relaxed text-foreground">
+                That's why we focus on three areas.
+              </p>
+              <ul className="mt-6 space-y-4">
+                {AREAS.map((a) => (
+                  <li key={a.title}>
+                    <p className="text-lg font-bold text-foreground">{a.title}</p>
+                    <p className="mt-1 leading-relaxed text-muted-foreground">{a.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
+        {/* Stats / frameworks */}
         <section className={SECTION}>
-          <h2 className={H2}>What we believe.</h2>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {BELIEFS.map((b) => (
-              <div key={b.title} className={CARD}>
-                <h3 className="text-xl font-bold text-foreground">{b.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{b.body}</p>
+          <p className={EYEBROW}>The results</p>
+          <h2 className={`${H2} mt-4 max-w-3xl`}>
+            Frameworks from real businesses we've helped operate.
+          </h2>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {STATS.map((s) => (
+              <div key={s.label} className={`${CARD} taffy-lift`}>
+                <p className="text-4xl font-extrabold tracking-[-0.03em] text-foreground">
+                  {s.value}
+                </p>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{s.label}</p>
               </div>
             ))}
           </div>
+          <a
+            href={`${SITE_ORIGIN}/#ways`}
+            className="mt-10 inline-flex font-semibold underline underline-offset-4"
+          >
+            Explore our client work →
+          </a>
         </section>
 
+        {/* Future of work */}
+        <section className={SECTION}>
+          <p className={EYEBROW}>The future of work</p>
+          <h2 className={`${H2} mt-4 max-w-3xl`}>A smaller team with more capacity.</h2>
+          <div className="mt-10 grid gap-12 md:grid-cols-2">
+            <div className="space-y-5 leading-relaxed text-muted-foreground">
+              <p>
+                We see business owners working alongside AI employees that understand their offers,
+                follow established processes, and complete recurring work on a schedule.
+              </p>
+              <p>
+                An AI operator manages those systems. A business owner provides direction, makes
+                decisions, and approves the work that needs their expertise.
+              </p>
+              <p>
+                For some businesses, that means a solo founder running an agency. For others, it's
+                an existing team serving more customers without increasing payroll at the same rate.
+              </p>
+              <p className="font-semibold text-foreground">
+                Our job is to help you build the version that makes sense for your business.
+              </p>
+            </div>
+            <div className="rounded-[28px] bg-ink p-8 text-primary-foreground">
+              <p className="text-[26px] font-medium leading-[1.25] tracking-[-0.02em]">
+                "I want business owners to have the freedom to decide how involved they want to be
+                in the day-to-day operations of a business they own."
+              </p>
+              <p className="mt-8 text-sm font-semibold opacity-90">Jesseka Foxx</p>
+              <p className="text-sm opacity-70">Founder & AI Operations Strategist, Subtasks.ai</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Ways to work with us */}
         <section className="mx-auto max-w-[1200px] px-6 pb-24">
-          <div className="rounded-[32px] bg-ink px-8 py-16 text-primary-foreground md:px-16">
-            <h2 className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">
-              Two ways to work with us.
+          <div className="rounded-[32px] bg-cream px-8 py-16 md:px-16">
+            <h2 className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground">
+              Build your own AI team or put ours to work.
             </h2>
-            <p className="mt-5 max-w-xl text-lg opacity-80">
-              Bring us a project to finish with AI Work Sprints, or have an AI Operations Manager
-              run it for you every week.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-6">
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {WAYS.map((w) => (
+                <div
+                  key={w.title}
+                  className="rounded-[24px] border border-border bg-background p-7 taffy-lift"
+                >
+                  <span className="rounded-full bg-mint/60 px-3 py-1 text-xs font-semibold text-foreground">
+                    {w.tag}
+                  </span>
+                  <h3 className="mt-4 text-xl font-bold text-foreground">{w.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{w.body}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
               <a
                 href={`${SITE_ORIGIN}/#ways`}
-                className="rounded-full bg-brand px-7 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+                className="taffy-cta px-7 py-3.5 text-[15px] font-semibold"
               >
-                See the two ways
+                Explore ways to work with us
               </a>
               <a href={CALENDLY_URL} className="font-semibold underline underline-offset-4">
-                Book a call
+                Book a Call
               </a>
             </div>
           </div>
