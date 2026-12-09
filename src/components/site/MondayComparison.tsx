@@ -4,32 +4,32 @@ const OPEN_TASKS = [
   {
     label: "Approve this week's invoices",
     rotate: "-rotate-1",
-    tone: "border-[#fde047]/70 bg-[#fde047]/85 text-[#1a1a1a]",
+    tone: "border-[#eab308] bg-[#fde047] text-[#1a1a1a]",
   },
   {
     label: "Review the hiring pipeline",
     rotate: "rotate-1",
-    tone: "border-[#fdba74]/70 bg-[#fdba74]/85 text-[#1a1a1a]",
+    tone: "border-[#ea580c] bg-[#fdba74] text-[#1a1a1a]",
   },
   {
     label: "Set the team's priorities",
     rotate: "rotate-0",
-    tone: "border-[#7dd3fc]/70 bg-[#7dd3fc]/85 text-[#1a1a1a]",
+    tone: "border-[#0284c7] bg-[#7dd3fc] text-[#1a1a1a]",
   },
   {
     label: "Chase overdue client payments",
     rotate: "-rotate-1",
-    tone: "border-[#fdba74]/70 bg-[#fdba74]/85 text-[#1a1a1a]",
+    tone: "border-[#ea580c] bg-[#fdba74] text-[#1a1a1a]",
   },
   {
     label: "Prep the monthly ops review",
     rotate: "rotate-1",
-    tone: "border-[#fde047]/70 bg-[#fde047]/85 text-[#1a1a1a]",
+    tone: "border-[#eab308] bg-[#fde047] text-[#1a1a1a]",
   },
   {
     label: "Confirm contractor schedules",
     rotate: "-rotate-0.5",
-    tone: "border-[#7dd3fc]/70 bg-[#7dd3fc]/85 text-[#1a1a1a]",
+    tone: "border-[#0284c7] bg-[#7dd3fc] text-[#1a1a1a]",
   },
 ];
 
