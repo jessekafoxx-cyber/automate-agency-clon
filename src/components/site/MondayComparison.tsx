@@ -1,5 +1,38 @@
 import { Scribble } from "./Scribble";
 
+const OPEN_TASKS = [
+  {
+    label: "Edit that video from last week",
+    rotate: "-rotate-1",
+    tone: "border-[#fde047]/40 bg-[#fde047]/15",
+  },
+  {
+    label: "Post something on socials",
+    rotate: "rotate-1",
+    tone: "border-[#fdba74]/40 bg-[#fdba74]/15",
+  },
+  {
+    label: "Check the ads",
+    rotate: "rotate-0",
+    tone: "border-[#7dd3fc]/40 bg-[#7dd3fc]/15",
+  },
+  {
+    label: "Send the newsletter",
+    rotate: "-rotate-1",
+    tone: "border-[#fdba74]/40 bg-[#fdba74]/15",
+  },
+  {
+    label: "Fix the website on mobile",
+    rotate: "rotate-1",
+    tone: "border-[#fde047]/40 bg-[#fde047]/15",
+  },
+  {
+    label: "Follow up last week's leads",
+    rotate: "-rotate-0.5",
+    tone: "border-[#7dd3fc]/40 bg-[#7dd3fc]/15",
+  },
+];
+
 export function MondayComparison() {
   return (
     <div className="w-full">
@@ -24,24 +57,14 @@ export function MondayComparison() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-2.5 md:gap-3">
-            <span className="inline-block -rotate-1 rounded-md bg-[#fde047] px-3.5 py-2 text-xs font-semibold text-zinc-900 shadow-sm transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm">
-              Edit that video from last week
-            </span>
-            <span className="inline-block rotate-1 rounded-md bg-[#fdba74] px-3.5 py-2 text-xs font-semibold text-zinc-900 shadow-sm transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm">
-              Post something on socials
-            </span>
-            <span className="inline-block rotate-0 rounded-md bg-[#7dd3fc] px-3.5 py-2 text-xs font-semibold text-zinc-900 shadow-sm transition-transform hover:rotate-1 sm:px-4 sm:py-2.5 sm:text-sm">
-              Check the ads
-            </span>
-            <span className="inline-block -rotate-1 rounded-md bg-[#fdba74] px-3.5 py-2 text-xs font-semibold text-zinc-900 shadow-sm transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm">
-              Send the newsletter
-            </span>
-            <span className="inline-block rotate-1 rounded-md bg-[#fde047] px-3.5 py-2 text-xs font-semibold text-zinc-900 shadow-sm transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm">
-              Fix the website on mobile
-            </span>
-            <span className="inline-block -rotate-0.5 rounded-md bg-[#7dd3fc] px-3.5 py-2 text-xs font-semibold text-zinc-900 shadow-sm transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm">
-              Follow up last week&apos;s leads
-            </span>
+            {OPEN_TASKS.map((task) => (
+              <span
+                key={task.label}
+                className={`inline-block rounded-md border px-3.5 py-2 text-xs font-semibold text-foreground shadow-[0_4px_20px_-6px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/10 backdrop-blur-md transition-transform hover:rotate-0 sm:px-4 sm:py-2.5 sm:text-sm ${task.rotate} ${task.tone}`}
+              >
+                {task.label}
+              </span>
+            ))}
           </div>
         </div>
 
