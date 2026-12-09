@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { endOfMonth, format, startOfMonth } from "date-fns";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Lock } from "lucide-react";
 import { BookingCalendar } from "./BookingCalendar";
 import { INTERESTS, TEAM_SIZES, fetchFreeSlots, getTimezone, submitBooking } from "@/lib/booking";
 import type { BookingFormValues, SlotsByDay } from "@/lib/booking";
@@ -40,6 +40,9 @@ export function BookingFlow() {
   const [submitError, setSubmitError] = useState(false);
 
   const availableDays = useMemo(() => new Set(Object.keys(slotsByDay)), [slotsByDay]);
+
+  // Times stay blurred until the visitor enters their name.
+  const unlocked = form.name.trim().length > 0;
 
   // Load open slots for the visible month whenever the calendar moves.
   useEffect(() => {
@@ -138,44 +141,79 @@ export function BookingFlow() {
               </p>
             )}
 
-            {!slotsError && date && daySlots.length > 0 && (
-              <>
-                <div className="mt-4 grid grid-cols-2 gap-2.5">
-                  {daySlots.map((slot) => {
-                    const isChosen = time === slot;
-                    return (
-                      <button
-                        key={slot}
-                        type="button"
-                        aria-pressed={isChosen}
-                        onClick={() => setTime(slot)}
-                        className={
-                          isChosen
-                            ? "taffy-cta px-4 py-2.5 text-sm"
-                            : "taffy-secondary px-4 py-2.5 text-sm"
-                        }
-                      >
-                        {formatSlot(slot)}
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  Times shown in {getTimezone()}.
-                </p>
-              </>
-            )}
-
-            {!slotsError && date && daySlots.length === 0 && (
-              <p className="mt-4 text-sm text-muted-foreground">
-                No open times on this day. Try another date.
-              </p>
-            )}
-
             {!slotsError && !date && (
               <p className="mt-4 text-sm text-muted-foreground">
                 Open times appear here once you pick a day.
               </p>
+            )}
+
+            {!slotsError && date && (
+              <>
+                {/* Name gate — times stay blurred until a name is entered. */}
+                <label className={`${labelClass} mt-4`}>
+                  Your name
+                  <input
+                    type="text"
+                    value={form.name}
+                    onChange={setField("name")}
+                    placeholder="Type your name to unlock times"
+                    className={inputClass}
+                    autoComplete="name"
+                  />
+                </label>
+
+                <div className="relative mt-5">
+                  <div
+                    className={`grid grid-cols-2 gap-2.5 transition-all duration-300 ${
+                      unlocked ? "" : "pointer-events-none select-none blur-[6px]"
+                    }`}
+                    aria-hidden={!unlocked}
+                  >
+                    {daySlots.length > 0 ? (
+                      daySlots.map((slot) => {
+                        const isChosen = time === slot;
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            aria-pressed={isChosen}
+                            disabled={!unlocked}
+                            onClick={() => setTime(slot)}
+                            className={
+                              isChosen
+                                ? "taffy-cta px-4 py-2.5 text-sm"
+                                : "taffy-secondary px-4 py-2.5 text-sm"
+                            }
+                          >
+                            {formatSlot(slot)}
+                          </button>
+                        );
+                      })
+                    ) : (
+                      <p className="col-span-2 text-sm text-muted-foreground">
+                        No open times on this day. Try another date.
+                      </p>
+                    )}
+                  </div>
+
+                  {!unlocked && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl bg-card/40 text-center backdrop-blur-[1px]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-muted-foreground">
+                        <Lock className="h-4 w-4" />
+                      </span>
+                      <p className="max-w-[14rem] text-xs font-medium text-muted-foreground">
+                        Enter your name above to reveal open times.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {unlocked && daySlots.length > 0 && (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    Times shown in {getTimezone()}.
+                  </p>
+                )}
+              </>
             )}
 
             <button
