@@ -5,7 +5,6 @@ import { CALENDLY_URL } from "@/lib/site-content";
 const NAV = [
   { label: "AI Work Sprints", to: "/ai-work-sprints" },
   { label: "AI Operations Manager", to: "/ai-operations-manager" },
-  { label: "AI Content Team", to: "/ai-content-team" },
   { label: "Workshop", to: "/workshop" },
   { label: "Pricing", to: "/pricing" },
   { label: "About", to: "/about" },

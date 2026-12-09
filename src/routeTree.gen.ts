@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AiContentTeamRouteImport } from './routes/ai-content-team'
 import { Route as AiOperationsManagerRouteImport } from './routes/ai-operations-manager'
 import { Route as AiWorkSprintsRouteImport } from './routes/ai-work-sprints'
 import { Route as BookRouteImport } from './routes/book'
@@ -32,11 +31,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiContentTeamRoute = AiContentTeamRouteImport.update({
-  id: '/ai-content-team',
-  path: '/ai-content-team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiOperationsManagerRoute = AiOperationsManagerRouteImport.update({
@@ -98,7 +92,6 @@ const Workshop2Route = Workshop2RouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/ai-content-team': typeof AiContentTeamRoute
   '/ai-operations-manager': typeof AiOperationsManagerRoute
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
@@ -114,7 +107,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/ai-content-team': typeof AiContentTeamRoute
   '/ai-operations-manager': typeof AiOperationsManagerRoute
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
@@ -131,7 +123,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/ai-content-team': typeof AiContentTeamRoute
   '/ai-operations-manager': typeof AiOperationsManagerRoute
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
@@ -149,7 +140,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/ai-content-team'
     | '/ai-operations-manager'
     | '/ai-work-sprints'
     | '/book'
@@ -165,7 +155,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/ai-content-team'
     | '/ai-operations-manager'
     | '/ai-work-sprints'
     | '/book'
@@ -181,7 +170,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
-    | '/ai-content-team'
     | '/ai-operations-manager'
     | '/ai-work-sprints'
     | '/book'
@@ -198,7 +186,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AiContentTeamRoute: typeof AiContentTeamRoute
   AiOperationsManagerRoute: typeof AiOperationsManagerRoute
   AiWorkSprintsRoute: typeof AiWorkSprintsRoute
   BookRoute: typeof BookRoute
@@ -226,13 +213,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-content-team': {
-      id: '/ai-content-team'
-      path: '/ai-content-team'
-      fullPath: '/ai-content-team'
-      preLoaderRoute: typeof AiContentTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-operations-manager': {
@@ -318,7 +298,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AiContentTeamRoute: AiContentTeamRoute,
   AiOperationsManagerRoute: AiOperationsManagerRoute,
   AiWorkSprintsRoute: AiWorkSprintsRoute,
   BookRoute: BookRoute,
