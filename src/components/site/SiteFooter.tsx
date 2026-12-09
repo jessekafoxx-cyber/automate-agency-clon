@@ -102,7 +102,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="mt-14 flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
-          <Logo className="h-11" />
+          <Logo className="h-20" />
           <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
             Subtasks is an AI operations and systems agency, helping growing businesses put AI
             agents and automated workflows to work.{" "}
