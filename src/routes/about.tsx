@@ -227,23 +227,24 @@ function AboutPage() {
         {/* Future of work */}
         <section className={SECTION}>
           <p className={EYEBROW}>The future of work</p>
-          <h2 className={`${H2} mt-4 max-w-3xl`}>A smaller team with more capacity.</h2>
+          <h2 className={`${H2} mt-4 max-w-3xl`}>
+            A solo agency or tiny crew can run like a much bigger team.
+          </h2>
           <div className="mt-10 grid gap-12 md:grid-cols-2">
             <div className="space-y-5 leading-relaxed text-muted-foreground">
               <p>
-                We see business owners working alongside AI employees that understand their offers,
-                follow established processes, and complete recurring work on a schedule.
+                The work that used to require a marketing coordinator, a sales assistant, and an ops
+                manager can now be handled by one person and the systems behind them. A solo founder
+                can run an agency. A two-person team can serve the clients a department used to.
               </p>
               <p>
-                An AI operator manages those systems. A business owner provides direction, makes
-                decisions, and approves the work that needs their expertise.
+                AI employees handle the recurring work — drafting the content, following up with
+                leads, onboarding customers, and keeping the pieces moving. You stay where your
+                judgment is needed and let the systems carry the rest.
               </p>
               <p>
-                For some businesses, that means a solo founder running an agency. For others, it's
-                an existing team serving more customers without increasing payroll at the same rate.
-              </p>
-              <p className="font-semibold text-foreground">
-                Our job is to help you build the version that makes sense for your business.
+                Less hiring, fewer handoffs, and more capacity without growing payroll at the same
+                rate. That's the version we help you build.
               </p>
             </div>
             <div className="rounded-[28px] bg-ink p-8 text-primary-foreground">
