@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Reveal } from "./Reveal";
 
 interface SystemPillar {
   chip: {
@@ -185,7 +186,7 @@ export function CapabilitiesSection() {
         />
 
         {/* Top Header */}
-        <div className="relative z-10 flex flex-col items-center text-center">
+        <Reveal className="relative z-10 flex flex-col items-center text-center">
           {/* Sparkle doodle */}
           <div className="mb-3 flex items-center justify-center text-amber-500" aria-hidden="true">
             <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
@@ -232,13 +233,14 @@ export function CapabilitiesSection() {
               Work in the business · Back-office
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* 4 Pillars with vertical dividers, matching the Taffy reference */}
         <div className="relative z-10 mt-14 grid grid-cols-1 divide-y divide-black/[0.06] sm:grid-cols-2 sm:divide-y-0 sm:gap-6 lg:grid-cols-4 lg:divide-x lg:divide-black/[0.06] lg:gap-0">
-          {pillars.map((pillar) => (
-            <div
+          {pillars.map((pillar, i) => (
+            <Reveal
               key={pillar.headline}
+              delay={120 + i * 90}
               className="flex flex-col items-center text-center p-6 sm:p-8 lg:px-7"
             >
               {/* Floating chip above system name */}
@@ -265,7 +267,7 @@ export function CapabilitiesSection() {
               <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-foreground/75">
                 {pillar.description}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -278,7 +280,10 @@ export function CapabilitiesSection() {
         </div>
 
         {/* Center CTA button & curved arrow note */}
-        <div className="relative z-10 mt-16 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 pt-4">
+        <Reveal
+          delay={140}
+          className="relative z-10 mt-16 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 pt-4"
+        >
           <a
             href="#ways"
             className="taffy-cta px-8 py-3.5 text-[15px] font-semibold transition-transform hover:scale-[1.02]"
@@ -307,7 +312,7 @@ export function CapabilitiesSection() {
               built for your stack, tested before launch
             </span>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

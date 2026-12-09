@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 interface CaseItem {
   tag: string;
   badge?: string;
@@ -328,7 +330,7 @@ export function ProofSection() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 py-24">
       {/* Taffy-style pill header */}
-      <div className="flex flex-col items-start">
+      <Reveal className="flex flex-col items-start">
         <span className="pill-label flex w-fit items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
           What our AI processes delivered
@@ -341,10 +343,13 @@ export function ProofSection() {
           These are the AI processes, campaign systems, and automated pipelines we set up for
           clients — and the real numbers they produced once they were running.
         </p>
-      </div>
+      </Reveal>
 
       {/* Clean Bento Grid: 2 columns on tablet, 3 columns on desktop */}
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+      <Reveal
+        delay={120}
+        className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch"
+      >
         {/* Card 1: Large Featured Card (Ecommerce Ad Ops) - Spans 2 cols */}
         <div
           className={`taffy-lift relative flex flex-col justify-between overflow-hidden rounded-[32px] border p-8 shadow-[0_18px_40px_-20px_oklch(0.16_0.005_260_/_0.08)] backdrop-blur-sm sm:p-10 lg:col-span-2 ${TONE_BG[CASE_ECOMMERCE.tone]}`}
@@ -474,7 +479,7 @@ export function ProofSection() {
             <WorkforceScore />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { Reveal } from "./Reveal";
 import { Scribble } from "./Scribble";
 
 // Rainbow pastel glassmorphism gradient task chips matching Taffy's palette
@@ -49,17 +50,22 @@ const OPEN_TASKS = [
 export function MondayComparison() {
   return (
     <div className="w-full">
-      <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.75rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground">
-        Picture Monday morning with most of the list{" "}
-        <span className="relative inline-block whitespace-nowrap font-serif font-normal italic text-sky">
-          already done.
-          <Scribble />
-        </span>
-      </h2>
+      <Reveal>
+        <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.75rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground">
+          Picture Monday morning with most of the list{" "}
+          <span className="relative inline-block whitespace-nowrap font-serif font-normal italic text-sky">
+            already done.
+            <Scribble />
+          </span>
+        </h2>
+      </Reveal>
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         {/* Left card: Monday now */}
-        <div className="relative isolate overflow-hidden flex flex-col justify-between rounded-[28px] border border-white/70 bg-white/60 p-8 shadow-[0_12px_36px_-12px_oklch(0.16_0.005_260_/_0.1)] backdrop-blur-xl md:p-10">
+        <Reveal
+          delay={120}
+          className="relative isolate overflow-hidden flex flex-col justify-between rounded-[28px] border border-white/70 bg-white/60 p-8 shadow-[0_12px_36px_-12px_oklch(0.16_0.005_260_/_0.1)] backdrop-blur-xl md:p-10"
+        >
           {/* subtle rainbow glow underneath the glass */}
           <div
             aria-hidden="true"
@@ -98,10 +104,13 @@ export function MondayComparison() {
               </span>
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* Right card: Monday with AI doing the work */}
-        <div className="flex flex-col justify-between rounded-[28px] bg-ink p-8 text-primary-foreground md:p-10">
+        <Reveal
+          delay={220}
+          className="flex flex-col justify-between rounded-[28px] bg-ink p-8 text-primary-foreground md:p-10"
+        >
           <div>
             <h3 className="text-xl font-bold tracking-tight md:text-2xl">
               Monday with AI doing the work
@@ -136,7 +145,7 @@ export function MondayComparison() {
               <span>Two things for you to decide</span>
             </li>
           </ul>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

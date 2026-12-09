@@ -1,3 +1,4 @@
+import { Reveal } from "./Reveal";
 import { MondayComparison } from "./MondayComparison";
 
 const STEPS = [
@@ -23,21 +24,31 @@ const PASTEL = ["bg-mint", "bg-peach", "bg-lilac"];
 export function HowSection() {
   return (
     <section id="how" className="mx-auto max-w-[1200px] px-6 py-24">
-      <span className="pill-label mb-6 flex w-fit">How it works</span>
-      <MondayComparison />
+      <Reveal>
+        <span className="pill-label mb-6 flex w-fit">How it works</span>
+      </Reveal>
+      <Reveal delay={80}>
+        <MondayComparison />
+      </Reveal>
 
-      <h3 className="mt-20 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-        Start with the job. Build the AI setup around it.
-      </h3>
+      <Reveal delay={120}>
+        <h3 className="mt-20 text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
+          Start with the job. Build the AI setup around it.
+        </h3>
+      </Reveal>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {STEPS.map((s, i) => (
-          <div key={s.n} className={`taffy-lift rounded-3xl p-7 ${PASTEL[i % 3]}`}>
+          <Reveal
+            key={s.n}
+            delay={160 + i * 90}
+            className={`taffy-lift rounded-3xl p-7 ${PASTEL[i % 3]}`}
+          >
             <span className="taffy-cta flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold">
               {s.n}
             </span>
             <h4 className="mt-6 text-xl font-bold text-foreground">{s.title}</h4>
             <p className="mt-2 leading-relaxed text-foreground/75">{s.body}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

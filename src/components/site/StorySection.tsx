@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Reveal } from "./Reveal";
 import { CALENDLY_URL } from "@/lib/site-content";
 import { Scribble } from "./Scribble";
 
@@ -30,34 +31,44 @@ export function StorySection() {
   return (
     <>
       <section className="mx-auto max-w-[1200px] px-6 py-24">
-        <span className="pill-label mb-6 flex w-fit">About us</span>
-        <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-          We’ve been responsible for{" "}
-          <span className="relative inline-block font-serif font-normal italic text-sky">
-            what happens after
-            <Scribble />
-          </span>{" "}
-          the campaign goes live.
-        </h2>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Subtasks.ai grew out of hands-on work in marketing and business operations. That
-          experience shows up in the details of a build. Before a launch email goes out, we test the
-          purchase from a phone. When someone buys, their sales reminders stop. When a prospect asks
-          for something outside the offer, the right person sees the question.
-        </p>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          That’s what an AI operator owns: how the pieces work together once real customers start
-          using them.
-        </p>
+        <Reveal>
+          <span className="pill-label mb-6 flex w-fit">About us</span>
+        </Reveal>
+        <Reveal delay={80}>
+          <h2 className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
+            We’ve been responsible for{" "}
+            <span className="relative inline-block font-serif font-normal italic text-sky">
+              what happens after
+              <Scribble />
+            </span>{" "}
+            the campaign goes live.
+          </h2>
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Subtasks.ai grew out of hands-on work in marketing and business operations. That
+            experience shows up in the details of a build. Before a launch email goes out, we test
+            the purchase from a phone. When someone buys, their sales reminders stop. When a
+            prospect asks for something outside the offer, the right person sees the question.
+          </p>
+        </Reveal>
+        <Reveal delay={220}>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            That’s what an AI operator owns: how the pieces work together once real customers start
+            using them.
+          </p>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-[1200px] px-6 pb-24">
-        <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
-          Not ready to go all in?{" "}
-          <span className="font-serif font-normal italic text-sky">Consider these instead.</span>
-        </h2>
+        <Reveal>
+          <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] text-foreground">
+            Not ready to go all in?{" "}
+            <span className="font-serif font-normal italic text-sky">Consider these instead.</span>
+          </h2>
+        </Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {DECISIONS.map((d) => {
+          {DECISIONS.map((d, i) => {
             const cls = `taffy-lift group flex flex-col rounded-3xl border p-8 ${
               d.featured
                 ? "border-ink bg-ink text-primary-foreground"
@@ -78,15 +89,19 @@ export function StorySection() {
             );
             if ("to" in d) {
               return (
-                <Link key={d.title} to={d.to} className={cls}>
-                  {inner}
-                </Link>
+                <Reveal key={d.title} delay={120 + i * 90} className={cls}>
+                  <Link to={d.to} className="flex h-full flex-col">
+                    {inner}
+                  </Link>
+                </Reveal>
               );
             }
             return (
-              <a key={d.title} href={d.href} className={cls}>
-                {inner}
-              </a>
+              <Reveal key={d.title} delay={120 + i * 90} className={cls}>
+                <a href={d.href} className="flex h-full flex-col">
+                  {inner}
+                </a>
+              </Reveal>
             );
           })}
         </div>
