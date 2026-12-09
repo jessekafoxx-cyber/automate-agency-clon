@@ -16,8 +16,6 @@
 
 @theme inline {
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -64,7 +62,6 @@
   --color-ink: var(--ink);
   --color-sky: var(--sky);
   --color-success: var(--success);
-  --color-lime: var(--lime);
 }
 
 :root {
@@ -109,7 +106,6 @@
   --ink: oklch(0.14 0 0);
   --sky: oklch(0.6 0.14 250);
   --success: oklch(0.7 0.16 150);
-  --lime: oklch(0.93 0.22 125);
 }
 
 .dark {
