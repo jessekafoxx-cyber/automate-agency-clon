@@ -23,35 +23,9 @@ const COLUMNS: Col[] = [
     ],
   },
   {
-    heading: "What we work on",
-    links: [
-      { label: "Video editing", href: `${SITE_ORIGIN}/capabilities/video-editing` },
-      { label: "Graphic design", href: `${SITE_ORIGIN}/capabilities/graphic-design` },
-      { label: "Copywriting", href: `${SITE_ORIGIN}/capabilities/copywriting` },
-      { label: "Marketing automation", href: `${SITE_ORIGIN}/capabilities/marketing-automation` },
-      { label: "Websites", href: `${SITE_ORIGIN}/capabilities/website-development` },
-      { label: "Social media", href: `${SITE_ORIGIN}/capabilities/social-media` },
-      { label: "All capabilities", href: `${SITE_ORIGIN}/capabilities` },
-    ],
-  },
-  {
-    heading: "Who we help",
-    links: [
-      { label: "Coaches", href: `${SITE_ORIGIN}/for/coaches` },
-      { label: "Agencies", href: `${SITE_ORIGIN}/for/agencies` },
-      { label: "Service businesses", href: `${SITE_ORIGIN}/for/service-businesses` },
-      { label: "Trades", href: `${SITE_ORIGIN}/for/trades` },
-      { label: "Health practitioners", href: `${SITE_ORIGIN}/for/health-practitioners` },
-      { label: "All industries", href: `${SITE_ORIGIN}/for` },
-    ],
-  },
-  {
     heading: "Company",
     links: [
       { label: "About", href: `${SITE_ORIGIN}/about` },
-      { label: "Customers", href: `${SITE_ORIGIN}/customers` },
-      { label: "AutomateOS", href: `${SITE_ORIGIN}/automate-os` },
-      { label: "Partner program", href: `${SITE_ORIGIN}/affiliate` },
       { label: "Contact", href: `${SITE_ORIGIN}/contact` },
     ],
   },
@@ -63,26 +37,13 @@ const COLUMNS: Col[] = [
       { label: "Fair usage", href: `${SITE_ORIGIN}/fair-usage` },
     ],
   },
-  {
-    heading: "Compare",
-    links: [
-      { label: "All comparisons", href: `${SITE_ORIGIN}/compare` },
-      { label: "vs ChatGPT", href: `${SITE_ORIGIN}/compare/chatgpt` },
-      { label: "vs Viktor", href: `${SITE_ORIGIN}/compare/viktor` },
-      { label: "vs a virtual assistant", href: `${SITE_ORIGIN}/compare/virtual-assistant` },
-      { label: "vs an online business manager", href: `${SITE_ORIGIN}/compare/obm` },
-      { label: "Tools we work with", href: `${SITE_ORIGIN}/supported-platforms` },
-      { label: "ActiveCampaign", href: `${SITE_ORIGIN}/platforms/activecampaign` },
-      { label: "Work with Carl privately", href: "https://carltaylor.com.au/" },
-    ],
-  },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="mx-auto max-w-[1200px] px-6 pb-12 pt-8">
       <div className="border-t border-border pt-14">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-7">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {COLUMNS.map((col) => (
             <div key={col.heading}>
               <h4 className="mb-4 text-sm font-bold text-foreground">{col.heading}</h4>
