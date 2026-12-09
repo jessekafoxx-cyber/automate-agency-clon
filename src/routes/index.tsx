@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/site/SiteHeader";
-import { HeroSection } from "@/components/site/HeroSection";
-import { ObjectionsSection } from "@/components/site/ObjectionsSection";
-import { HowSection } from "@/components/site/HowSection";
-import { OffersSection } from "@/components/site/OffersSection";
-import { CapabilitiesSection } from "@/components/site/CapabilitiesSection";
-import { ProofSection } from "@/components/site/ProofSection";
-import { StorySection } from "@/components/site/StorySection";
-import { FaqSection } from "@/components/site/FaqSection";
-import { SiteFooter, StickyBar } from "@/components/site/SiteFooter";
+import { HomeNav } from "@/components/home/HomeNav";
+import { HomeHero } from "@/components/home/HomeHero";
+import {
+  HomeProblem,
+  HomeTimeline,
+  HomeOffers,
+  HomeCapabilities,
+} from "@/components/home/HomeSections";
+import { HomeProof, HomeFounder, HomeDecisions } from "@/components/home/HomeProof";
+import { HomeFaq, HomeCta, HomeFooter } from "@/components/home/HomeClose";
 import { IMG } from "@/lib/site-content";
 
-const TITLE = "AI Work Sprints and AI Operations Manager | Automation Agency";
+const TITLE = "AI Work Sprints & AI Operations Manager | Automation Agency";
 const DESCRIPTION =
   "Put AI to work on your next launch and the work that follows. Hire us for an AI Work Sprint, or an AI Operations Manager to run it every week.";
 
@@ -27,6 +27,14 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: IMG.founder },
     ],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap",
+      },
+    ],
   }),
   component: Index,
 });
@@ -34,19 +42,20 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteHeader />
+      <HomeNav />
       <main>
-        <HeroSection />
-        <ObjectionsSection />
-        <HowSection />
-        <OffersSection />
-        <CapabilitiesSection />
-        <ProofSection />
-        <StorySection />
-        <FaqSection />
+        <HomeHero />
+        <HomeProblem />
+        <HomeTimeline />
+        <HomeOffers />
+        <HomeCapabilities />
+        <HomeProof />
+        <HomeFounder />
+        <HomeDecisions />
+        <HomeFaq />
+        <HomeCta />
       </main>
-      <SiteFooter />
-      <StickyBar />
+      <HomeFooter />
     </div>
   );
 }
