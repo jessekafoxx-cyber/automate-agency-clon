@@ -18,6 +18,38 @@ const EMPTY_FORM: BookingFormValues = {
   notes: "",
 };
 
+const STORAGE_KEY = "subtasks:booking-details";
+
+function loadStoredForm(): BookingFormValues {
+  if (typeof window === "undefined") return EMPTY_FORM;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return EMPTY_FORM;
+    const parsed = JSON.parse(raw) as Partial<BookingFormValues>;
+    return { ...EMPTY_FORM, ...parsed };
+  } catch {
+    return EMPTY_FORM;
+  }
+}
+
+function saveStoredForm(form: BookingFormValues) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(form));
+  } catch {
+    /* ignore */
+  }
+}
+
+function clearStoredForm() {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 const inputClass =
   "w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-foreground/40 focus:outline-none";
 
@@ -35,7 +67,7 @@ export function BookingFlow() {
   const [slotsError, setSlotsError] = useState(false);
   const [date, setDate] = useState<Date | null>(null);
   const [time, setTime] = useState<string | null>(null);
-  const [form, setForm] = useState<BookingFormValues>(EMPTY_FORM);
+  const [form, setForm] = useState<BookingFormValues>(loadStoredForm);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
 
@@ -68,7 +100,11 @@ export function BookingFlow() {
   const setField =
     (key: keyof BookingFormValues) =>
     (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-      setForm((current) => ({ ...current, [key]: e.target.value }));
+      setForm((current) => {
+        const next = { ...current, [key]: e.target.value };
+        saveStoredForm(next);
+        return next;
+      });
 
   const handlePickDay = (day: Date) => {
     setDate(day);
@@ -96,6 +132,7 @@ export function BookingFlow() {
         [key]: (prev[key] ?? []).filter((slot) => slot !== time),
       }));
       setStep(3);
+      clearStoredForm();
     } catch {
       setSubmitError(true);
     } finally {
@@ -104,6 +141,7 @@ export function BookingFlow() {
   };
 
   const handleReset = () => {
+    clearStoredForm();
     setStep(1);
     setDate(null);
     setTime(null);
