@@ -51,7 +51,7 @@ export function OffersSection() {
         </div>
 
         {/* Right card: AI Operations Manager */}
-        <div className="flex flex-col rounded-[28px] bg-ink p-8 text-primary-foreground md:p-10">
+        <div className="flex flex-col rounded-[28px] bg-ink p-8 text-foreground md:p-10">
           <div>
             <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white/95 shadow-xs">
               Fractional COO &amp; Business Management
