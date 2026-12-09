@@ -2,13 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Scribble } from "@/components/site/Scribble";
-import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
+import { CALENDLY_URL, SITE_ORIGIN, IMG } from "@/lib/site-content";
 
-const TEAM_PHOTO_URL =
-  "https://vibe.filesafe.space/1796739051909256960/assets/24c5359e-d096-42c6-860a-49fa0e0c4701.webp";
-const TITLE = "AI Operations Manager: An Operator Who Runs Your AI Work";
+const FOUNDER_URL = IMG.founder;
+const TITLE = "AI Operations Manager: An Operator Who Runs Your AI Team";
 const DESCRIPTION =
-  "Give an operator responsibility for an ongoing part of your business. They run the AI tools, manage production, review the output, and keep the work moving as your offers change.";
+  "Hire me as your AI Operations Manager to oversee the work behind acquiring customers, generating sales, and delivering your offers. I manage a small team of specialized AI agents so you can move faster without managing a larger team yourself.";
 
 export const Route = createFileRoute("/ai-operations-manager")({
   head: () => ({
@@ -18,86 +17,59 @@ export const Route = createFileRoute("/ai-operations-manager")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: TEAM_PHOTO_URL },
+      { property: "og:image", content: FOUNDER_URL },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: TEAM_PHOTO_URL },
+      { name: "twitter:image", content: FOUNDER_URL },
     ],
   }),
   component: AiOperationsManagerPage,
 });
 
 const HEARD = [
-  "We’re getting leads. I need someone to own what happens after that.",
-  "I can get AI to write a decent draft. I’m still the one turning it into a campaign.",
-  "I need someone to own this every week.",
+  "I have offers I could be selling, but nobody is consistently promoting them.",
+  "I could take on more clients if I had the capacity to deliver.",
+  "I want to use AI across my business, but I don't have the bandwidth to figure it all out.",
 ];
 
 const STEPS = [
   {
-    title: "Agree what they own",
-    body: "Tell us the part of your marketing or operations that keeps coming back. We pick what they’ll take on first and put it in writing.",
+    title: "We establish priorities.",
+    body: "We look at your business model, offers, revenue goals, and current capacity. Together, we determine what I'll take ownership of and establish a plan for the first 30 days.",
   },
   {
-    title: "Put your offer and our frameworks to work",
-    body: "We connect the tools and supply your offer details, approved answers, and examples of your voice. Together we decide what runs on its own and what needs a person.",
+    title: "I assemble your AI team.",
+    body: "I bring the specialized agents, frameworks, and automations needed to execute our plan. I connect them to your existing business and coordinate with the people already working alongside you.",
   },
   {
-    title: "They run it and bring you the decisions",
-    body: "Your AI Operations Manager runs the AI tools, reviews the output, and keeps the work moving — bringing you only the decisions that need your input.",
-  },
-];
-
-const TAKES_ON = [
-  {
-    title: "Lead follow-up",
-    body: "Respond to inquiries, check in on open quotes, and bring conversations back to your team when they need a person.",
-  },
-  {
-    title: "Client onboarding",
-    body: "Send access, collect intake details, and prepare a brief before the first appointment.",
-  },
-  {
-    title: "Marketing automation",
-    body: "Connect your forms, CRM, calendar, and email so the next step happens when a customer takes action.",
-  },
-  {
-    title: "Fresh creative each week",
-    body: "Produce new spokesperson videos, posts, and promotional emails as your offers change.",
-  },
-  {
-    title: "Follow-up email updates",
-    body: "Keep sales sequences current with the next offer, price, or timing change.",
-  },
-  {
-    title: "Campaign reporting",
-    body: "See inquiries, bookings, and sales together so you know where people stop moving forward.",
+    title: "I run the day-to-day operations.",
+    body: "I manage production, review the work, monitor performance, and make adjustments. You receive updates and requests for approval on a schedule that works for you.",
   },
 ];
 
-const FAQS = [
+const AREAS = [
   {
-    q: "What is an AI Operations Manager?",
-    a: "A person on our team who owns an ongoing part of your marketing or operations. They run the AI tools, manage production, review the output, and keep the work moving as your offers change.",
+    title: "Offer development",
+    body: "Productize your expertise and bring new revenue opportunities to market.",
   },
   {
-    q: "How is this different from an AI Work Sprint?",
-    a: "A Sprint finishes one project with a defined deliverable. An Operations Manager owns recurring work week to week — producing creative, following up with leads, onboarding customers, and reporting on results.",
+    title: "Traffic and acquisition",
+    body: "Manage content production, advertising, creative testing, and lead generation.",
   },
   {
-    q: "Do I need to know anything about AI?",
-    a: "No. You talk to your Operations Manager and they handle the rest, bringing you only the decisions that need your input.",
+    title: "Sales and conversion",
+    body: "Shorten your sales cycle and manage the follow-up that turns interest into customers.",
   },
   {
-    q: "How much does it cost?",
-    a: "A monthly retainer, scoped and priced before we start. We agree on the ongoing work and the monthly price together.",
+    title: "Product and service launches",
+    body: "Coordinate the work required to launch a new service, digital product, or community.",
   },
   {
-    q: "Can I start with a Sprint?",
-    a: "Yes. Many owners start with an AI Work Sprint to get a launch ready, then move to an Operations Manager to keep the work running.",
+    title: "Client fulfillment",
+    body: "Oversee onboarding, production, client communication, and delivery.",
   },
   {
-    q: "What if I want to run it myself?",
-    a: "Explore AI Work Sprints, where we build it and hand it to your team with a walkthrough.",
+    title: "Business operations",
+    body: "Manage your team, AI employees, recurring tasks, and performance reporting.",
   },
 ];
 
@@ -111,28 +83,30 @@ function Hero() {
       <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h1 className="text-[clamp(2.9rem,6vw,5.2rem)] font-extrabold leading-[1.0] tracking-[-0.035em] text-foreground">
-            Give an operator responsibility for an{" "}
+            Give your business an{" "}
             <span className="relative inline-block">
-              ongoing part
+              AI team
               <Scribble variant="circle" />
             </span>{" "}
-            of your{" "}
+            and an experienced{" "}
             <span className="relative inline-block">
-              business.
+              operator
               <Scribble />
-            </span>
+            </span>{" "}
+            to run it.
           </h1>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            An AI Operations Manager runs the work that keeps coming back — producing creative,
-            following up with leads, onboarding customers, and reporting on results. You bring the
-            decisions that need your input.
+            Hire me as your AI Operations Manager to oversee the work behind acquiring customers,
+            generating sales, and delivering your offers. I manage a small team of specialized AI
+            agents to help you move faster without taking on the responsibility of managing a larger
+            team yourself.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={CALENDLY_URL}
               className="rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-brand-foreground transition-opacity hover:opacity-90"
             >
-              Talk about an Operations Manager
+              Talk to me about your business
             </a>
             <a
               href={`${SITE_ORIGIN}/ai-work-sprints`}
@@ -143,45 +117,50 @@ function Hero() {
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <li>
-              <span className="font-semibold text-foreground">Nothing</span> to learn
+              <span className="font-semibold text-foreground">One</span> dedicated AI operator
             </li>
             <li>
-              Starts with a <span className="font-semibold text-foreground">written scope</span>
+              A written <span className="font-semibold text-foreground">30-day</span> execution plan
             </li>
             <li>
-              Don’t pay if we <span className="font-semibold text-foreground">miss it</span>
+              Ongoing <span className="font-semibold text-foreground">production</span>, management,
+              and reporting
             </li>
           </ul>
         </div>
 
-        <PriceCard />
+        <FounderCard />
       </div>
     </section>
   );
 }
 
-function PriceCard() {
+function FounderCard() {
   return (
-    <div className="flex flex-col rounded-[28px] bg-ink p-9 text-primary-foreground">
-      <span className="w-fit rounded-full bg-background/15 px-3.5 py-1.5 text-xs font-semibold">
-        Prices in USD
-      </span>
-      <p className="mt-8 text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold leading-none tracking-[-0.03em]">
-        Monthly retainer agreed in advance
-      </p>
-      <p className="mt-5 text-lg leading-relaxed opacity-90">
-        We agree the scope of the ongoing work and a monthly price before we start. No surprise
-        invoices.
-      </p>
-      <a
-        href={CALENDLY_URL}
-        className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
-      >
-        Talk about an Operations Manager
-      </a>
-      <p className="mt-4 text-center text-sm opacity-80">
-        A short call to see if it fits. No pressure to sign up.
-      </p>
+    <div className="flex flex-col overflow-hidden rounded-[28px] border border-border bg-background shadow-[0_30px_80px_-30px_oklch(0.16_0.005_260/0.18)]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream">
+        <img
+          src={FOUNDER_URL}
+          alt="Jesseka Foxx, Founder of Subtasks.ai and AI Operations Manager"
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <div className="flex flex-col gap-1 p-7">
+        <p className="text-lg font-bold text-foreground">Jesseka Foxx</p>
+        <p className="text-sm text-muted-foreground">
+          Founder of Subtasks.ai · Fractional COO · AI Operations Manager
+        </p>
+        <a
+          href={CALENDLY_URL}
+          className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
+        >
+          Book a Call
+        </a>
+        <p className="mt-3 text-center text-sm text-muted-foreground">
+          Let's talk about what you're selling and where you need support.
+        </p>
+      </div>
     </div>
   );
 }
@@ -189,7 +168,9 @@ function PriceCard() {
 function Recognise() {
   return (
     <section className={SECTION}>
-      <h2 className={H2}>Sound familiar?</h2>
+      <h2 className={`${H2} max-w-3xl`}>
+        You have more opportunities than you have capacity to execute.
+      </h2>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {HEARD.map((line) => (
           <p
@@ -201,9 +182,8 @@ function Recognise() {
         ))}
       </div>
       <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        You know AI could take work off your plate. You just don’t want to become the person who
-        runs it. That’s what an Operations Manager is for: our operator, our setup, running the work
-        week to week.
+        You know AI could help you operate differently. You'd rather have someone who understands
+        your business take responsibility for putting it to work.
       </p>
     </section>
   );
@@ -212,7 +192,10 @@ function Recognise() {
 function HowItWorks() {
   return (
     <section className={SECTION}>
-      <h2 className={H2}>How it works.</h2>
+      <h2 className={H2}>
+        You set the direction.{" "}
+        <span className="font-serif italic font-normal">I manage the execution.</span>
+      </h2>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {STEPS.map((s, i) => (
           <div key={s.title} className="rounded-[24px] border border-border bg-background p-8">
@@ -228,15 +211,18 @@ function HowItWorks() {
   );
 }
 
-function TakesOn() {
+function Areas() {
   return (
     <section className={SECTION}>
-      <h2 className={`${H2} max-w-3xl`}>What your Operations Manager takes on.</h2>
+      <h2 className={`${H2} max-w-3xl`}>
+        Put AI to work across the parts of your business that generate revenue.
+      </h2>
       <p className="mt-4 max-w-xl text-muted-foreground">
-        The recurring jobs you’d otherwise hand to an agency, a freelancer, or a VA.
+        The responsibilities you'd typically distribute across multiple hires, contractors, and
+        service providers.
       </p>
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {TAKES_ON.map((c) => (
+        {AREAS.map((c) => (
           <div key={c.title} className="rounded-2xl bg-cream p-6">
             <h3 className="font-bold text-foreground">{c.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
@@ -244,32 +230,49 @@ function TakesOn() {
         ))}
       </div>
       <p className="mt-8 max-w-2xl text-muted-foreground">
-        Something else? Ask on the call. If we can take it on, we’ll tell you. If we can’t, we’ll
-        tell you that too.
+        Have something else in mind?{" "}
+        <a
+          href={CALENDLY_URL}
+          className="font-semibold text-foreground underline underline-offset-4"
+        >
+          Let's talk through it.
+        </a>
       </p>
     </section>
   );
 }
 
-function WhyPerson() {
+function WhyHuman() {
   return (
     <section className={SECTION}>
-      <h2 className={`${H2} max-w-3xl`}>Why a person, when AI does the work?</h2>
+      <h2 className={`${H2} max-w-3xl`}>
+        AI moves fast. You still need a <span className="font-serif italic font-normal">human</span>{" "}
+        running the business.
+      </h2>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <div className="rounded-[28px] border-2 border-ink p-9">
           <h3 className="text-2xl font-bold text-foreground">
-            AI is fast. It still needs someone in charge.
+            Someone has to know what good work looks like.
           </h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Someone has to brief it, check what it produces, and fix it when it’s wrong. On your
-            own, that someone is you. With an Operations Manager, it’s them.
+            AI can produce creative, build pages, write copy, and analyze performance in a fraction
+            of the time. Someone still needs to determine what to produce, evaluate the quality, and
+            decide whether the work is contributing to your business goals.
           </p>
+          <p className="mt-4 font-semibold text-foreground">That's my responsibility.</p>
         </div>
         <div className="rounded-[28px] bg-cream p-9">
-          <h3 className="text-2xl font-bold text-foreground">They don’t start from scratch.</h3>
+          <h3 className="text-2xl font-bold text-foreground">
+            Someone has to know what to do next.
+          </h3>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Your Operations Manager uses the same tools and frameworks we build in AI Work Sprints,
-            built on years of work for small businesses.
+            If an offer isn't converting, producing more content might be the last thing you need.
+            It could be your positioning, your sales process, your pricing, or the offer itself.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            I bring the experience to investigate what's happening and direct the AI team
+            accordingly. You get the speed of AI with the judgment, experience, and accountability
+            of an operations manager.
           </p>
         </div>
       </div>
@@ -277,54 +280,47 @@ function WhyPerson() {
   );
 }
 
-function Promise() {
-  return (
-    <section className="mx-auto max-w-[1200px] px-6 pb-24">
-      <div className="rounded-[28px] border-l-[6px] border-brand bg-cream px-8 py-14 md:px-16">
-        <h2 className="max-w-3xl text-[clamp(1.75rem,3.5vw,2.75rem)] font-extrabold leading-tight tracking-[-0.02em] text-foreground">
-          Our promise: we agree the scope of the ongoing work with you. If we don’t deliver it, you
-          don’t pay for that month.
-        </h2>
-      </div>
-    </section>
-  );
-}
-
-function TeamPhoto() {
+function FounderBio() {
   return (
     <section className={SECTION}>
-      <h2 className={H2}>Meet the team behind your work.</h2>
-      <figure className="mt-12 overflow-hidden rounded-[32px] bg-cream">
-        <img
-          src={TEAM_PHOTO_URL}
-          alt="The team behind the AI Operations Manager service"
-          loading="lazy"
-          className="h-auto w-full object-cover"
-        />
-      </figure>
-    </section>
-  );
-}
-
-function Faq() {
-  return (
-    <section className={SECTION}>
-      <h2 className={H2}>Common questions.</h2>
-      <div className="mt-12 divide-y divide-border border-y border-border">
-        {FAQS.map((f) => (
-          <details key={f.q} className="group py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-              {f.q}
-              <span
-                className="text-2xl leading-none transition-transform duration-200 group-open:rotate-45"
-                aria-hidden="true"
-              >
-                +
-              </span>
-            </summary>
-            <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{f.a}</p>
-          </details>
-        ))}
+      <h2 className={H2}>I've managed the work I now manage with AI.</h2>
+      <div className="mt-12 grid items-start gap-10 md:grid-cols-[0.8fr_1.2fr]">
+        <figure className="overflow-hidden rounded-[28px] bg-cream">
+          <img
+            src={FOUNDER_URL}
+            alt="Jesseka Foxx, Founder of Subtasks.ai"
+            loading="lazy"
+            className="h-auto w-full object-cover"
+          />
+          <figcaption className="p-6 text-sm text-muted-foreground">
+            <p className="font-bold text-foreground">Jesseka Foxx</p>
+            <p>Founder of Subtasks.ai · Fractional COO · AI Operations Manager</p>
+          </figcaption>
+        </figure>
+        <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+          <p>
+            My background is in computer science, marketing, and business operations. Since 2019,
+            I've worked with agencies, ecommerce brands, coaching companies, and nonprofits in roles
+            ranging from advertising account management to fractional COO.
+          </p>
+          <p>
+            I've managed creative teams, overseen digital product launches, supported advertising
+            campaigns generating millions in conversion value, and managed operations for
+            communities serving thousands of customers.
+          </p>
+          <p>
+            Today, I use AI to help business owners accomplish more of that work with fewer people,
+            shorter production timelines, and less day-to-day involvement from the founder.
+          </p>
+          <p>
+            <a
+              href={`${SITE_ORIGIN}/about`}
+              className="font-semibold text-foreground underline underline-offset-4"
+            >
+              More about me →
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -338,7 +334,7 @@ function FinalCta() {
           Tell us what you need owned every week.
         </h2>
         <p className="mt-5 max-w-xl text-lg opacity-80">
-          Book a call. If an Operations Manager is the right fit, we’ll agree the scope of the
+          Book a call. If an Operations Manager is the right fit, we'll agree the scope of the
           ongoing work together.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-6">
@@ -346,7 +342,7 @@ function FinalCta() {
             href={CALENDLY_URL}
             className="rounded-full bg-brand px-7 py-3.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90"
           >
-            Talk about an Operations Manager
+            Talk to me about your business
           </a>
           <a href={`${SITE_ORIGIN}/pricing`} className="font-semibold underline underline-offset-4">
             See pricing
@@ -379,11 +375,9 @@ function AiOperationsManagerPage() {
         <Hero />
         <Recognise />
         <HowItWorks />
-        <TakesOn />
-        <WhyPerson />
-        <Promise />
-        <TeamPhoto />
-        <Faq />
+        <Areas />
+        <WhyHuman />
+        <FounderBio />
         <FinalCta />
       </main>
       <SiteFooter />
