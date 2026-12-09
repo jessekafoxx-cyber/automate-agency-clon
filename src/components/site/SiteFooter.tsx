@@ -180,9 +180,7 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <a
-                    href="https://portal.automationagency.com/"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/portal"
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     Client portal
@@ -215,34 +213,16 @@ export function SiteFooter() {
           </p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-            <a href={`${SITE_ORIGIN}/privacy`} className="transition-colors hover:text-foreground">
+            <a href="/privacy" className="transition-colors hover:text-foreground">
               Privacy
             </a>
             <span>·</span>
-            <a href={`${SITE_ORIGIN}/terms`} className="transition-colors hover:text-foreground">
+            <a href="/terms" className="transition-colors hover:text-foreground">
               Terms
-            </a>
-            <span>·</span>
-            <a
-              href={`${SITE_ORIGIN}/fair-usage`}
-              className="transition-colors hover:text-foreground"
-            >
-              Cookies
             </a>
 
             {/* Social pills */}
             <div className="ml-2 flex items-center gap-2">
-              <a
-                href="https://www.youtube.com/@carltaylor"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-white/80 text-foreground transition-colors hover:bg-white hover:text-black"
-              >
-                <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </a>
               <a
                 href="https://www.linkedin.com"
                 target="_blank"

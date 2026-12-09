@@ -18,6 +18,8 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkshopRouteImport } from './routes/workshop'
 import { Route as Workshop2RouteImport } from './routes/workshop-2'
 
@@ -66,6 +68,16 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkshopRoute = WorkshopRouteImport.update({
   id: '/workshop',
   path: '/workshop',
@@ -87,6 +99,8 @@ export interface FileRoutesByFullPath {
   '/customers': typeof CustomersRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
 }
@@ -100,6 +114,8 @@ export interface FileRoutesByTo {
   '/customers': typeof CustomersRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
 }
@@ -114,6 +130,8 @@ export interface FileRoutesById {
   '/customers': typeof CustomersRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
 }
@@ -129,6 +147,8 @@ export interface FileRouteTypes {
     | '/customers'
     | '/portal'
     | '/pricing'
+    | '/privacy'
+    | '/terms'
     | '/workshop'
     | '/workshop-2'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +162,8 @@ export interface FileRouteTypes {
     | '/customers'
     | '/portal'
     | '/pricing'
+    | '/privacy'
+    | '/terms'
     | '/workshop'
     | '/workshop-2'
   id:
@@ -155,6 +177,8 @@ export interface FileRouteTypes {
     | '/customers'
     | '/portal'
     | '/pricing'
+    | '/privacy'
+    | '/terms'
     | '/workshop'
     | '/workshop-2'
   fileRoutesById: FileRoutesById
@@ -169,6 +193,8 @@ export interface RootRouteChildren {
   CustomersRoute: typeof CustomersRoute
   PortalRoute: typeof PortalRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   WorkshopRoute: typeof WorkshopRoute
   Workshop2Route: typeof Workshop2Route
 }
@@ -238,6 +264,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/workshop': {
       id: '/workshop'
       path: '/workshop'
@@ -265,6 +305,8 @@ const rootRouteChildren: RootRouteChildren = {
   CustomersRoute: CustomersRoute,
   PortalRoute: PortalRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   WorkshopRoute: WorkshopRoute,
   Workshop2Route: Workshop2Route,
 }

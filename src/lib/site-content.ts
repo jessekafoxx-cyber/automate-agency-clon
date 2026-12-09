@@ -22,5 +22,7 @@ export const IMG = {
   matt: `${BASE}468e89f2-1fc1-407e-af64-b6299bd03a42.jpg`,
 } as const;
 
-export const CALENDLY_URL = "https://calendly.com/aasuccess/fit-call";
-export const SITE_ORIGIN = "https://automationagency.com";
+// In-app booking page (uses the connected calendar integration).
+export const CALENDLY_URL = "/book";
+// Empty so `${SITE_ORIGIN}/path` resolves to same-origin in-app routes.
+export const SITE_ORIGIN = "";
