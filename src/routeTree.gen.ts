@@ -15,6 +15,7 @@ import { Route as AiOperationsManagerRouteImport } from './routes/ai-operations-
 import { Route as AiWorkSprintsRouteImport } from './routes/ai-work-sprints'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CustomersRouteImport } from './routes/customers'
+import { Route as PortalRouteImport } from './routes/portal'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as WorkshopRouteImport } from './routes/workshop'
 import { Route as Workshop2RouteImport } from './routes/workshop-2'
@@ -49,6 +50,11 @@ const CustomersRoute = CustomersRouteImport.update({
   path: '/customers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
   '/customers': typeof CustomersRoute
+  '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
   '/customers': typeof CustomersRoute
+  '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/ai-work-sprints': typeof AiWorkSprintsRoute
   '/book': typeof BookRoute
   '/customers': typeof CustomersRoute
+  '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/ai-work-sprints'
     | '/book'
     | '/customers'
+    | '/portal'
     | '/pricing'
     | '/workshop'
     | '/workshop-2'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/ai-work-sprints'
     | '/book'
     | '/customers'
+    | '/portal'
     | '/pricing'
     | '/workshop'
     | '/workshop-2'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/ai-work-sprints'
     | '/book'
     | '/customers'
+    | '/portal'
     | '/pricing'
     | '/workshop'
     | '/workshop-2'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   AiWorkSprintsRoute: typeof AiWorkSprintsRoute
   BookRoute: typeof BookRoute
   CustomersRoute: typeof CustomersRoute
+  PortalRoute: typeof PortalRoute
   PricingRoute: typeof PricingRoute
   WorkshopRoute: typeof WorkshopRoute
   Workshop2Route: typeof Workshop2Route
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiWorkSprintsRoute: AiWorkSprintsRoute,
   BookRoute: BookRoute,
   CustomersRoute: CustomersRoute,
+  PortalRoute: PortalRoute,
   PricingRoute: PricingRoute,
   WorkshopRoute: WorkshopRoute,
   Workshop2Route: Workshop2Route,

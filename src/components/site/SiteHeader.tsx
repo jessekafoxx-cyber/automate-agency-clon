@@ -43,12 +43,12 @@ export function SiteHeader() {
       </nav>
 
       <div className="flex items-center gap-3">
-        <a
-          href="https://portal.automationagency.com/"
+        <Link
+          to="/portal"
           className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:inline"
         >
           Client login
-        </a>
+        </Link>
         <details className="group relative lg:hidden">
           <summary className="taffy-secondary cursor-pointer list-none px-4 py-2 text-sm [&::-webkit-details-marker]:hidden">
             Menu
@@ -63,12 +63,12 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href="https://portal.automationagency.com/"
+            <Link
+              to="/portal"
               className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted"
             >
               Client login
-            </a>
+            </Link>
           </div>
         </details>
         <a
