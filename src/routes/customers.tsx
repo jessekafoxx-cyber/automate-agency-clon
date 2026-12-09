@@ -6,7 +6,7 @@ import { Scribble } from "@/components/site/Scribble";
 import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
 import { CARD, EYEBROW, H2, SECTION } from "@/components/workshop/styles";
 
-const TITLE = "Customers | Automation Agency Reviews and Stories";
+const TITLE = "Customers | Subtasks.ai Reviews and Stories";
 const DESCRIPTION =
   "Owners who run their own AI and owners who hand the work to our team. Read their reviews and watch their stories.";
 const TRUSTPILOT = "https://www.trustpilot.com/review/automationagency.com";

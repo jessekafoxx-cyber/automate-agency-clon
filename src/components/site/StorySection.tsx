@@ -40,7 +40,7 @@ export function StorySection() {
           the campaign goes live.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Automation Agency grew out of hands-on work in marketing and business operations. That
+          Subtasks.ai grew out of hands-on work in marketing and business operations. That
           experience shows up in the details of a build. Before a launch email goes out, we test the
           purchase from a phone. When someone buys, their sales reminders stop. When a prospect asks
           for something outside the offer, the right person sees the question.

@@ -10,19 +10,14 @@ const NAV = [
   { label: "About", to: "/about" },
 ] as const;
 
-export function Logo() {
+export function Logo({ className = "h-8" }: { className?: string }) {
   return (
-    <a href="/" aria-label="Automation Agency home" className="flex items-center gap-2">
-      <svg viewBox="0 0 40 40" className="h-8 w-8 text-foreground" aria-hidden="true">
-        <path d="M30 40V16a8 8 0 0 0-8-8h0v32z" fill="currentColor" />
-        <circle cx="10" cy="28" r="8" fill="currentColor" />
-        <circle cx="13" cy="10" r="5" fill="currentColor" />
-      </svg>
-      <span className="text-[15px] font-bold leading-[1.05] tracking-tight text-foreground">
-        automation
-        <br />
-        agency
-      </span>
+    <a href="/" aria-label="Subtasks.ai home" className="flex items-center gap-2.5">
+      <img
+        src="https://vibe.filesafe.space/1796739051909256960/attachments/1fba6cd2-a24c-4d2c-9b70-03fbc974220b.png"
+        alt="Subtasks"
+        className={`${className} w-auto object-contain dark:invert`}
+      />
     </a>
   );
 }

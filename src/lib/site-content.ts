@@ -1,6 +1,7 @@
 const BASE = "https://vibe.filesafe.space/1796739051909256960/assets/";
 
 export const IMG = {
+  logo: "https://vibe.filesafe.space/1796739051909256960/attachments/1fba6cd2-a24c-4d2c-9b70-03fbc974220b.png",
   founder:
     "https://vibe.filesafe.space/1796739051909256960/attachments/847f5064-4377-450e-80ed-639c4c69c6a7.jpg",
   david: `${BASE}80c55fde-1148-4d9d-97bc-079b862a8c76.jpg`,

@@ -5,7 +5,7 @@ import { Scribble } from "@/components/site/Scribble";
 import { CALENDLY_URL, IMG, SITE_ORIGIN } from "@/lib/site-content";
 import { CARD, EYEBROW, H2, SECTION } from "@/components/workshop/styles";
 
-const TITLE = "Pricing | Automation Agency";
+const TITLE = "Pricing | Subtasks.ai";
 const DESCRIPTION =
   "Two ways to work with us: AI Work Sprints for a project you want finished, and an AI Operations Manager for ongoing work. Plus the $97 USD workshop.";
 
