@@ -1,12 +1,51 @@
+const CDN = "https://vibe.filesafe.space/1796739051909256960/assets";
+
+export const IMG = {
+  heroPoster: `${CDN}/388f2a27-eb2c-47d6-ba30-8da3e5c35d74.png`,
+  roleContent: `${CDN}/dfd8e4f1-93ce-4900-bb14-4e48c1de6a5f.png`,
+  rolePrompt: `${CDN}/a3415055-506b-4f5f-9115-6c76117cf251.png`,
+  roleAutomation: `${CDN}/ba3090cb-f81b-4ce6-baf5-6de18740df39.png`,
+  studentA: `${CDN}/b8198943-b6aa-49d6-a667-1a2e3dbd2c6b.jpg`,
+  studentB: `${CDN}/bf8d3e9d-c88c-4f44-aacd-95566c50fcf0.jpg`,
+  studentC: `${CDN}/3dd18c4a-0915-4b62-8552-b1bf029bbbde.png`,
+  studentD: `${CDN}/7465cc26-2643-4f51-9067-7bb5d27ccebd.png`,
+  cooperAvatar: `${CDN}/9404288a-79ab-4a09-874c-7ce71a59a88a.png`,
+  cooperFeatured: `${CDN}/56eeaa28-df1a-4f16-b225-a1881be43561.png`,
+  instructor: `${CDN}/b82e26a4-2715-490a-bbd7-e0395c96ddad.png`,
+  group: `${CDN}/78b381fa-0705-41b4-aea0-5b7c7bbd9291.png`,
+  globe: `${CDN}/1f8f3ace-b9d1-4746-8ff0-92f2df811fec.png`,
+  jackAvatar: `${CDN}/748f3ff2-1f50-40bb-a722-adba01c91cd9.jpg`,
+  rubenAvatar: `${CDN}/79dac6b2-af42-4626-99ba-e7f9d6d49986.svg`,
+  raynaAvatar: `${CDN}/4a068922-77f7-4c91-8910-164316e27838.svg`,
+  cooperCardAvatar: `${CDN}/af3cf4fc-bdbd-42e4-858b-25edadfbe3cc.svg`,
+  texture: `${CDN}/54b6732b-c569-4b55-9add-b21207edd535.png`,
+};
+
 export const NAV = [
   { label: "Curriculum", href: "#curriculum" },
+  { label: "Reviews", href: "#reviews" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQs", href: "#faq" },
-  { label: "Contact us", href: "#contact" },
+  { label: "Why us", href: "#why-choose-us" },
+  { label: "FAQs", href: "#faqs" },
 ];
 
-export const HERO_STATS = [
+export const ROLES = [
+  { title: "AI Content Strategist", img: IMG.roleContent },
+  { title: "Prompt Engineer", img: IMG.rolePrompt },
+  { title: "Automation Expert", img: IMG.roleAutomation },
+];
+
+export const STUDENT_AVATARS = [IMG.studentA, IMG.studentB, IMG.studentC, IMG.studentD];
+
+export const PAIN_POINTS = [
+  'Spending hours trying to "trick" the AI into giving you what you want.',
+  "Your AI-generated content sounds robotic and lacks strategic depth.",
+  "Worrying that your skills are becoming obsolete in the age of AI?",
+  "Do you have a growing fear of being left behind?",
+  "Are you overwhelmed by the sheer number of AI tools?",
+];
+
+export const OVERVIEW_POINTS = [
   {
     title: "PROMPT LIBRARY",
     desc: "Save 10+ Hours a Week with our Prompt Library of 200+ copy-paste-ready commands.",
@@ -20,8 +59,6 @@ export const HERO_STATS = [
     desc: "Deliver Higher Quality Work by learning to use AI for deep strategic thinking, not just surface-level tasks.",
   },
 ];
-
-export const MARQUEE_ROLES = ["Prompt Engineer", "Automation Expert", "AI Content Strategist"];
 
 export const CURRICULUM = [
   {
@@ -91,8 +128,77 @@ export const CURRICULUM = [
       "Copyright, Sourcing, and a Guide to Ethical AI Usage",
       "The Future of Work: How AI Will Reshape Industries and Your Career",
       "Your Lifelong Learning Plan: How to Stay on the Cutting Edge of AI",
-      "Final Project: Developing and Presenting a Responsible AI Usage Policy",
+      "Final Project: Developing and Presenting a Responsible AI Usage Policy for a Team",
     ],
+  },
+];
+
+export const PARTNERS = [
+  "LogoTech",
+  "Bitwise",
+  "BuildPro",
+  "Nexora",
+  "LogoTech",
+  "Bitwise",
+  "BuildPro",
+  "Nexora",
+];
+
+export const RESULTS = [
+  {
+    title: "10+ Hours Saved Weekly",
+    desc: "On average, students reclaim a full workday using AI-powered workflows.",
+  },
+  {
+    title: "88% Career Acceleration",
+    desc: "Graduates report promotions, raises, or new opportunities within 3 months.",
+  },
+  {
+    title: "4.9/5 Course Rating",
+    desc: "Consistently rated \u201cExcellent\u201d across thousands of verified reviews.",
+  },
+  {
+    title: "92% Course Completion Rate",
+    desc: "This industry-leading completion rate is a testament to our engaging curriculum.",
+  },
+  {
+    title: "88% Career Acceleration",
+    desc: "Graduates report promotions, raises, or new opportunities within 3 months.",
+  },
+  {
+    title: "5+ Portfolio-Ready Projects",
+    desc: "Graduate with a professional portfolio of over 5 completed projects.",
+  },
+];
+
+export const TESTIMONIALS = [
+  {
+    name: "Cooper Geidt",
+    img: IMG.cooperCardAvatar,
+    before: "I kept copying random prompts from Twitter threads, hoping one would finally work.",
+    after:
+      "\u201CI now have my own prompt system that consistently delivers high-quality outputs tailored to any project\u2014no more guesswork or rewrites.\u201D",
+  },
+  {
+    name: "Ruben Gouse",
+    img: IMG.rubenAvatar,
+    before: "I kept copying random prompts from Twitter threads, hoping one would finally work.",
+    after:
+      "\u201CI now have my own prompt system that consistently delivers high-quality outputs tailored to any project\u2014no more guesswork or rewrites.\u201D",
+  },
+  {
+    name: "Rayna Mango",
+    img: IMG.raynaAvatar,
+    before: "I kept copying random prompts from Twitter threads, hoping one would finally work.",
+    after:
+      "\u201CI now have my own prompt system that consistently delivers high-quality outputs tailored to any project\u2014no more guesswork or rewrites.\u201D",
+  },
+  {
+    name: "Jack Cooper",
+    img: IMG.jackAvatar,
+    before: "I kept copying random prompts from Twitter threads, hoping one would finally work.",
+    after:
+      "\u201CI now have my own prompt system that consistently delivers high-quality outputs tailored to any project\u2014no more guesswork or rewrites.\u201D",
   },
 ];
 
@@ -137,10 +243,10 @@ export const BONUSES = [
 
 export const FOR_YOU = [
   "You want to master AI for professional work",
-  "You're tired of guessing what prompts to write",
+  "You\u2019re tired of guessing what prompts to write",
   "You value practical skills over academic theory",
   "You need AI skills to stay ahead in your field",
-  "You're ready to become your team's AI expert",
+  "You\u2019re ready to become your team\u2019s AI expert",
 ];
 
 export const NOT_FOR_YOU = [
@@ -148,28 +254,28 @@ export const NOT_FOR_YOU = [
   "You prefer theory over practical application",
   "You dislike structured, step-by-step training",
   "You just want to explore AI without purpose",
-  "You're seeking a math-heavy AI deep dive",
+  "You\u2019re seeking a math-heavy AI deep dive",
 ];
 
 export const FAQS = [
   {
-    q: "What exactly is included in the Mindly platform?",
+    q: "How much time do I need each week?",
     a: "A digital one-stop shop offering premium Framer & Figma templates, resources, and digital designs. Specializing in web design, we deliver stunning and functional UI/UX solutions for B2B and B2C brands looking to make a lasting impact.",
   },
   {
-    q: "How does the CustomAccordion component work?",
-    a: "The CustomAccordion component is designed to make it easier for users to organize content like FAQs. With this component, you don't have to manually link each question and answer inside Framer. Instead, you can automatically generate as many questions and answers as you need by using a simple dropdown control—making it perfect for users of all experience levels.",
+    q: "Do I need a tech or coding background?",
+    a: "The CustomAccordion component is designed to make it easier for users to organize content like FAQs. With this component, you don\u2019t have to manually link each question and answer inside Framer. Instead, you can automatically generate as many questions and answers as you need by using a simple dropdown control\u2014making it perfect for users of all experience levels.",
   },
   {
-    q: "Can I customize the design of the accordion?",
+    q: "What makes this better than free tutorials?",
     a: "Absolutely! With CustomAccordion, you have full control over design elements like the background color, border radius, fonts, icons, and more. This allows you to integrate the component seamlessly into your project while maintaining a consistent look with your overall design.",
   },
   {
-    q: "Is this component suitable for beginners?",
-    a: "CustomAccordion is ideal for both beginners and experienced Framer users. If you're not familiar with Framer's inner workings, this component saves you time by automating the creation of questions and answers. For advanced users, it offers full customization options so you can tailor the design and functionality to meet your specific needs.",
+    q: "Can I take a break if life gets busy?",
+    a: "CustomAccordion is ideal for both beginners and experienced Framer users. If you\u2019re not familiar with Framer\u2019s inner workings, this component saves you time by automating the creation of questions and answers. For advanced users, it offers full customization options so you can tailor the design and functionality to meet your specific needs.",
   },
   {
-    q: "Is the component responsive and mobile-friendly?",
+    q: "Will I get all course updates for free?",
     a: "Yes, the CustomAccordion component is fully responsive and mobile-friendly. It works seamlessly on both desktop and mobile devices, ensuring that your content remains organized and easily accessible, no matter what platform your users are on.",
   },
 ];
@@ -178,4 +284,14 @@ export const ENROLL_FEATURES = [
   "6 Weeks of Career-Oriented Training",
   "Learn by Doing, Not Watching",
   "Lifetime Access with All Future Updates",
+];
+
+export const INSTRUCTOR_FEATURED = ["LogoTech", "Bitwise", "BuildPro", "Nexora"];
+
+export const FOOTER_LINKS = [
+  { label: "Curriculum", href: "#curriculum" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Testimonials", href: "#reviews" },
+  { label: "FAQs", href: "#faqs" },
+  { label: "Contact us", href: "#contact" },
 ];
