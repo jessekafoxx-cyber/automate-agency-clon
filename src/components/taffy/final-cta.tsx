@@ -42,14 +42,14 @@ export function FinalCta() {
           </div>
 
           <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-6xl lg:text-[64px]">
-            Your next post could
+            Let’s turn your offer into
             <br />
-            be the one <span className="font-serif font-normal italic">they stop for</span>
+            <span className="font-serif font-normal italic">videos that sell it</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-            Book a free 30-minute strategy call. We’ll look at your feed, map your first 90 days and
-            show you the hooks we’d test first.
+            Tell me what you sell and who you want to reach. If it’s a fit, I’ll show you how I’d do
+            it. If it’s not, I’ll tell you.
           </p>
         </Reveal>
 
@@ -62,10 +62,10 @@ export function FinalCta() {
             to="/book"
             className="inline-flex h-12 items-center justify-center rounded-full bg-[#18181b] px-8 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
           >
-            Book a free strategy call
+            Book a call
           </Link>
           <span className="font-serif text-[15px] italic text-muted-foreground">
-            free, 30 minutes, no contract
+            a quick 15-minute call
           </span>
         </Reveal>
 
@@ -75,7 +75,7 @@ export function FinalCta() {
           <div className="absolute -top-6 left-[6%] z-30 hidden sm:block md:left-[12%]">
             <Float rotate={-2} amplitude={4} duration={5}>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.15)] backdrop-blur-xs">
-                <span>Booked our call today</span>
+                <span>Scripts approved</span>
                 <span className="text-orange-500">✨</span>
               </div>
             </Float>
@@ -88,13 +88,13 @@ export function FinalCta() {
                 <span>🔥</span>
                 <span>❤️</span>
                 <span>😻</span>
-                <span className="text-slate-900 font-extrabold">+12.4K</span>
+                <span className="text-slate-900 font-extrabold">Ready to post</span>
               </div>
             </Float>
           </div>
 
           <div className="flex items-end justify-center -space-x-4 sm:-space-x-8 md:-space-x-10">
-            {/* Phone 1: Far Left (Halcyon Bathroom Mirror) */}
+            {/* Phone 1: Far Left */}
             <div
               className="relative hidden aspect-[9/16] w-28 shrink-0 overflow-hidden rounded-[1.6rem] border-2 border-white/95 bg-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.16)] sm:block sm:w-36 md:w-44 lg:w-48"
               style={{
@@ -105,16 +105,16 @@ export function FinalCta() {
             >
               <img
                 src={IMG.reelHalcyon}
-                alt="Reel 1"
+                alt=""
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ 2.1M
+                ▶ Reach
               </div>
             </div>
 
-            {/* Phone 2: Mid Left (Coffee Latte Pour) */}
+            {/* Phone 2: Mid Left */}
             <div
               className="relative aspect-[9/16] w-28 shrink-0 overflow-hidden rounded-[1.6rem] border-2 border-white/95 bg-white shadow-[0_14px_36px_-8px_rgba(0,0,0,0.18)] sm:w-36 md:w-44 lg:w-48"
               style={{
@@ -125,16 +125,16 @@ export function FinalCta() {
             >
               <img
                 src={IMG.reelBramble}
-                alt="Reel 2"
+                alt=""
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ 980K
+                ▶ Teach
               </div>
             </div>
 
-            {/* Phone 3: Center (Creator with Ring Light, Tallest) */}
+            {/* Phone 3: Center */}
             <div
               className="relative aspect-[9/16] w-32 shrink-0 overflow-hidden rounded-[1.75rem] border-2 border-white/95 bg-white shadow-[0_20px_45px_-10px_rgba(0,0,0,0.22)] sm:w-40 md:w-48 lg:w-52"
               style={{
@@ -145,17 +145,17 @@ export function FinalCta() {
             >
               <img
                 src={IMG.brandStill}
-                alt="Reel 3 Live"
+                alt=""
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
               <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Live</span>
+                <span>Trust</span>
               </div>
             </div>
 
-            {/* Phone 4: Mid Right (Fitness Stretching Girl) */}
+            {/* Phone 4: Mid Right */}
             <div
               className="relative aspect-[9/16] w-28 shrink-0 overflow-hidden rounded-[1.6rem] border-2 border-white/95 bg-white shadow-[0_14px_36px_-8px_rgba(0,0,0,0.18)] sm:w-36 md:w-44 lg:w-48"
               style={{
@@ -166,16 +166,16 @@ export function FinalCta() {
             >
               <img
                 src={IMG.reelForma}
-                alt="Reel 4"
+                alt=""
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ 1.2M
+                ▶ Story
               </div>
             </div>
 
-            {/* Phone 5: Far Right (Creator Ring Light) */}
+            {/* Phone 5: Far Right */}
             <div
               className="relative hidden aspect-[9/16] w-28 shrink-0 overflow-hidden rounded-[1.6rem] border-2 border-white/95 bg-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.16)] sm:block sm:w-36 md:w-44 lg:w-48"
               style={{
@@ -184,14 +184,9 @@ export function FinalCta() {
                 zIndex: 10,
               }}
             >
-              <img
-                src={IMG.shortA}
-                alt="Reel 5"
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
+              <img src={IMG.shortA} alt="" className="h-full w-full object-cover" loading="lazy" />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ 410K
+                ▶ Sell
               </div>
             </div>
           </div>

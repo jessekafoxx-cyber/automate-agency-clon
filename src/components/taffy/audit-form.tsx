@@ -85,9 +85,9 @@ const AUDIT_REEL_IMG =
   "https://vibe.filesafe.space/1796778814187745791/assets/fc6e6885-f150-4a2c-8aaf-838a813455b8.webp";
 
 const bullets = [
-  "Your first 3 seconds, scored hook by hook",
-  "What your top competitor posts that you don’t",
-  "Three quick wins you can post this week",
+  "One about your buyer’s problem",
+  "One about the result they want",
+  "One that shows why your way works",
 ];
 
 export function AuditForm() {
@@ -112,7 +112,7 @@ export function AuditForm() {
           email: email.trim(),
         },
         formLabels: {
-          email: "Work Email",
+          email: "Email",
         },
         url: window.location.href,
         title: document.title,
@@ -126,7 +126,7 @@ export function AuditForm() {
           deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
           source: "ai_studio",
           projectId: "1796778814187745791",
-          formName: "Free Social Audit",
+          formName: "3 Free Video Hooks",
         },
       };
 
@@ -134,10 +134,10 @@ export function AuditForm() {
         customFields: {
           "3gitsMYK0PMHPgZawpIl": {
             value: handle.trim(),
-            label: "Social Handle",
+            label: "Offer or website link",
           },
           iUbGk9A2540Y9PF6qy6q: {
-            value: platform || "TikTok",
+            value: platform || "Not chosen",
             label: "Social Platform",
           },
         },
@@ -202,7 +202,6 @@ export function AuditForm() {
 
         {/* Inner Content Grid */}
         <div className="relative z-10 flex flex-col items-start gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-          {/* Left Column: Copy, Bullets, and Rating badge */}
           <div className="flex-1 max-w-xl">
             <Reveal>
               {/* Sparkle SVG icon */}
@@ -224,14 +223,13 @@ export function AuditForm() {
 
               {/* Heading */}
               <h2 className="font-display text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-[#111827] sm:text-5xl md:text-[52px]">
-                Get a free{" "}
-                <span className="font-serif font-normal italic tracking-normal">social audit</span>
+                Get 3 free{" "}
+                <span className="font-serif font-normal italic tracking-normal">video hooks</span>
               </h2>
 
               {/* Subtitle */}
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#52525b] sm:text-base">
-                Drop your @handle and we&apos;ll send a 10-minute video audit of your profile within
-                48 hours.
+                Tell me what you sell. I’ll send back the first three hooks I’d use to sell it.
               </p>
 
               {/* Checklist items */}
@@ -259,7 +257,6 @@ export function AuditForm() {
                 ))}
               </ul>
 
-              {/* Star rating pill with exact split pill from reference */}
               <div className="mt-9 inline-flex h-10 items-center overflow-hidden rounded-full border border-black/10 bg-white shadow-xs">
                 <div
                   className="flex h-full items-center gap-1 px-3 border-r border-black/[0.08]"
@@ -267,23 +264,12 @@ export function AuditForm() {
                     background: "linear-gradient(#cbe5b3 0%, #b3d498 100%)",
                     boxShadow: "inset 0 1px rgba(255, 255, 255, 0.45)",
                   }}
-                  aria-label="5 stars"
+                  aria-hidden="true"
                 >
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <svg
-                      key={i}
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="#1e1e1e"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" />
-                    </svg>
-                  ))}
+                  <span className="text-sm font-bold text-[#1e1e1e]">✓</span>
                 </div>
                 <div className="px-3.5 text-[13px] font-semibold text-[#18181b]">
-                  4.9 from 120+ brands
+                  Written for your offer
                 </div>
               </div>
             </Reveal>
@@ -298,7 +284,7 @@ export function AuditForm() {
                   <div className="relative aspect-[9/15.5] w-[100px] overflow-hidden rounded-[16px] border-[1.5px] border-[#18181b] bg-[#18181b] shadow-[0_20px_40px_rgba(0,0,0,0.18)] sm:w-[110px]">
                     <img
                       src={AUDIT_REEL_IMG}
-                      alt="Example reel reviewed in a free audit"
+                      alt=""
                       width={450}
                       height={800}
                       loading="lazy"
@@ -308,7 +294,6 @@ export function AuditForm() {
                     {/* Gradient legibility fade at bottom */}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 
-                    {/* Top-left chip: ▶ 10:00 */}
                     <div
                       className="absolute left-2 top-2 flex items-center gap-1 rounded-full border border-black/10 px-2 py-0.5 text-[10px] font-semibold text-[#18181b] shadow-xs"
                       style={{
@@ -316,12 +301,11 @@ export function AuditForm() {
                       }}
                     >
                       <span>▶</span>
-                      <span>10:00</span>
+                      <span>Hook 1</span>
                     </div>
 
-                    {/* Bottom label: Your audit */}
                     <div className="absolute bottom-2.5 left-2.5 text-[11px] font-bold text-white drop-shadow-xs">
-                      Your audit
+                      Your hooks
                     </div>
                   </div>
                 </Float>
@@ -335,11 +319,11 @@ export function AuditForm() {
                       <span className="text-xl font-bold">✓</span>
                     </div>
                     <h3 className="font-display text-2xl font-semibold text-[#111827]">
-                      Audit requested for {handle || "your account"}!
+                      Got it. Thank you!
                     </h3>
                     <p className="mt-2 text-sm text-[#52525b]">
-                      We&apos;ll email the 10-minute breakdown to{" "}
-                      <span className="font-semibold text-[#111827]">{email}</span> within 48 hours.
+                      I’ll email your three hooks to{" "}
+                      <span className="font-semibold text-[#111827]">{email}</span>.
                     </p>
                     <button
                       type="button"
@@ -351,25 +335,25 @@ export function AuditForm() {
                       }}
                       className="mt-6 rounded-full border border-black/10 bg-white px-5 py-2 text-xs font-semibold text-[#27272a] transition hover:bg-neutral-50"
                     >
-                      Submit another handle
+                      Send another offer
                     </button>
                   </div>
                 ) : (
                   <>
                     <div className="flex items-center justify-between pr-20 sm:pr-24">
                       <p className="font-display text-lg font-semibold text-[#111827] sm:text-xl">
-                        Your free audit
+                        Your free hooks
                       </p>
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f4f5] px-2.5 py-1 text-xs font-medium text-[#3f3f46]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
-                        <span>Free · 48h</span>
+                        <span>Free</span>
                       </span>
                     </div>
 
                     <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
                       <div>
                         <label htmlFor="audit-handle" className={labelClass}>
-                          Instagram or TikTok handle
+                          Link to your offer or website
                         </label>
                         <input
                           id="audit-handle"
@@ -377,14 +361,14 @@ export function AuditForm() {
                           required
                           value={handle}
                           onChange={(e) => setHandle(e.target.value)}
-                          placeholder="@yourbrand"
+                          placeholder="yourwebsite.com"
                           className={inputClass}
                         />
                       </div>
 
                       <div>
                         <label htmlFor="audit-email" className={labelClass}>
-                          Work email
+                          Email
                         </label>
                         <input
                           id="audit-email"
@@ -399,7 +383,7 @@ export function AuditForm() {
 
                       <div>
                         <label htmlFor="audit-platform" className={labelClass}>
-                          Platform
+                          Where do you want to post?
                         </label>
                         <div className="relative">
                           <select
@@ -434,18 +418,17 @@ export function AuditForm() {
                             "inset 0px 2px 0px 0px rgba(255, 255, 255, 0.18), inset 0px -2px 0px 0px rgba(0, 0, 0, 0.35), 0px 10px 18px -8px rgba(0, 0, 0, 0.35)",
                         }}
                       >
-                        Send my audit
+                        Send my hooks
                       </button>
 
                       <p className="text-center text-[12px] text-[#71717a]">
-                        No pitch deck. Just a video, notes and three quick wins.
+                        Use them even if we never work together.
                       </p>
                     </form>
                   </>
                 )}
               </div>
 
-              {/* Hand-drawn note below card on right: ⤷ Sent within 48 hours */}
               <div className="mt-3.5 flex items-center justify-end gap-2 pr-1">
                 <svg
                   viewBox="0 0 28 44"
@@ -460,7 +443,7 @@ export function AuditForm() {
                   <path d="M9 8.5 L14 3 L18.5 9" />
                 </svg>
                 <span className="font-serif text-[17px] italic text-[#18181b] tracking-wide">
-                  Sent within 48 hours
+                  yours to keep
                 </span>
               </div>
             </Reveal>

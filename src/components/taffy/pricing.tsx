@@ -28,17 +28,14 @@ export function PricingPlans() {
         {/* Header */}
         <Reveal className="flex flex-col items-center text-center">
           <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-            Simple monthly <span className="font-serif font-normal italic">plans</span>
+            One offer, <span className="font-serif font-normal italic">two parts</span>
           </h2>
           <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Month to month after the first 90 days. Every plan includes strategy, filming and
-            editing.
+            First I build everything your videos need. Then I make them for you every month.
           </p>
         </Reveal>
 
-        {/* Pricing Layout: Left Big Growth Card, Right 2 Stacked Cards */}
         <div className="mt-14 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Growth (Large Featured Plan) */}
           <Reveal className="relative h-full lg:col-span-7">
             <article className="group relative flex h-full flex-col justify-between overflow-visible rounded-[2.5rem] border border-[#f5ded0] bg-gradient-to-br from-[#fdeee4] via-[#fcf1ec] to-[#f2ecfa] p-7 shadow-[0_16px_50px_-20px_rgba(235,200,215,0.5)] sm:p-10">
               {/* 💯 3D Sticker tilted on top-left edge */}
@@ -56,31 +53,29 @@ export function PricingPlans() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs text-foreground/80">
                     <SparkAccent className="h-3.5 w-3.5 text-orange-500" />
-                    <span className="font-serif italic">Most popular</span>
+                    <span className="font-serif italic">Part 2</span>
                   </div>
 
-                  {/* Most loved green badge */}
                   <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/60 bg-[#c7ebd1] px-3.5 py-1 text-xs font-semibold text-emerald-950 shadow-2xs">
-                    <span className="text-[10px] tracking-widest">★★★★★</span>
-                    <span>Most loved</span>
+                    <span>3-month minimum</span>
                   </div>
                 </div>
 
                 {/* Title & subtitle */}
                 <h3 className="mt-5 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  Growth
+                  The Management
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  For brands ready to grow every week.
+                  Your videos planned, made and improved for you.
                 </p>
 
                 {/* Price */}
                 <div className="mt-8 flex items-baseline">
                   <span className="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl">
-                    $4,800
+                    Every
                   </span>
                   <span className="ml-1.5 font-serif text-3xl font-normal italic text-muted-foreground sm:text-4xl">
-                    /month
+                    month
                   </span>
                 </div>
 
@@ -89,11 +84,11 @@ export function PricingPlans() {
                   {/* Left 2 columns of feature pills */}
                   <div className="grid grid-cols-1 gap-2.5 sm:col-span-8 sm:grid-cols-2">
                     {[
-                      "24 short-form videos",
-                      "3 platforms",
-                      "4 creator ads",
-                      "Community replies",
-                      "Weekly report",
+                      "Content planned",
+                      "Scripts written",
+                      "Videos produced",
+                      "Ready to post",
+                      "Monthly review",
                     ].map((feat) => (
                       <div
                         key={feat}
@@ -111,16 +106,16 @@ export function PricingPlans() {
                       <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem] border-2 border-white bg-white shadow-xl">
                         <img
                           src={IMG.reelVela}
-                          alt="Growth plan reel"
+                          alt=""
                           width={240}
                           height={420}
                           className="h-full w-full object-cover"
                         />
                         <div className="absolute left-1.5 top-1.5 rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-md">
-                          24 / month
+                          Ready
                         </div>
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2 text-left">
-                          <p className="text-[9px] font-medium text-white">@velastudio</p>
+                          <p className="text-[9px] font-medium text-white">Your next video</p>
                         </div>
                       </div>
                     </Float>
@@ -134,46 +129,47 @@ export function PricingPlans() {
                   to="/book"
                   className="inline-flex h-12 items-center justify-center rounded-full bg-[#18181b] px-8 text-[15px] font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
                 >
-                  Choose Growth
+                  Book a call
                 </Link>
                 <span className="font-serif text-[15px] italic text-muted-foreground">
-                  Most brands start here
+                  starts after the build
                 </span>
               </div>
             </article>
           </Reveal>
 
-          {/* Right Column: Starter on top, Scale on bottom */}
           <div className="flex flex-col gap-6 lg:col-span-5">
-            {/* Starter Plan */}
             <Reveal delay={0.1} className="h-full">
               <article className="flex h-full flex-col justify-between rounded-[2.25rem] border border-black/[0.06] bg-white p-7 shadow-sm sm:p-8">
                 <div>
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-4">
                     <div>
                       <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                        Starter
+                        The Build
                       </h3>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        For brands starting to post with intent.
+                        Part 1. Everything we need before we hit go.
                       </p>
                     </div>
 
-                    <div className="text-right">
+                    <div className="shrink-0 whitespace-nowrap text-right">
                       <span className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                        $2,400
+                        5 weeks
                       </span>
-                      <span className="font-serif text-lg italic text-muted-foreground">/mo</span>
+                      <span className="block font-serif text-base italic text-muted-foreground">
+                        about
+                      </span>
                     </div>
                   </div>
 
                   {/* Feature pills */}
                   <div className="mt-6 flex flex-wrap gap-2">
                     {[
-                      "12 short-form videos",
-                      "2 platforms",
-                      "Captions & posting",
-                      "Monthly report",
+                      "Offer and buyer strategy",
+                      "Your AI avatar",
+                      "Your message in Notion",
+                      "Content plan",
+                      "Approval setup",
                     ].map((f) => (
                       <div
                         key={f}
@@ -191,42 +187,42 @@ export function PricingPlans() {
                     to="/book"
                     className="inline-flex h-11 items-center justify-center rounded-full bg-[#18181b] px-6 text-sm font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
                   >
-                    Start with Starter
+                    Start with the build
                   </Link>
                 </div>
               </article>
             </Reveal>
 
-            {/* Scale Plan */}
             <Reveal delay={0.15} className="h-full">
               <article className="flex h-full flex-col justify-between rounded-[2.25rem] border border-black/[0.06] bg-white p-7 shadow-sm sm:p-8">
                 <div>
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-4">
                     <div>
                       <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                        Scale
+                        The Call
                       </h3>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        For brands putting budget behind winners.
+                        Not sure yet? Start here.
                       </p>
                     </div>
 
-                    <div className="text-right">
+                    <div className="shrink-0 whitespace-nowrap text-right">
                       <span className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                        $8,500
+                        15 min
                       </span>
-                      <span className="font-serif text-lg italic text-muted-foreground">/mo</span>
+                      <span className="block font-serif text-base italic text-muted-foreground">
+                        fit call
+                      </span>
                     </div>
                   </div>
 
                   {/* Feature pills */}
                   <div className="mt-6 flex flex-wrap gap-2">
                     {[
-                      "40 short-form videos",
-                      "All platforms",
-                      "10 creator ads",
-                      "Paid social management",
-                      "Dedicated strategist",
+                      "See if it’s a fit",
+                      "Talk through your offer",
+                      "Choose your type of avatar",
+                      "Get your scope and price",
                     ].map((f) => (
                       <div
                         key={f}
@@ -244,7 +240,7 @@ export function PricingPlans() {
                     to="/book"
                     className="inline-flex h-11 items-center justify-center rounded-full bg-[#18181b] px-6 text-sm font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
                   >
-                    Talk to us
+                    Pick a time
                   </Link>
                 </div>
               </article>

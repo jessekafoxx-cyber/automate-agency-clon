@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { IMG as SITE_IMG } from "@/lib/site-content";
 import { IMG } from "@/lib/taffy-content";
 import { Marquee, Reveal, ease } from "./motion";
 
@@ -22,128 +23,65 @@ function SparkAccent({ className = "text-[#f97316]" }: { className?: string }) {
   );
 }
 
-const clientStories = [
+const stories = [
   {
-    id: "halcyon",
-    name: "Priya Nair",
-    role: "Founder · @halcyonskin",
-    platform: "TikTok · Halcyon Skin",
-    stat: "212K",
-    statLabel: "followers in 6 months",
-    quote:
-      "We went from 8.4K to 212K followers in six months, and we finally know which videos actually sell.",
+    id: "creators",
+    tab: "Course creators",
+    stat: "Between",
+    statLabel: "launches",
+    text: "Keep teaching and warming people up, so your next launch doesn’t start from zero.",
+    name: "Course creators",
+    role: "You know your stuff. More buyers should too.",
     img: IMG.postPriya,
-    theme: {
-      bg: "bg-[#eaf5ee]",
-      border: "border-[#d5ebd9]",
-      glow: "rgba(200,235,210,0.5)",
-    },
+    theme: { bg: "bg-[#eaf5ee]", border: "border-[#d5ebd9]" },
   },
   {
-    id: "bramble",
-    name: "Elena Ruiz",
-    role: "Founder · @bramblecoffee",
-    platform: "Instagram · Bramble Coffee",
-    stat: "41",
-    statLabel: "orders from one Reel",
-    quote:
-      "Three Reels a week that actually sell. Our best month on Instagram was 41 orders from a single video.",
-    img: IMG.postBramble,
-    theme: {
-      bg: "bg-[#fdf2e8]",
-      border: "border-[#fae1cd]",
-      glow: "rgba(245,220,200,0.5)",
-    },
-  },
-  {
-    id: "forma",
-    name: "Jordan Hale",
-    role: "Head of Growth · @formafitness",
-    platform: "YouTube · Forma Fitness",
-    stat: "100K",
-    statLabel: "subscribers in 120 days",
-    quote:
-      "Zero to 100K subscribers in four months. The weekly report tells us exactly which hooks to double down on.",
-    img: IMG.postForma,
-    theme: {
-      bg: "bg-[#eeeef8]",
-      border: "border-[#dedef6]",
-      glow: "rgba(220,220,245,0.5)",
-    },
-  },
-  {
-    id: "marlow",
-    name: "Maya Chen",
-    role: "Head of Brand · @marlowfootwear",
-    platform: "Instagram · Marlow Footwear",
-    stat: "3.2×",
-    statLabel: "ROAS on creator ads",
-    quote:
-      "Creator ads beat our studio shoots on ROAS at a third of the cost, so we moved half the shoot budget.",
+    id: "coaches",
+    tab: "Coaches",
+    stat: "Before",
+    statLabel: "the call",
+    text: "Answer the questions people always ask, so you can spend the call talking about them.",
+    name: "Coaches and consultants",
+    role: "Let your videos do the explaining.",
     img: IMG.postMaya,
-    theme: {
-      bg: "bg-[#fcf0f3]",
-      border: "border-[#f7dde4]",
-      glow: "rgba(245,215,225,0.5)",
-    },
+    theme: { bg: "bg-[#fdf2e8]", border: "border-[#fae1cd]" },
+  },
+  {
+    id: "owners",
+    tab: "Business owners",
+    stat: "Even when",
+    statLabel: "you’re busy",
+    text: "Keep your offer in front of people when client work takes over your week.",
+    name: "Business owners and CEOs",
+    role: "Your time stays on the business.",
+    img: IMG.postForma,
+    theme: { bg: "bg-[#eeeef8]", border: "border-[#dedef6]" },
+  },
+  {
+    id: "jesseka",
+    tab: "Who makes them",
+    stat: "Hi, I’m",
+    statLabel: "Jesseka",
+    text: "Since 2019, I’ve worked on marketing, launches and operations for other businesses. I know a video has to do more than look good. It has to help you sell.",
+    name: "Jesseka Foxx",
+    role: "Founder, Subtasks",
+    img: SITE_IMG.founder,
+    theme: { bg: "bg-[#fcf0f3]", border: "border-[#f7dde4]" },
   },
 ];
 
-const tickerCards = [
-  {
-    name: "Theo Banks",
-    handle: "@oaklineoutdoor",
-    quote: "Community replies went from days to minutes, and followers noticed.",
-    face: IMG.faceStrategist,
-  },
-  {
-    name: "Hannah Price",
-    handle: "@kindredpet",
-    quote: "First 1M-view Short in week three. Month to month, no lock-in.",
-    face: IMG.faceHannah,
-  },
-  {
-    name: "Leo Marsh",
-    handle: "@saltwellco",
-    quote: "Creator ads beat our studio shoots on ROAS, at a third of the cost.",
-    face: IMG.faceLeo,
-  },
-  {
-    name: "Elena Ruiz",
-    handle: "@bramblecoffee",
-    quote: "Three Reels a week that actually sell. One video brought in 41 orders.",
-    face: IMG.faceBramble,
-  },
-  {
-    name: "Priya Nair",
-    handle: "@halcyonskin",
-    quote: "We stopped guessing hooks. Every post now ships with a reason.",
-    face: IMG.facePriya,
-  },
-  {
-    name: "Jordan Hale",
-    handle: "@formafitness",
-    quote: "Zero to 100K subscribers in four months. The weekly report is gold.",
-    face: IMG.faceJordan,
-  },
+const videoIdeas = [
+  { job: "Teach", emoji: "💡", text: "The mistake I see before people hire me" },
+  { job: "Trust", emoji: "🤝", text: "What happens after you book a call" },
+  { job: "Sell", emoji: "🛍️", text: "Who my offer is for, and who it isn’t" },
+  { job: "Reach", emoji: "👀", text: "What nobody tells you about my industry" },
+  { job: "Authority", emoji: "🎤", text: "Why I do it differently" },
+  { job: "Trust", emoji: "💬", text: "Three questions to ask before you buy" },
 ];
 
 export function Testimonials() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const activeStory = clientStories[activeIdx] ??
-    clientStories[0] ?? {
-      id: "fallback",
-      name: "Elena Ruiz",
-      role: "Founder · @bramblecoffee",
-      platform: "Instagram · Bramble Coffee",
-      stat: "41",
-      statLabel: "orders from one Reel",
-      quote:
-        "Three Reels a week that actually sell. Our best month on Instagram was 41 orders from a single video.",
-      img: IMG.postBramble,
-      face: IMG.faceBramble,
-      theme: { bg: "bg-[#fef8f4]", border: "border-[#f5dfd2]", badge: "bg-[#f5e4d7]" },
-    };
+  const activeStory = stories[activeIdx] ?? stories[0]!;
 
   return (
     <section
@@ -156,7 +94,7 @@ export function Testimonials() {
         className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 select-none overflow-hidden whitespace-nowrap text-center opacity-[0.035]"
       >
         <span className="font-serif text-[110px] font-normal tracking-tight text-foreground sm:text-[160px] md:text-[210px] lg:text-[270px]">
-          Kind words from brands we grew
+          Made for people with something to sell
         </span>
       </div>
 
@@ -173,14 +111,14 @@ export function Testimonials() {
             </span>
 
             <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-              Brands that stopped the <span className="font-serif font-normal italic">scroll</span>
+              Made for people with something{" "}
+              <span className="font-serif font-normal italic">to sell</span>
             </h2>
           </div>
         </Reveal>
 
-        {/* Tab switcher buttons for the 4 brand case studies */}
         <Reveal delay={0.1} className="mt-8 flex flex-wrap justify-center gap-2">
-          {clientStories.map((story, i) => (
+          {stories.map((story, i) => (
             <button
               key={story.id}
               type="button"
@@ -191,12 +129,11 @@ export function Testimonials() {
                   : "border border-black/[0.08] bg-white/90 text-slate-700 hover:bg-white"
               }`}
             >
-              {story.platform.split("·")[1]?.trim() ?? story.name}
+              {story.tab}
             </button>
           ))}
         </Reveal>
 
-        {/* Big Featured Testimonial Card */}
         <div className="mx-auto mt-10 max-w-5xl">
           <AnimatePresence mode="wait">
             <motion.article
@@ -213,7 +150,7 @@ export function Testimonials() {
                   <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border-2 border-white bg-white shadow-lg">
                     <img
                       src={activeStory.img}
-                      alt={activeStory.name}
+                      alt={activeStory.id === "jesseka" ? "Jesseka Foxx, founder of Subtasks" : ""}
                       width={450}
                       height={600}
                       className="h-full w-full object-cover"
@@ -224,12 +161,10 @@ export function Testimonials() {
                 {/* Right: Story details */}
                 <div className="flex flex-col justify-between md:col-span-7">
                   <div>
-                    {/* Platform pill */}
                     <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white/80 px-3.5 py-1 text-xs font-medium text-slate-700">
-                      <span>{activeStory.platform}</span>
+                      <span>{activeStory.tab}</span>
                     </div>
 
-                    {/* Stat */}
                     <div className="mt-5 flex items-baseline gap-3">
                       <span className="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                         {activeStory.stat}
@@ -239,24 +174,17 @@ export function Testimonials() {
                       </span>
                     </div>
 
-                    {/* Quote */}
-                    <blockquote className="mt-6 text-lg leading-relaxed text-slate-800 sm:text-xl md:text-2xl">
-                      “{activeStory.quote}”
-                    </blockquote>
+                    <p className="mt-6 text-lg leading-relaxed text-slate-800 sm:text-xl md:text-2xl">
+                      {activeStory.text}
+                    </p>
                   </div>
 
-                  {/* Founder & 5 Stars */}
                   <div className="mt-8 flex flex-wrap items-center justify-between border-t border-black/[0.06] pt-6">
                     <div>
                       <p className="font-semibold text-foreground text-[16px]">
                         {activeStory.name}
                       </p>
                       <p className="text-xs text-muted-foreground">{activeStory.role}</p>
-                    </div>
-
-                    {/* 5 black stars */}
-                    <div className="flex gap-1 text-[13px] text-slate-900" aria-label="5 stars">
-                      ★★★★★
                     </div>
                   </div>
                 </div>
@@ -265,61 +193,32 @@ export function Testimonials() {
           </AnimatePresence>
         </div>
 
-        {/* Marquee review cards underneath */}
-        <div className="mt-16 flex flex-col gap-4">
-          <Marquee duration={55}>
-            {tickerCards.slice(0, 3).map((c) => (
-              <figure
-                key={c.handle}
-                className="flex w-72 shrink-0 flex-col gap-3 rounded-[1.75rem] border border-black/[0.06] bg-white p-5 shadow-xs"
-              >
-                <div className="flex gap-0.5 text-xs text-slate-900">★★★★★</div>
-                <blockquote className="text-xs leading-relaxed text-foreground">
-                  “{c.quote}”
-                </blockquote>
-                <figcaption className="mt-auto flex items-center gap-2.5 pt-2">
-                  <img
-                    src={c.face}
-                    alt={c.name}
-                    width={32}
-                    height={32}
-                    className="h-8 w-8 rounded-full object-cover"
-                  />
-                  <div>
-                    <p className="text-xs font-semibold text-foreground">{c.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{c.handle}</p>
+        {/* Video idea cards */}
+        <p className="mt-16 text-center font-serif text-xl italic text-muted-foreground">
+          Videos I could make for you
+        </p>
+        <div className="mt-6 flex flex-col gap-4">
+          {[videoIdeas.slice(0, 3), videoIdeas.slice(3)].map((row, i) => (
+            <Marquee key={i} duration={55 + i * 5} reverse={i === 1}>
+              {[...row, ...row].map((idea, n) => (
+                <div
+                  key={`${idea.text}-${n}`}
+                  className="flex w-72 shrink-0 flex-col gap-3 rounded-[1.75rem] border border-black/[0.06] bg-white p-5 shadow-xs"
+                >
+                  <p className="text-sm font-medium leading-relaxed text-foreground">{idea.text}</p>
+                  <div className="mt-auto flex items-center gap-2.5 pt-2">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100"
+                    >
+                      {idea.emoji}
+                    </span>
+                    <p className="text-xs font-semibold text-muted-foreground">{idea.job}</p>
                   </div>
-                </figcaption>
-              </figure>
-            ))}
-          </Marquee>
-
-          <Marquee duration={60} reverse>
-            {tickerCards.slice(3).map((c) => (
-              <figure
-                key={c.handle}
-                className="flex w-72 shrink-0 flex-col gap-3 rounded-[1.75rem] border border-black/[0.06] bg-white p-5 shadow-xs"
-              >
-                <div className="flex gap-0.5 text-xs text-slate-900">★★★★★</div>
-                <blockquote className="text-xs leading-relaxed text-foreground">
-                  “{c.quote}”
-                </blockquote>
-                <figcaption className="mt-auto flex items-center gap-2.5 pt-2">
-                  <img
-                    src={c.face}
-                    alt={c.name}
-                    width={32}
-                    height={32}
-                    className="h-8 w-8 rounded-full object-cover"
-                  />
-                  <div>
-                    <p className="text-xs font-semibold text-foreground">{c.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{c.handle}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
-          </Marquee>
+                </div>
+              ))}
+            </Marquee>
+          ))}
         </div>
       </div>
     </section>

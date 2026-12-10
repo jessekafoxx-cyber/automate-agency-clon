@@ -1,14 +1,14 @@
 import { CtaLink } from "./cta";
 import { Float, Reveal, WordReveal } from "./motion";
-import { Stars } from "./section-heading";
+
 import { IMG } from "@/lib/taffy-content";
 
 const fan = [
   {
     src: IMG.reelBramble,
-    handle: "@bramblecoffee",
-    meta: "18.6M views",
-    chip: "Live",
+    handle: "Reach",
+    meta: "Get found",
+    chip: "Hook",
     rotate: -12,
     offset: -300,
     z: 1,
@@ -17,9 +17,9 @@ const fan = [
   },
   {
     src: IMG.reelHalcyon,
-    handle: "@halcyonskin",
-    meta: "41M views",
-    chip: "▶ 2.1M",
+    handle: "Teach",
+    meta: "Show what you know",
+    chip: "▶ Lesson",
     rotate: -6,
     offset: -150,
     z: 2,
@@ -28,9 +28,9 @@ const fan = [
   },
   {
     src: IMG.reelForma,
-    handle: "@formafitness",
-    meta: "62M views",
-    chip: "Live",
+    handle: "Authority",
+    meta: "Share your take",
+    chip: "Story",
     rotate: 0,
     offset: 0,
     z: 3,
@@ -39,9 +39,9 @@ const fan = [
   },
   {
     src: IMG.reelJuniper,
-    handle: "@juniperandco",
-    meta: "3.1M views",
-    chip: "▶ 980K",
+    handle: "Trust",
+    meta: "Answer their questions",
+    chip: "▶ Q&A",
     rotate: 6,
     offset: 150,
     z: 2,
@@ -50,9 +50,9 @@ const fan = [
   },
   {
     src: IMG.reelVela,
-    handle: "@velastudio",
-    meta: "864K views",
-    chip: "▶ 1.2M",
+    handle: "Sell",
+    meta: "Make the offer",
+    chip: "▶ Offer",
     rotate: 12,
     offset: 300,
     z: 1,
@@ -96,39 +96,39 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[34%] select-none whitespace-nowrap text-center font-display text-[clamp(120px,22vw,320px)] font-semibold leading-none tracking-[-0.04em] text-foreground/5"
       >
-        Social growth
+        Made to sell
       </p>
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center text-center">
         <Reveal>
           <p className="rounded-full border border-border bg-card/80 px-4 py-2 text-sm text-muted-foreground backdrop-blur">
-            TikTok · Instagram · YouTube · LinkedIn
+            For coaches, course creators and business owners
           </p>
         </Reveal>
 
         <h1 className="mt-8 font-display text-[clamp(2.75rem,7.5vw,6rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-foreground">
-          <WordReveal text="Social media growth" delay={0.2} />
+          <WordReveal text="AI avatar videos" delay={0.2} />
           <br />
-          <WordReveal text="that gets you" delay={0.6} />{" "}
+          <WordReveal text="that sell" delay={0.6} />{" "}
           <em className="font-serif font-normal italic tracking-[-0.02em]">
-            <WordReveal text="seen" delay={1} />
+            <WordReveal text="what you do" delay={1} />
           </em>
         </h1>
 
         <Reveal delay={0.9} className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-          <Stars />
-          <span>4.9 from 120+ brands</span>
+          <span className="font-bold text-emerald-600">✓</span>
+          <span>Strategy, scripts and production, all done for you</span>
         </Reveal>
 
         <Reveal delay={1} className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
           <p>
-            Taffy is a social media growth agency. We plan, film and post short-form content and
-            creator ads, then report on every view, follower and sale.
+            You have the expertise and the offer. I turn them into talking-head videos made to bring
+            in leads, calls and sales.
           </p>
         </Reveal>
 
         <Reveal delay={1.1} className="mt-8">
-          <CtaLink to="/book">Book a free strategy call</CtaLink>
+          <CtaLink to="/book">Book a call</CtaLink>
         </Reveal>
 
         <div className="relative mt-16 h-[340px] w-full md:h-[480px]">
@@ -150,7 +150,7 @@ export function Hero() {
                   >
                     <img
                       src={card.src}
-                      alt={`Reel by ${card.handle}`}
+                      alt=""
                       width={450}
                       height={800}
                       loading="lazy"
@@ -181,7 +181,7 @@ export function Hero() {
                 {emoji}
               </span>
             ))}
-            <span className="ml-2 text-sm font-semibold text-foreground">+12.4K</span>
+            <span className="ml-2 text-sm font-semibold text-foreground">Ready to post</span>
           </Float>
 
           <Float
@@ -191,7 +191,7 @@ export function Hero() {
             duration={6}
             delay={0.8}
           >
-            <span className="text-sm font-medium text-foreground">▶ 2.1M views · Sep 3</span>
+            <span className="text-sm font-medium text-foreground">✓ Script approved</span>
           </Float>
         </div>
       </div>

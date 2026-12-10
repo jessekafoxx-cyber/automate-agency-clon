@@ -7,51 +7,51 @@ import { SectionHeading } from "./section-heading";
 
 const platforms = [
   {
-    id: "reels",
-    label: "Reels",
-    handle: "@bramblecoffee",
-    face: IMG.faceBramble,
-    img: IMG.postBramble,
-    platform: "Instagram · Bramble Coffee",
-    caption: "Our seasonal blend, poured slow ☕ Link in bio",
-    views: "1.8M",
+    id: "problem",
+    label: "Problem",
+    handle: "Example script",
+    face: IMG.facePriya,
+    img: IMG.postPriya,
+    platform: "Opens with what’s bothering them",
+    caption: "“Still answering the same questions on every sales call?”",
+    views: "Problem",
     stats: [
-      ["248K", "Views"],
-      ["3,116", "Likes"],
-      ["41K", "Comments"],
-      ["12K", "Shares"],
+      ["Hook", "Gets attention"],
+      ["Point", "One clear idea"],
+      ["Proof", "Why you"],
+      ["Action", "What’s next"],
     ],
   },
   {
-    id: "foryou",
-    label: "For you",
-    handle: "@halcyonskin",
-    face: IMG.faceHalcyon,
-    img: IMG.postMascara,
-    platform: "TikTok · Halcyon Skin",
-    caption: "The 10-second lash routine everyone asked for 🖤 #mascara",
-    views: "4.2M",
+    id: "result",
+    label: "Result",
+    handle: "Example script",
+    face: IMG.faceMaya,
+    img: IMG.postMaya,
+    platform: "Opens with what they want",
+    caption: "“Picture a call where they already know how you work.”",
+    views: "Result",
     stats: [
-      ["1.1M", "Views"],
-      ["8,204", "Likes"],
-      ["96K", "Comments"],
-      ["41K", "Shares"],
+      ["Hook", "Gets attention"],
+      ["Point", "One clear idea"],
+      ["Proof", "Why you"],
+      ["Action", "What’s next"],
     ],
   },
   {
-    id: "video",
-    label: "Video",
-    handle: "@juniperandco",
-    face: IMG.faceSam,
-    img: IMG.postJuniper,
-    platform: "LinkedIn · Juniper & Co",
-    caption: "Three things I’d tell my first-year founder self 💼",
-    views: "640K",
+    id: "offer",
+    label: "Offer",
+    handle: "Example script",
+    face: IMG.faceHannah,
+    img: IMG.post50,
+    platform: "Opens with what you sell",
+    caption: "“Here’s exactly what happens when we work together.”",
+    views: "Offer",
     stats: [
-      ["18K", "Views"],
-      ["1,204", "Likes"],
-      ["6.2K", "Comments"],
-      ["3.4K", "Shares"],
+      ["Hook", "Gets attention"],
+      ["Point", "One clear idea"],
+      ["Proof", "Why you"],
+      ["Action", "What’s next"],
     ],
   },
 ];
@@ -64,22 +64,22 @@ export function ResultsShowcase() {
     <section id="results" className="px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Results"
+          eyebrow="How they sell"
           title={
             <>
-              Results you can see,
+              One offer,
               <br />
-              <span className="font-serif font-normal italic">post by post</span>
+              <span className="font-serif font-normal italic">more ways to sell it</span>
             </>
           }
-          description="Pick a platform. Every case is a real client account, with the numbers to prove it."
+          description="Different buyers need to hear different things. Pick one to see how the video could open."
         />
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <Reveal className="flex flex-col items-center gap-8">
             <div
               role="tablist"
-              aria-label="Platform"
+              aria-label="Type of hook"
               className="inline-flex rounded-full bg-secondary p-1"
             >
               {platforms.map((item, i) => (
@@ -115,7 +115,7 @@ export function ResultsShowcase() {
                   <div className="flex items-center gap-3 p-4">
                     <img
                       src={current.face}
-                      alt={`${current.handle} profile photo`}
+                      alt=""
                       width={40}
                       height={40}
                       loading="lazy"
@@ -129,14 +129,14 @@ export function ResultsShowcase() {
                   <div className="relative aspect-[9/16]">
                     <img
                       src={current.img}
-                      alt={`${current.handle} post`}
+                      alt=""
                       width={540}
                       height={960}
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
                     <span className="absolute left-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-medium text-foreground">
-                      ▶ {current.views} views
+                      ▶ {current.views} hook
                     </span>
                   </div>
                   <p className="p-4 text-left text-sm leading-relaxed text-foreground">
@@ -152,12 +152,13 @@ export function ResultsShowcase() {
               <div className="flex flex-col justify-between gap-6 rounded-[2rem] bg-foreground p-7 text-background sm:flex-row sm:items-end md:p-9">
                 <div>
                   <p className="font-display text-7xl font-semibold tracking-[-0.04em] md:text-8xl">
-                    <CountUp to={41} />
+                    <CountUp to={1} />
                   </p>
-                  <p className="mt-2 text-lg text-background/80">orders from one Reel</p>
+                  <p className="mt-2 text-lg text-background/80">offer, sold from every angle</p>
                 </div>
                 <p className="max-w-xs text-sm leading-relaxed text-background/70">
-                  Our best month on Instagram for Bramble Coffee, from a single video.
+                  Some people need to see the problem. Others need to see the result. I write for
+                  both.
                 </p>
               </div>
             </Reveal>
@@ -165,10 +166,10 @@ export function ResultsShowcase() {
             <Reveal delay={0.1}>
               <div className="h-full rounded-[2rem] border border-border bg-card p-7">
                 <p className="font-display text-5xl font-semibold tracking-[-0.04em] text-foreground">
-                  <CountUp to={212} suffix="K" />
+                  Leads
                 </p>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  followers in 6 months · Halcyon Skin
+                  Give people a reason to reach out
                 </p>
               </div>
             </Reveal>
@@ -176,10 +177,10 @@ export function ResultsShowcase() {
             <Reveal delay={0.2}>
               <div className="h-full rounded-[2rem] border border-border bg-card p-7">
                 <p className="font-display text-5xl font-semibold tracking-[-0.04em] text-foreground">
-                  <CountUp to={180} prefix="$" suffix="K" />
+                  Calls
                 </p>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  pipeline from DMs · Juniper & Co
+                  Answer their questions before they book
                 </p>
               </div>
             </Reveal>

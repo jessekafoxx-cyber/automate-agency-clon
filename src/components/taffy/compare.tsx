@@ -22,21 +22,21 @@ function SparkAccent({ className = "text-[#f97316]" }: { className?: string }) {
 }
 
 const alone = [
-  "We post when we remember",
-  "4–8 videos a month",
-  "$6K+ salary, before tools",
-  "No idea which video sold",
-  "No creator network",
-  "Reports? Ad hoc, at best",
-  "Hooks written the night before",
+  "You come up with the ideas",
+  "You write the scripts",
+  "You record and re-record",
+  "You chase the edits",
+  "You write the captions",
+  "It stops when you get busy",
+  "Your offer barely gets mentioned",
 ];
 
-const withTaffy = [
-  "12–40 videos a month",
-  "Hooks and scripts written for you",
-  "A vetted creator network",
-  "Paid social, managed",
-  "A report every Monday",
+const withSubtasks = [
+  "Ideas built around your offer",
+  "Scripts written for you",
+  "AI avatar videos produced and edited",
+  "You approve or decline",
+  "Better every month",
 ];
 
 export function CompareSection() {
@@ -55,14 +55,14 @@ export function CompareSection() {
             </span>
 
             <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-              Why brands switch
+              Stop squeezing content in
               <br />
-              <span className="font-serif font-normal italic">to Taffy</span>
+              <span className="font-serif font-normal italic">between client calls</span>
             </h2>
           </div>
 
           <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-            More videos, better hooks and real reporting for less than one in-house hire.
+            Your time is worth more on the work only you can do.
           </p>
         </Reveal>
 
@@ -86,15 +86,14 @@ export function CompareSection() {
 
         {/* Comparison Cards Grid */}
         <div className="relative mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-          {/* Card 1: Doing it alone */}
           <Reveal className="h-full">
             <article className="flex h-full flex-col justify-between rounded-[2.25rem] border border-black/[0.06] bg-[#f5f5f7] p-7 shadow-sm sm:p-9">
               <div>
                 <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                  Doing it alone
+                  Doing it yourself
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  A freelancer or an in-house hire
+                  Nights, weekends and whenever there’s time
                 </p>
 
                 {/* Negative points with soft pills */}
@@ -126,7 +125,6 @@ export function CompareSection() {
             </div>
           </div>
 
-          {/* Card 2: With Taffy */}
           <Reveal delay={0.1} className="relative h-full">
             <article className="group relative flex h-full flex-col justify-between overflow-visible rounded-[2.25rem] border border-[#f5ded0] bg-gradient-to-br from-[#fdf4eb] via-[#fef6f0] to-[#fdeee2] p-7 shadow-[0_12px_40px_-15px_rgba(240,210,190,0.5)] sm:p-9">
               {/* 3D Thumbs-up in top right */}
@@ -145,16 +143,16 @@ export function CompareSection() {
                     ✦
                   </span>
                   <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                    With Taffy
+                    With Subtasks
                   </h3>
                 </div>
                 <p className="mt-1 text-sm text-foreground/75">
-                  From $2.4K a month, month to month after 90 days
+                  One person handles it from idea to finished video
                 </p>
 
                 {/* Positive points in white pills */}
                 <div className="mt-8 flex flex-wrap gap-2.5">
-                  {withTaffy.map((item) => (
+                  {withSubtasks.map((item) => (
                     <div
                       key={item}
                       className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white/95 px-4 py-2 text-[13.5px] font-medium text-foreground shadow-xs"
@@ -173,23 +171,23 @@ export function CompareSection() {
                 <Float rotate={3} amplitude={3} duration={6} className="w-36 sm:w-44">
                   <div className="relative overflow-hidden rounded-2xl border-2 border-white bg-white shadow-xl">
                     <img
-                      src={IMG.postBramble}
-                      alt="Bramble reel sold out"
+                      src={IMG.postPriya}
+                      alt=""
                       width={300}
                       height={400}
                       className="aspect-[3/4] w-full object-cover"
                     />
                     {/* Badge pill */}
                     <div className="absolute left-2 top-2 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-slate-900 shadow-sm">
-                      Sold out in 9 days ❤️
+                      Ready to post
                     </div>
                     {/* Footer stats */}
                     <div className="bg-white p-2">
-                      <p className="text-[10px] font-semibold text-slate-800">@bramblecoffee</p>
+                      <p className="text-[10px] font-semibold text-slate-800">Your next video</p>
                       <div className="mt-1 flex items-center justify-between text-[9px] text-slate-500">
-                        <span>❤️ 41K</span>
-                        <span>💬 3.1K</span>
-                        <span>↗ 9.2K</span>
+                        <span>✓ Script</span>
+                        <span>✓ Edit</span>
+                        <span>✓ Captions</span>
                       </div>
                     </div>
                   </div>
@@ -205,7 +203,7 @@ export function CompareSection() {
             to="/book"
             className="inline-flex h-11 items-center justify-center rounded-full bg-[#18181b] px-7 text-[14px] font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
           >
-            Book a free strategy call
+            Book a call
           </Link>
         </Reveal>
       </div>

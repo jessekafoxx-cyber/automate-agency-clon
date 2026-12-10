@@ -3,41 +3,47 @@ import { motion } from "framer-motion";
 import { IMG } from "@/lib/taffy-content";
 import { CountUp, Reveal, ease } from "./motion";
 
-const months = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+const journey = ["Stranger", "Curious", "Interested", "Trusts you", "Ready to buy"];
 
-const sources = [
-  { label: "TikTok", pct: 54, color: "bg-[#18181b]" },
-  { label: "Instagram", pct: 28, color: "bg-pink-400" },
-  { label: "YouTube", pct: 12, color: "bg-emerald-400" },
-  { label: "LinkedIn", pct: 6, color: "bg-sky-400" },
+const views = {
+  Reach: ["Get found", "first"],
+  Trust: ["Earn trust", "early"],
+  Sell: ["Make the offer", "clear"],
+} as const;
+
+const mix = [
+  { label: "Reach new people", color: "bg-[#18181b]" },
+  { label: "Teach what you know", color: "bg-pink-400" },
+  { label: "Build trust", color: "bg-emerald-400" },
+  { label: "Make the offer", color: "bg-sky-400" },
 ];
 
-const topPosts = [
+const reviewPosts = [
   {
     rank: 1,
-    img: IMG.postHalcyon,
-    views: "2.1M",
-    title: "3 steps to glass skin",
+    img: IMG.postPriya,
+    job: "Teach",
+    title: "The mistake that slows buyers down",
     rankBg: "bg-[#f97316] text-white",
   },
   {
     rank: 2,
-    img: IMG.postMascara,
-    views: "1.4M",
-    title: "The 10-second mascara trick",
+    img: IMG.postMaya,
+    job: "Trust",
+    title: "What working together looks like",
     rankBg: "bg-white text-slate-900 shadow-sm",
   },
   {
     rank: 3,
     img: IMG.post50,
-    views: "864K",
-    title: "What I’d buy with $50",
+    job: "Sell",
+    title: "Three questions to ask first",
     rankBg: "bg-white text-slate-900 shadow-sm",
   },
 ];
 
 export function ReportSection() {
-  const [activeTab, setActiveTab] = useState<"Week" | "Month" | "Year">("Month");
+  const [activeTab, setActiveTab] = useState<keyof typeof views>("Trust");
 
   return (
     <section id="report" className="px-4 py-20 sm:px-6 md:px-8 md:py-28">
@@ -45,16 +51,15 @@ export function ReportSection() {
         {/* Top center pill button */}
         <Reveal className="flex justify-center">
           <a
-            href="#results"
+            href="#process"
             className="inline-flex h-11 items-center justify-center rounded-full bg-[#18181b] px-6 text-[14px] font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
           >
-            See a sample report
+            See how it works
           </a>
         </Reveal>
 
         {/* Dashboard Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Top-Left: Large Dark Follower Growth Card */}
           <Reveal className="relative lg:col-span-8">
             {/* Floating pill resting on top border */}
             <div className="absolute -top-4 left-1/2 z-20 -translate-x-1/2 sm:-top-5">
@@ -62,11 +67,11 @@ export function ReportSection() {
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#18181b] text-[10px] text-white">
                   ↗
                 </span>
-                <span className="text-xs font-semibold text-foreground">Report sent</span>
-                <span className="text-xs text-muted-foreground">Monday 9:00</span>
+                <span className="text-xs font-semibold text-foreground">Ready for you</span>
+                <span className="text-xs text-muted-foreground">Example</span>
                 <span className="hidden text-muted-foreground/50 sm:inline">·</span>
                 <span className="hidden text-xs text-muted-foreground sm:inline">
-                  Halcyon Skin · November recap is in your inbox
+                  New videos are in your Notion
                 </span>
               </div>
             </div>
@@ -75,11 +80,11 @@ export function ReportSection() {
               {/* Header inside card */}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs font-medium text-neutral-400">
-                  Halcyon Skin · Follower growth
+                  How your videos move someone from stranger to buyer
                 </p>
                 {/* Time toggle pill */}
                 <div className="flex rounded-full bg-white/10 p-1 text-xs">
-                  {(["Week", "Month", "Year"] as const).map((tab) => (
+                  {(["Reach", "Trust", "Sell"] as const).map((tab) => (
                     <button
                       key={tab}
                       type="button"
@@ -99,19 +104,18 @@ export function ReportSection() {
               {/* Main Stat */}
               <div className="mt-6 flex flex-wrap items-baseline gap-3">
                 <div className="flex items-baseline">
-                  <span className="font-display text-5xl font-bold tracking-tight text-white sm:text-6xl md:text-7xl">
-                    <CountUp to={212} suffix="K" />
+                  <span className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+                    {views[activeTab][0]}
                   </span>
                   <span className="ml-2 font-serif text-4xl font-normal italic text-white sm:text-5xl md:text-6xl">
-                    followers
+                    {views[activeTab][1]}
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">
-                  ▲ 25× since May
+                  Every video has a purpose
                 </span>
               </div>
 
-              {/* Follower Growth Chart */}
               <div className="relative mt-8 h-56 w-full sm:h-64">
                 <svg
                   viewBox="0 0 680 200"
@@ -162,7 +166,6 @@ export function ReportSection() {
                   <circle cx="620" cy="20" r="5" fill="#f97316" stroke="#ffffff" strokeWidth="2" />
                 </svg>
 
-                {/* Tooltip Card floating near September point */}
                 <div className="absolute left-[34%] top-[12%] z-20 sm:left-[38%]">
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
@@ -173,16 +176,16 @@ export function ReportSection() {
                   >
                     <img
                       src={IMG.postHalcyon}
-                      alt="Glass skin reel"
+                      alt=""
                       width={36}
                       height={36}
                       className="h-9 w-9 rounded-xl object-cover"
                     />
                     <div>
                       <p className="text-[12px] font-bold text-slate-900 leading-tight">
-                        Glass skin reel
+                        Answers their question
                       </p>
-                      <p className="text-[10px] text-slate-500">▶ 2.1M views · Sep 3</p>
+                      <p className="text-[10px] text-slate-500">▶ Trust video</p>
                     </div>
                   </motion.div>
                 </div>
@@ -190,32 +193,30 @@ export function ReportSection() {
 
               {/* Month Axis */}
               <div className="mt-4 flex justify-between border-t border-white/10 pt-3 text-[11px] text-neutral-400">
-                {months.map((m) => (
+                {journey.map((m) => (
                   <span key={m}>{m}</span>
                 ))}
               </div>
             </article>
           </Reveal>
 
-          {/* Top-Right: Views this month & Avg watch time */}
           <div className="flex flex-col gap-5 lg:col-span-4">
-            {/* Card 1: Views this month (Peach) */}
             <Reveal delay={0.1} className="h-full">
               <article className="group flex h-full flex-col justify-between rounded-[2.25rem] border border-[#fae0cb] bg-gradient-to-br from-[#fdf2e8] via-[#fdefdf] to-[#fce8d5] p-6 shadow-sm sm:p-7">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-600">Views this month</span>
+                  <span className="text-xs font-semibold text-slate-600">Scripts</span>
                   <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-bold text-emerald-600 shadow-2xs">
-                    ▲ 32%
+                    Example
                   </span>
                 </div>
 
                 <div className="my-5 flex items-end justify-between">
                   <div>
                     <span className="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
-                      <CountUp to={4.8} decimals={1} />
+                      <CountUp to={3} />
                     </span>
-                    <span className="font-serif text-5xl font-normal italic text-foreground sm:text-6xl">
-                      M
+                    <span className="ml-2 font-serif text-4xl font-normal italic text-foreground sm:text-5xl">
+                      ready
                     </span>
                   </div>
 
@@ -232,27 +233,26 @@ export function ReportSection() {
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600">Up from 3.6M in October</p>
+                <p className="text-xs text-slate-600">Written around your offer</p>
               </article>
             </Reveal>
 
-            {/* Card 2: Avg watch time (Clean White) */}
             <Reveal delay={0.15} className="h-full">
               <article className="group flex h-full flex-col justify-between rounded-[2.25rem] border border-black/[0.06] bg-white p-6 shadow-sm sm:p-7">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-600">Avg watch time</span>
+                  <span className="text-xs font-semibold text-slate-600">Videos</span>
                   <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-600 shadow-2xs">
-                    ▲ 2.1s
+                    Example
                   </span>
                 </div>
 
                 <div className="my-5 flex items-center justify-between">
                   <div>
                     <span className="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
-                      <CountUp to={14.6} decimals={1} />
+                      <CountUp to={3} />
                     </span>
-                    <span className="font-serif text-5xl font-normal italic text-foreground sm:text-6xl">
-                      s
+                    <span className="ml-2 font-serif text-4xl font-normal italic text-foreground sm:text-5xl">
+                      done
                     </span>
                   </div>
 
@@ -282,25 +282,22 @@ export function ReportSection() {
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600">71% of viewers watch to the end</p>
+                <p className="text-xs text-slate-600">Waiting for your yes or no</p>
               </article>
             </Reveal>
           </div>
 
-          {/* Bottom Row: Top Posts (span-6), Where views came from (span-3), Filming next week (span-3) */}
-
-          {/* Bottom-Left: Top posts this month */}
           <Reveal delay={0.2} className="h-full lg:col-span-6">
             <article className="flex h-full flex-col justify-between rounded-[2.25rem] border border-black/[0.06] bg-white p-6 shadow-sm sm:p-7">
               <div className="flex items-baseline justify-between pb-4">
-                <h3 className="text-[15px] font-bold text-foreground">Top posts this month</h3>
+                <h3 className="text-[15px] font-bold text-foreground">Ready for your review</h3>
                 <span className="font-serif text-[13px] italic text-muted-foreground">
-                  the ones to remake
+                  example videos
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {topPosts.map((post) => (
+                {reviewPosts.map((post) => (
                   <div
                     key={post.title}
                     className="group relative flex flex-col overflow-hidden rounded-2xl border border-black/[0.05] bg-slate-50/50 p-2 transition-all hover:bg-slate-100/60"
@@ -323,10 +320,8 @@ export function ReportSection() {
                     </div>
 
                     <div className="mt-2.5 px-1 pb-1">
-                      <p className="text-xs font-bold text-foreground">▶ {post.views}</p>
-                      <p className="mt-0.5 line-clamp-1 text-[11.5px] text-muted-foreground">
-                        {post.title}
-                      </p>
+                      <p className="text-xs font-bold text-foreground">▶ {post.job}</p>
+                      <p className="mt-0.5 text-[11.5px] text-muted-foreground">{post.title}</p>
                     </div>
                   </div>
                 ))}
@@ -334,29 +329,27 @@ export function ReportSection() {
             </article>
           </Reveal>
 
-          {/* Bottom-Middle: Where views came from (Sky blue) */}
           <Reveal delay={0.25} className="h-full lg:col-span-3">
             <article className="flex h-full flex-col justify-between rounded-[2.25rem] border border-[#d2e8f7] bg-[#e6f2fb] p-6 shadow-sm sm:p-7">
               <div>
-                <h3 className="text-[15px] font-bold text-foreground">Where views came from</h3>
+                <h3 className="text-[15px] font-bold text-foreground">What your videos do</h3>
 
                 {/* Segmented multi-color progress bar */}
                 <div className="mt-4 flex h-2 w-full overflow-hidden rounded-full bg-white/70">
-                  <div className="h-full bg-[#18181b]" style={{ width: "54%" }} />
-                  <div className="h-full bg-pink-400" style={{ width: "28%" }} />
-                  <div className="h-full bg-emerald-400" style={{ width: "12%" }} />
-                  <div className="h-full bg-sky-400" style={{ width: "6%" }} />
+                  <div className="h-full bg-[#18181b]" style={{ width: "25%" }} />
+                  <div className="h-full bg-pink-400" style={{ width: "25%" }} />
+                  <div className="h-full bg-emerald-400" style={{ width: "25%" }} />
+                  <div className="h-full bg-sky-400" style={{ width: "25%" }} />
                 </div>
 
                 {/* Source items */}
                 <div className="mt-4 space-y-1.5">
-                  {sources.map((s) => (
+                  {mix.map((s) => (
                     <div key={s.label} className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
                         <span className={`h-2 w-2 rounded-full ${s.color}`} />
                         <span className="font-medium text-slate-800">{s.label}</span>
                       </div>
-                      <span className="font-semibold text-slate-900">{s.pct}%</span>
                     </div>
                   ))}
                 </div>
@@ -364,15 +357,14 @@ export function ReportSection() {
 
               {/* White bottom pill note */}
               <div className="mt-5 rounded-2xl border border-black/[0.05] bg-white p-3 shadow-2xs">
-                <p className="text-[11.5px] font-bold text-slate-900">TikTok ▲ 9 pts vs October</p>
+                <p className="text-[11.5px] font-bold text-slate-900">No filler posts</p>
                 <p className="font-serif text-[12.5px] italic text-muted-foreground">
-                  so we’re doubling down
+                  each one leads somewhere
                 </p>
               </div>
             </article>
           </Reveal>
 
-          {/* Bottom-Right: Filming next week (Mint Green with 3D Heart) */}
           <Reveal delay={0.3} className="relative h-full lg:col-span-3">
             <article className="relative flex h-full flex-col justify-between overflow-visible rounded-[2.25rem] border border-[#d2ebd7] bg-[#e5f4eb] p-6 shadow-sm sm:p-7">
               {/* 3D Heart floating in bottom-right */}
@@ -384,31 +376,30 @@ export function ReportSection() {
               </div>
 
               <div>
-                <h3 className="font-serif text-[19px] italic text-slate-900">Filming next week</h3>
+                <h3 className="font-serif text-[19px] italic text-slate-900">Coming up next</h3>
 
                 {/* Checklist pills */}
                 <div className="mt-4 space-y-2">
-                  {["Glass skin, part 2", "Mascara myths, busted", "Founder Q&A with Priya"].map(
-                    (task) => (
-                      <div
-                        key={task}
-                        className="flex items-center gap-2 rounded-xl border border-black/[0.04] bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs"
-                      >
-                        <span className="text-emerald-600 font-bold">✓</span>
-                        <span>{task}</span>
-                      </div>
-                    ),
-                  )}
+                  {[
+                    "Your most asked question",
+                    "A myth in your industry",
+                    "How your offer works",
+                  ].map((task) => (
+                    <div
+                      key={task}
+                      className="flex items-center gap-2 rounded-xl border border-black/[0.04] bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs"
+                    >
+                      <span className="text-emerald-600 font-bold">✓</span>
+                      <span>{task}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
               <div className="mt-6">
-                <button
-                  type="button"
-                  className="rounded-full bg-[#18181b] px-4 py-2 text-xs font-medium text-white shadow-sm transition-transform hover:-translate-y-0.5 active:scale-98"
-                >
-                  Approve by Friday
-                </button>
+                <span className="inline-block rounded-full bg-[#18181b] px-4 py-2 text-xs font-medium text-white shadow-sm">
+                  You approve each one
+                </span>
               </div>
             </article>
           </Reveal>

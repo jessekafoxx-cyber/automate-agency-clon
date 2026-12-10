@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { IMG } from "@/lib/taffy-content";
+import { IMG } from "@/lib/site-content";
 
 function SparkAccent({ className = "text-orange-500" }: { className?: string }) {
   return (
@@ -26,37 +26,35 @@ function SparkAccent({ className = "text-orange-500" }: { className?: string }) 
 const faqs = [
   {
     num: "01",
-    q: "How much of my time does this take?",
-    a: "About one hour a week: a 30-minute shoot plan call and quick approvals in a shared board.",
+    q: "What do I have to do?",
+    a: "Share what you know and what you sell while we get set up. After that, you approve or decline your videos. Send ideas any time, or leave it to me.",
   },
   {
     num: "02",
-    q: "Do you film on site or use creators?",
-    a: "Both. We run on-site shoots for brand-led content and tap our vetted creator network for UGC and ads, picking whichever fits the brief.",
+    q: "Does the avatar have to look like me?",
+    a: "No. I can make a realistic AI version of you or an original character for your brand. We’ll pick the right fit on the call.",
   },
   {
     num: "03",
-    q: "Which platforms do you work on?",
-    a: "TikTok, Instagram, YouTube Shorts and LinkedIn for organic content, plus paid social across TikTok, Meta and YouTube.",
+    q: "How long does it take to get started?",
+    a: "The build takes about five weeks. That’s when we set your strategy, create your avatar and put your message in one place. Then I start making your videos every month.",
   },
   {
     num: "04",
-    q: "How fast will we see results?",
-    a: "Most brands have a first post live within nine days. Measurable movement follows within the first 90 days as hooks get tested and winners get scaled.",
+    q: "Do I see everything before it’s posted?",
+    a: "Yes. Your videos go to one place for you to review. You approve or decline each one.",
   },
   {
     num: "05",
-    q: "Can we approve content before it goes live?",
-    a: "Yes. Every video goes through a shared approval board before anything is scheduled.",
+    q: "Is there a minimum commitment?",
+    a: "Yes, three months of management after the build. It takes time to learn what your audience responds to and make the videos better.",
   },
   {
     num: "06",
-    q: "Do you lock us into a long contract?",
-    a: "No. After the first 90 days, every plan runs month to month.",
+    q: "How much does it cost?",
+    a: "It depends on what you need built and managed. You’ll get a clear scope and price before anything starts.",
   },
 ];
-
-const faces = [IMG.faceStrategist, IMG.faceMaya, IMG.facePriya];
 
 export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
@@ -77,42 +75,36 @@ export function FaqSection() {
           </h2>
 
           <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            Everything brands ask before their first shoot. Still curious? Ask a strategist, not a
-            sales rep.
+            What people ask before they hand over their content.
           </p>
 
-          {/* Maya & Strategists Card */}
           <div className="mt-8 rounded-[2rem] border border-[#f0e6f0]/90 bg-gradient-to-br from-[#faf4f8] via-[#fbf7fa] to-[#f4f2fa] p-6 sm:p-7 shadow-[0_12px_36px_-12px_rgba(240,225,235,0.6)]">
             <div className="flex items-center justify-between">
-              {/* Overlapping Faces */}
               <div className="flex -space-x-2.5">
-                {faces.map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt="Strategist portrait"
-                    width={44}
-                    height={44}
-                    loading="lazy"
-                    className="h-10 w-10 sm:h-11 sm:w-11 rounded-full border-2 border-white object-cover shadow-2xs"
-                  />
-                ))}
+                <img
+                  src={IMG.founder}
+                  alt="Jesseka Foxx, founder of Subtasks"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  className="h-14 w-14 rounded-full border-2 border-white object-cover object-[50%_18%] shadow-2xs"
+                />
               </div>
 
               {/* Chat bubble badge */}
               <div className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white/95 px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs">
                 <span className="text-[13px]">💬</span>
-                <span>Ask anything</span>
+                <span>Ask me</span>
               </div>
             </div>
 
             <p className="mt-5 font-display text-lg font-semibold tracking-tight text-foreground sm:text-[19px]">
-              Talk to Maya, our lead strategist
+              Talk to Jesseka, the founder
             </p>
 
             <div className="mt-1.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
-              <span>Usually replies within an hour</span>
+              <span>If it’s not a fit, I’ll tell you</span>
             </div>
 
             <div className="mt-6">
@@ -120,7 +112,7 @@ export function FaqSection() {
                 to="/book"
                 className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#18181b] px-6 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#27272a] hover:-translate-y-0.5 active:scale-[0.98]"
               >
-                Book a free strategy call
+                Book a call
               </Link>
             </div>
           </div>

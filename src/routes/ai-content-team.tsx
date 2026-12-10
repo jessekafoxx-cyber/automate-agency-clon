@@ -14,11 +14,10 @@ import { PricingPlans } from "@/components/taffy/pricing";
 import { AuditForm } from "@/components/taffy/audit-form";
 import { FaqSection } from "@/components/taffy/faq";
 import { FinalCta } from "@/components/taffy/final-cta";
-import { Newsletter } from "@/components/taffy/newsletter";
 
-const title = "Taffy — Social media growth that gets you seen";
+const title = "AI Avatar Videos That Sell What You Do | Subtasks.ai";
 const description =
-  "Taffy plans, films and posts short-form content and creator ads for brands, then reports on every view, follower and sale.";
+  "Done-for-you AI avatar talking-head videos for coaches, course creators and business owners. Strategy, scripts and production included.";
 
 export const Route = createFileRoute("/ai-content-team")({
   head: () => ({
@@ -57,7 +56,6 @@ function AiContentTeamPage() {
         <AuditForm />
         <FaqSection />
         <FinalCta />
-        <Newsletter />
       </main>
       <SiteFooter />
     </div>

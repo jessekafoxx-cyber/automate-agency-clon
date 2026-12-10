@@ -1,7 +1,4 @@
-import { IMG } from "@/lib/taffy-content";
 import { CountUp, Reveal } from "./motion";
-
-const avatars = [IMG.faceJordan, IMG.faceSam, IMG.facePriya, IMG.faceMaya];
 
 export function MetricsSection() {
   return (
@@ -44,20 +41,21 @@ export function MetricsSection() {
             </span>
 
             <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-              Growth you can measure,
+              More videos.
               <br />
-              <span className="font-serif font-normal italic">not just likes</span>
+              <span className="font-serif font-normal italic">Less on your plate.</span>
             </h2>
           </div>
 
           <p className="mt-4 max-w-lg text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Every number comes from a real client account and lands in your report each month.
+            No scripts to write, no editor to chase, and no more content planning after a full day
+            of client work.
           </p>
         </Reveal>
 
         {/* 4 Metrics Grid with vertical hairline dividers */}
         <div className="relative z-10 mt-14 grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-y-0 lg:divide-x lg:divide-black/[0.08]">
-          {/* Stat 1: 2.4B organic views */}
+          {/* Stat 1 */}
           <Reveal delay={0.05} className="flex flex-col items-center px-4 text-center">
             {/* Social icons pill */}
             <div className="flex h-8 items-center gap-2.5 rounded-full border border-black/5 bg-[#e2e8f0]/70 px-3.5 text-[#475569] shadow-xs">
@@ -109,82 +107,75 @@ export function MetricsSection() {
             {/* Stat number */}
             <div className="mt-5 flex items-baseline">
               <span className="font-display text-[54px] font-semibold leading-none tracking-[-0.035em] text-foreground sm:text-[62px] lg:text-[70px]">
-                <CountUp to={2.4} decimals={1} />
+                <CountUp to={5} />
               </span>
-              <span className="font-serif text-[54px] font-normal italic leading-none text-foreground sm:text-[62px] lg:text-[70px]">
-                B
+              <span className="ml-1.5 font-serif text-[44px] font-normal italic leading-none text-foreground sm:text-[52px] lg:text-[60px]">
+                weeks
               </span>
             </div>
 
             <p className="mt-3 text-[17px] font-semibold tracking-tight text-foreground">
-              organic views
+              to get set up
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">across client accounts in 2025</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              about five weeks, then we’re rolling
+            </p>
           </Reveal>
 
-          {/* Stat 2: 38M followers gained */}
+          {/* Stat 2 */}
           <Reveal delay={0.1} className="flex flex-col items-center px-4 text-center">
             {/* Avatar stack pill */}
             <div className="flex h-8 items-center gap-1 rounded-full bg-[#141416] p-1 pl-1 pr-3 text-white shadow-sm">
-              <div className="flex items-center -space-x-1.5">
-                {avatars.map((face, idx) => (
-                  <img
-                    key={idx}
-                    src={face}
-                    alt="Client avatar"
-                    className="h-5 w-5 rounded-full border border-[#141416] object-cover"
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-              <span className="pl-1 text-[11px] font-bold tracking-tight text-white">+120</span>
+              <span className="pl-2 text-[12px] font-semibold tracking-tight text-white">
+                Every video has a purpose
+              </span>
             </div>
 
             {/* Stat number */}
             <div className="mt-5 flex items-baseline">
               <span className="font-display text-[54px] font-semibold leading-none tracking-[-0.035em] text-foreground sm:text-[62px] lg:text-[70px]">
-                <CountUp to={38} decimals={0} />
+                <CountUp to={5} />
               </span>
-              <span className="font-serif text-[54px] font-normal italic leading-none text-foreground sm:text-[62px] lg:text-[70px]">
-                M
+              <span className="ml-1.5 font-serif text-[44px] font-normal italic leading-none text-foreground sm:text-[52px] lg:text-[60px]">
+                jobs
               </span>
             </div>
 
             <p className="mt-3 text-[17px] font-semibold tracking-tight text-foreground">
-              followers gained
+              your videos can do
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">for brands since 2021</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              reach, teach, build authority, earn trust and sell
+            </p>
           </Reveal>
 
-          {/* Stat 3: 4.1× average ROAS */}
+          {/* Stat 3 */}
           <Reveal delay={0.15} className="flex flex-col items-center px-4 text-center">
             {/* Meta + TikTok pill */}
             <div className="flex h-8 items-center gap-1.5 rounded-full bg-[#141416] px-3.5 text-white shadow-sm">
               <span className="text-[10px] leading-none text-white">▲</span>
-              <span className="text-[12px] font-semibold tracking-tight text-white">
-                Meta + TikTok
-              </span>
+              <span className="text-[12px] font-semibold tracking-tight text-white">Your part</span>
             </div>
 
             {/* Stat number */}
             <div className="mt-5 flex items-baseline">
               <span className="font-display text-[54px] font-semibold leading-none tracking-[-0.035em] text-foreground sm:text-[62px] lg:text-[70px]">
-                <CountUp to={4.1} decimals={1} />
+                <CountUp to={1} />
               </span>
-              <span className="text-[44px] font-light leading-none text-foreground sm:text-[50px] lg:text-[58px]">
-                ×
+              <span className="ml-1.5 font-serif text-[44px] font-normal italic leading-none text-foreground sm:text-[52px] lg:text-[60px]">
+                yes
               </span>
             </div>
 
             <p className="mt-3 text-[17px] font-semibold tracking-tight text-foreground">
-              average ROAS
+              or no on each video
             </p>
             <p className="mt-1 max-w-[180px] text-sm text-muted-foreground">
-              on paid social, TikTok and Meta
+              that’s the only decision you make
             </p>
           </Reveal>
 
-          {/* Stat 4: 9 days to first post live */}
+          {/* Stat 4 */}
           <Reveal delay={0.2} className="flex flex-col items-center px-4 text-center">
             {/* Live status pill */}
             <div className="flex h-8 items-center gap-2 rounded-full border border-[#bae6fd]/50 bg-[#dcecf7] px-3.5 text-slate-800 shadow-xs">
@@ -193,36 +184,35 @@ export function MetricsSection() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
               <span className="text-[12px] font-medium tracking-tight text-slate-800">
-                Day 9 · live
+                No handoffs
               </span>
             </div>
 
             {/* Stat number */}
             <div className="mt-5 flex items-baseline">
               <span className="font-display text-[54px] font-semibold leading-none tracking-[-0.035em] text-foreground sm:text-[62px] lg:text-[70px]">
-                <CountUp to={9} decimals={0} />
+                <CountUp to={1} />
               </span>
-              <span className="font-serif text-[44px] font-normal italic leading-none text-foreground sm:text-[52px] lg:text-[60px] ml-1.5">
-                days
+              <span className="ml-1.5 font-serif text-[44px] font-normal italic leading-none text-foreground sm:text-[52px] lg:text-[60px]">
+                person
               </span>
             </div>
 
             <p className="mt-3 text-[17px] font-semibold tracking-tight text-foreground">
-              to first post live
+              to talk to
             </p>
             <p className="mt-1 max-w-[180px] text-sm text-muted-foreground">
-              from kickoff call to your first Reel
+              me, from start to finish
             </p>
           </Reveal>
         </div>
 
-        {/* Faded Watermark "Growth" in serif font across the bottom */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-6 left-1/2 z-0 -translate-x-1/2 select-none overflow-hidden whitespace-nowrap text-center sm:-bottom-8 md:-bottom-12"
         >
           <span className="font-serif text-[110px] font-normal leading-none tracking-normal text-black/[0.045] sm:text-[170px] md:text-[230px] lg:text-[290px] xl:text-[340px]">
-            Growth
+            Done
           </span>
         </div>
 
@@ -232,10 +222,10 @@ export function MetricsSection() {
           className="relative z-10 mt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:mt-20"
         >
           <a
-            href="#results"
+            href="#services"
             className="inline-flex h-12 items-center justify-center rounded-full bg-[#18181b] px-7 text-[15px] font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
           >
-            See our results
+            See what’s included
           </a>
 
           <div className="flex items-center gap-2.5 text-foreground/85">
@@ -254,7 +244,7 @@ export function MetricsSection() {
               <path d="M 32 14 L 40 13 L 37 6" />
             </svg>
             <span className="font-serif text-[17px] font-normal italic tracking-tight sm:text-[19px]">
-              reported monthly, never rounded up
+              so you can get back to selling
             </span>
           </div>
         </Reveal>
