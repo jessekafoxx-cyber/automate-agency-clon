@@ -15,9 +15,9 @@ import { AuditForm } from "@/components/taffy/audit-form";
 import { FaqSection } from "@/components/taffy/faq";
 import { FinalCta } from "@/components/taffy/final-cta";
 
-const title = "AI Avatar Videos That Sell What You Do | Subtasks.ai";
+const title = "AI UGC and AI Avatar Videos, Done for You | Subtasks.ai";
 const description =
-  "Done-for-you AI avatar talking-head videos for coaches, course creators and business owners. Strategy, scripts and production included.";
+  "Done-for-you AI UGC, AI avatar videos and ad creative for coaches, online businesses and brands. Scripts, hooks, production and editing included.";
 
 export const Route = createFileRoute("/ai-content-team")({
   head: () => ({

@@ -127,7 +127,7 @@ export function MetricsSection() {
             {/* Avatar stack pill */}
             <div className="flex h-8 items-center gap-1 rounded-full bg-[#141416] p-1 pl-1 pr-3 text-white shadow-sm">
               <span className="pl-2 text-[12px] font-semibold tracking-tight text-white">
-                Every video has a purpose
+                For your feed or ads
               </span>
             </div>
 
@@ -137,15 +137,15 @@ export function MetricsSection() {
                 <CountUp to={5} />
               </span>
               <span className="ml-1.5 font-serif text-[44px] font-normal italic leading-none text-foreground sm:text-[52px] lg:text-[60px]">
-                jobs
+                formats
               </span>
             </div>
 
             <p className="mt-3 text-[17px] font-semibold tracking-tight text-foreground">
-              your videos can do
+              to work with
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              reach, teach, build authority, earn trust and sell
+              talking head, podcast, green screen, demo and AI UGC
             </p>
           </Reveal>
 
@@ -244,7 +244,7 @@ export function MetricsSection() {
               <path d="M 32 14 L 40 13 L 37 6" />
             </svg>
             <span className="font-serif text-[17px] font-normal italic tracking-tight sm:text-[19px]">
-              so you can get back to selling
+              so you can get back to clients
             </span>
           </div>
         </Reveal>

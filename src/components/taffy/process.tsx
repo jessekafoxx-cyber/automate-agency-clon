@@ -38,9 +38,9 @@ export function ProcessSection() {
             </span>
 
             <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-              From what you sell
+              Here’s how
               <br />
-              to <span className="font-serif font-normal italic">videos that sell it</span>
+              <span className="font-serif font-normal italic">it comes together</span>
             </h2>
           </div>
 
@@ -136,11 +136,11 @@ export function ProcessSection() {
                   </div>
 
                   <h3 className="mt-7 font-display text-[22px] font-semibold tracking-[-0.02em] text-foreground">
-                    Get clear on the sale
+                    Start with your offer
                   </h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-foreground/70">
-                    We start with what you sell, who buys it and what they should do after they
-                    watch.
+                    We talk through who it’s for, what they need to hear and what they should do
+                    next.
                   </p>
                 </div>
 
@@ -205,11 +205,11 @@ export function ProcessSection() {
                   </div>
 
                   <h3 className="mt-6 font-display text-[22px] font-semibold tracking-[-0.02em] text-foreground">
-                    Build your message
+                    Build your Brand Brain
                   </h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-foreground/70">
-                    Your offers, stories and buyer questions go into one workspace, so every script
-                    sounds like you.
+                    Your message, stories and customer questions live in one workspace, so every
+                    script sounds like you.
                   </p>
                 </div>
 
@@ -257,11 +257,11 @@ export function ProcessSection() {
                   </div>
 
                   <h3 className="mt-6 font-display text-[22px] font-semibold tracking-[-0.02em] text-foreground">
-                    Make videos that sell
+                    Create, review, improve
                   </h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-foreground/70">
-                    I write, produce and edit. You approve. Then I use what’s working to make the
-                    next ones better.
+                    I write, produce and edit. You approve. We use what’s working to plan the next
+                    batch.
                   </p>
                 </div>
 

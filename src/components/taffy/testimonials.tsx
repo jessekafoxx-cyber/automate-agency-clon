@@ -26,43 +26,65 @@ function SparkAccent({ className = "text-[#f97316]" }: { className?: string }) {
 const stories = [
   {
     id: "creators",
-    tab: "Course creators",
+    tab: "Coaches and creators",
     stat: "Between",
     statLabel: "launches",
-    text: "Keep teaching and warming people up, so your next launch doesn’t start from zero.",
-    name: "Course creators",
-    role: "You know your stuff. More buyers should too.",
+    text: "Keep teaching and answering questions, so people already know you when your next launch opens.",
+    name: "Coaches and course creators",
+    role: "Talking head · Podcast style",
     img: IMG.postPriya,
     theme: { bg: "bg-[#eaf5ee]", border: "border-[#d5ebd9]" },
   },
   {
-    id: "coaches",
-    tab: "Coaches",
-    stat: "Before",
-    statLabel: "the call",
-    text: "Answer the questions people always ask, so you can spend the call talking about them.",
-    name: "Coaches and consultants",
-    role: "Let your videos do the explaining.",
+    id: "owners",
+    tab: "Business owners",
+    stat: "Busy,",
+    statLabel: "but visible",
+    text: "Keep showing up when client work takes over your week. You approve the videos. I handle the rest.",
+    name: "Business owners and CEOs",
+    role: "Talking head · Green screen",
+    img: IMG.postForma,
+    theme: { bg: "bg-[#eeeef8]", border: "border-[#dedef6]" },
+  },
+  {
+    id: "brands",
+    tab: "Product brands",
+    stat: "More ads",
+    statLabel: "to test",
+    text: "Send your product photos and footage. I’ll turn them into AI UGC and demos with different hooks, so you’re not waiting on a new shoot for every idea.",
+    name: "Ecommerce and product brands",
+    role: "AI UGC · Hook + demo",
     img: IMG.postMaya,
     theme: { bg: "bg-[#fdf2e8]", border: "border-[#fae1cd]" },
   },
   {
-    id: "owners",
-    tab: "Business owners",
-    stat: "Even when",
-    statLabel: "you’re busy",
-    text: "Keep your offer in front of people when client work takes over your week.",
-    name: "Business owners and CEOs",
-    role: "Your time stays on the business.",
-    img: IMG.postForma,
-    theme: { bg: "bg-[#eeeef8]", border: "border-[#dedef6]" },
+    id: "tech",
+    tab: "Apps and AI tools",
+    stat: "Show it",
+    statLabel: "in action",
+    text: "I’ll work your screen recordings into videos that make it easy to see what your app, software or AI tool does.",
+    name: "Tech, software and AI companies",
+    role: "AI UGC · Green screen · Demo",
+    img: IMG.post50,
+    theme: { bg: "bg-[#e9f3fa]", border: "border-[#d6eaf7]" },
+  },
+  {
+    id: "deals",
+    tab: "Brand deals",
+    stat: "Landed",
+    statLabel: "a deal?",
+    text: "Send me the brief, the product and the brand’s assets. I’ll make the content, and you send it over for approval.",
+    name: "Creators and influencers",
+    role: "AI UGC · Talking head",
+    img: IMG.postMascara,
+    theme: { bg: "bg-[#fdf8e4]", border: "border-[#f3e9bd]" },
   },
   {
     id: "jesseka",
     tab: "Who makes them",
     stat: "Hi, I’m",
     statLabel: "Jesseka",
-    text: "Since 2019, I’ve worked on marketing, launches and operations for other businesses. I know a video has to do more than look good. It has to help you sell.",
+    text: "Since 2019, I’ve worked on ads, launches and operations for other businesses. So I’m thinking about what happens after someone watches, not just how the video looks.",
     name: "Jesseka Foxx",
     role: "Founder, Subtasks",
     img: SITE_IMG.founder,
@@ -71,12 +93,12 @@ const stories = [
 ];
 
 const videoIdeas = [
-  { job: "Teach", emoji: "💡", text: "The mistake I see before people hire me" },
-  { job: "Trust", emoji: "🤝", text: "What happens after you book a call" },
-  { job: "Sell", emoji: "🛍️", text: "Who my offer is for, and who it isn’t" },
-  { job: "Reach", emoji: "👀", text: "What nobody tells you about my industry" },
-  { job: "Authority", emoji: "🎤", text: "Why I do it differently" },
-  { job: "Trust", emoji: "💬", text: "Three questions to ask before you buy" },
+  { format: "Talking head", emoji: "💡", text: "The mistake I see people make first" },
+  { format: "Hook + demo", emoji: "🛍️", text: "Same product, three different openings" },
+  { format: "Green screen", emoji: "👀", text: "A quick tour of what’s inside" },
+  { format: "AI UGC", emoji: "📱", text: "Three things this app does in a minute" },
+  { format: "Podcast style", emoji: "🎤", text: "The question everyone asks before they book" },
+  { format: "Brand deal", emoji: "🤝", text: "How this fits into my workday" },
 ];
 
 export function Testimonials() {
@@ -94,7 +116,7 @@ export function Testimonials() {
         className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 select-none overflow-hidden whitespace-nowrap text-center opacity-[0.035]"
       >
         <span className="font-serif text-[110px] font-normal tracking-tight text-foreground sm:text-[160px] md:text-[210px] lg:text-[270px]">
-          Made for people with something to sell
+          Too good to miss
         </span>
       </div>
 
@@ -110,9 +132,10 @@ export function Testimonials() {
               <SparkAccent className="rotate-[-10deg] text-orange-500" />
             </span>
 
-            <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-              Made for people with something{" "}
-              <span className="font-serif font-normal italic">to sell</span>
+            <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
+              Too good at what you do
+              <br />
+              <span className="font-serif font-normal italic">to be this hard to find</span>
             </h2>
           </div>
         </Reveal>
@@ -213,7 +236,7 @@ export function Testimonials() {
                     >
                       {idea.emoji}
                     </span>
-                    <p className="text-xs font-semibold text-muted-foreground">{idea.job}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{idea.format}</p>
                   </div>
                 </div>
               ))}

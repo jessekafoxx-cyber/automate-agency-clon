@@ -85,7 +85,7 @@ const AUDIT_REEL_IMG =
   "https://vibe.filesafe.space/1796778814187745791/assets/fc6e6885-f150-4a2c-8aaf-838a813455b8.webp";
 
 const bullets = [
-  "One about your buyer’s problem",
+  "One about the problem they want fixed",
   "One about the result they want",
   "One that shows why your way works",
 ];
@@ -229,7 +229,7 @@ export function AuditForm() {
 
               {/* Subtitle */}
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#52525b] sm:text-base">
-                Tell me what you sell. I’ll send back the first three hooks I’d use to sell it.
+                Share your offer, product or app. I’ll send back the first three hooks I’d test.
               </p>
 
               {/* Checklist items */}

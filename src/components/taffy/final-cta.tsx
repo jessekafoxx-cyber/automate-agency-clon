@@ -42,14 +42,14 @@ export function FinalCta() {
           </div>
 
           <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-6xl lg:text-[64px]">
-            Let’s turn your offer into
+            You’ve got the idea.
             <br />
-            <span className="font-serif font-normal italic">videos that sell it</span>
+            <span className="font-serif font-normal italic">Let’s get it out there.</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-            Tell me what you sell and who you want to reach. If it’s a fit, I’ll show you how I’d do
-            it. If it’s not, I’ll tell you.
+            Bring me your offer, product or brand brief. We’ll talk through the formats that fit,
+            the hooks worth testing and the videos I’d make first.
           </p>
         </Reveal>
 
@@ -110,7 +110,7 @@ export function FinalCta() {
                 loading="lazy"
               />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ Reach
+                ▶ AI UGC
               </div>
             </div>
 
@@ -130,7 +130,7 @@ export function FinalCta() {
                 loading="lazy"
               />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ Teach
+                ▶ Demo
               </div>
             </div>
 
@@ -151,7 +151,7 @@ export function FinalCta() {
               />
               <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Trust</span>
+                <span>Talking head</span>
               </div>
             </div>
 
@@ -171,7 +171,7 @@ export function FinalCta() {
                 loading="lazy"
               />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ Story
+                ▶ Podcast
               </div>
             </div>
 
@@ -186,7 +186,7 @@ export function FinalCta() {
             >
               <img src={IMG.shortA} alt="" className="h-full w-full object-cover" loading="lazy" />
               <div className="absolute left-2 top-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-xs">
-                ▶ Sell
+                ▶ Ad
               </div>
             </div>
           </div>

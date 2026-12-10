@@ -22,22 +22,22 @@ const reviewPosts = [
   {
     rank: 1,
     img: IMG.postPriya,
-    job: "Teach",
-    title: "The mistake that slows buyers down",
+    title: "3 signs it’s time to get help",
+    format: "Talking head",
     rankBg: "bg-[#f97316] text-white",
   },
   {
     rank: 2,
     img: IMG.postMaya,
-    job: "Trust",
-    title: "What working together looks like",
+    title: "Watch me set this up",
+    format: "Hook + demo",
     rankBg: "bg-white text-slate-900 shadow-sm",
   },
   {
     rank: 3,
     img: IMG.post50,
-    job: "Sell",
-    title: "Three questions to ask first",
+    title: "What happens after you book",
+    format: "Green screen",
     rankBg: "bg-white text-slate-900 shadow-sm",
   },
 ];
@@ -305,7 +305,7 @@ export function ReportSection() {
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
                       <img
                         src={post.img}
-                        alt={post.title}
+                        alt=""
                         width={300}
                         height={225}
                         loading="lazy"
@@ -320,8 +320,8 @@ export function ReportSection() {
                     </div>
 
                     <div className="mt-2.5 px-1 pb-1">
-                      <p className="text-xs font-bold text-foreground">▶ {post.job}</p>
-                      <p className="mt-0.5 text-[11.5px] text-muted-foreground">{post.title}</p>
+                      <p className="text-xs font-bold text-foreground">{post.title}</p>
+                      <p className="mt-0.5 text-[11.5px] text-muted-foreground">▶ {post.format}</p>
                     </div>
                   </div>
                 ))}

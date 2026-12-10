@@ -26,33 +26,43 @@ function SparkAccent({ className = "text-orange-500" }: { className?: string }) 
 const faqs = [
   {
     num: "01",
-    q: "What do I have to do?",
-    a: "Share what you know and what you sell while we get set up. After that, you approve or decline your videos. Send ideas any time, or leave it to me.",
+    q: "What is an AI UGC video?",
+    a: "It’s a short video that feels like creator content, made with an AI presenter. It can introduce your product, show how it works or walk someone through your page.",
   },
   {
     num: "02",
-    q: "Does the avatar have to look like me?",
-    a: "No. I can make a realistic AI version of you or an original character for your brand. We’ll pick the right fit on the call.",
+    q: "Can you use my product or a brand’s assets?",
+    a: "Yes. Send product photos, footage, screen recordings, logos and the brief. For a brand deal, make sure the brand is okay with AI content before we start.",
   },
   {
     num: "03",
-    q: "How long does it take to get started?",
-    a: "The build takes about five weeks. That’s when we set your strategy, create your avatar and put your message in one place. Then I start making your videos every month.",
+    q: "Can you make ads and test different hooks?",
+    a: "Yes. I can make several openings for the same video so you have something specific to test. Share the results with me and I’ll use them for the next round.",
   },
   {
     num: "04",
-    q: "Do I see everything before it’s posted?",
-    a: "Yes. Your videos go to one place for you to review. You approve or decline each one.",
+    q: "Does the avatar have to look like me?",
+    a: "No. I can make a realistic AI version of you or an original character for your brand. We’ll choose on the call.",
   },
   {
     num: "05",
-    q: "Is there a minimum commitment?",
-    a: "Yes, three months of management after the build. It takes time to learn what your audience responds to and make the videos better.",
+    q: "What do I have to do?",
+    a: "Share what you know and send any product or brand files. Then review your videos and approve or decline each one. I handle the planning, writing, production and edits.",
   },
   {
     num: "06",
+    q: "How long does it take to get started?",
+    a: "The full build takes about five weeks. Then I start making your videos every month. For a one-time project, we’ll agree on the timeline first.",
+  },
+  {
+    num: "07",
+    q: "Is there a minimum commitment?",
+    a: "Monthly management has a three-month minimum after the build, so there’s time to learn what your audience responds to. One-time projects don’t have a monthly commitment.",
+  },
+  {
+    num: "08",
     q: "How much does it cost?",
-    a: "It depends on what you need built and managed. You’ll get a clear scope and price before anything starts.",
+    a: "It depends on what you need. You’ll get a clear scope and price before anything starts.",
   },
 ];
 
@@ -75,7 +85,7 @@ export function FaqSection() {
           </h2>
 
           <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            What people ask before they hand over their content.
+            Still wondering about something? Ask me on a quick call.
           </p>
 
           <div className="mt-8 rounded-[2rem] border border-[#f0e6f0]/90 bg-gradient-to-br from-[#faf4f8] via-[#fbf7fa] to-[#f4f2fa] p-6 sm:p-7 shadow-[0_12px_36px_-12px_rgba(240,225,235,0.6)]">

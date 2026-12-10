@@ -27,11 +27,12 @@ export function PricingPlans() {
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <Reveal className="flex flex-col items-center text-center">
-          <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-            One offer, <span className="font-serif font-normal italic">two parts</span>
+          <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
+            More than a few <span className="font-serif font-normal italic">AI videos</span>
           </h2>
           <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-            First I build everything your videos need. Then I make them for you every month.
+            First I build the strategy, avatar and setup behind your content. Then I keep the videos
+            coming.
           </p>
         </Reveal>
 
@@ -87,7 +88,7 @@ export function PricingPlans() {
                       "Content planned",
                       "Scripts written",
                       "Videos produced",
-                      "Ready to post",
+                      "Hooks to test",
                       "Monthly review",
                     ].map((feat) => (
                       <div
@@ -199,39 +200,36 @@ export function PricingPlans() {
                   <div className="flex items-baseline justify-between gap-4">
                     <div>
                       <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                        The Call
+                        One project
                       </h3>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Not sure yet? Start here.
+                        For an ad batch, a launch or a brand deal.
                       </p>
                     </div>
 
                     <div className="shrink-0 whitespace-nowrap text-right">
                       <span className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                        15 min
+                        One-time
                       </span>
                       <span className="block font-serif text-base italic text-muted-foreground">
-                        fit call
+                        no monthly plan
                       </span>
                     </div>
                   </div>
 
                   {/* Feature pills */}
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {[
-                      "See if it’s a fit",
-                      "Talk through your offer",
-                      "Choose your type of avatar",
-                      "Get your scope and price",
-                    ].map((f) => (
-                      <div
-                        key={f}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-2xs"
-                      >
-                        <span className="text-emerald-600 font-bold">✓</span>
-                        <span>{f}</span>
-                      </div>
-                    ))}
+                    {["AI UGC", "Ad hooks to test", "Product demos", "Brand deal content"].map(
+                      (f) => (
+                        <div
+                          key={f}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-2xs"
+                        >
+                          <span className="text-emerald-600 font-bold">✓</span>
+                          <span>{f}</span>
+                        </div>
+                      ),
+                    )}
                   </div>
                 </div>
 
@@ -240,7 +238,7 @@ export function PricingPlans() {
                     to="/book"
                     className="inline-flex h-11 items-center justify-center rounded-full bg-[#18181b] px-6 text-sm font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#27272a] active:scale-[0.98]"
                   >
-                    Pick a time
+                    Tell me about it
                   </Link>
                 </div>
               </article>

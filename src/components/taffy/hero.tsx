@@ -6,9 +6,9 @@ import { IMG } from "@/lib/taffy-content";
 const fan = [
   {
     src: IMG.reelBramble,
-    handle: "Reach",
-    meta: "Get found",
-    chip: "Hook",
+    handle: "Hook + demo",
+    meta: "Show how it works",
+    chip: "▶ Ad",
     rotate: -12,
     offset: -300,
     z: 1,
@@ -17,9 +17,9 @@ const fan = [
   },
   {
     src: IMG.reelHalcyon,
-    handle: "Teach",
-    meta: "Show what you know",
-    chip: "▶ Lesson",
+    handle: "AI UGC",
+    meta: "Feature a product",
+    chip: "▶ Ad",
     rotate: -6,
     offset: -150,
     z: 2,
@@ -28,9 +28,9 @@ const fan = [
   },
   {
     src: IMG.reelForma,
-    handle: "Authority",
-    meta: "Share your take",
-    chip: "Story",
+    handle: "Talking head",
+    meta: "Share what you know",
+    chip: "▶ Post",
     rotate: 0,
     offset: 0,
     z: 3,
@@ -39,9 +39,9 @@ const fan = [
   },
   {
     src: IMG.reelJuniper,
-    handle: "Trust",
-    meta: "Answer their questions",
-    chip: "▶ Q&A",
+    handle: "Podcast style",
+    meta: "Answer real questions",
+    chip: "▶ Post",
     rotate: 6,
     offset: 150,
     z: 2,
@@ -50,9 +50,9 @@ const fan = [
   },
   {
     src: IMG.reelVela,
-    handle: "Sell",
-    meta: "Make the offer",
-    chip: "▶ Offer",
+    handle: "Green screen",
+    meta: "Walk through a page",
+    chip: "▶ Demo",
     rotate: 12,
     offset: 300,
     z: 1,
@@ -96,13 +96,13 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[34%] select-none whitespace-nowrap text-center font-display text-[clamp(120px,22vw,320px)] font-semibold leading-none tracking-[-0.04em] text-foreground/5"
       >
-        Made to sell
+        AI UGC
       </p>
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center text-center">
         <Reveal>
           <p className="rounded-full border border-border bg-card/80 px-4 py-2 text-sm text-muted-foreground backdrop-blur">
-            For coaches, course creators and business owners
+            AI UGC · Talking-head videos · Ad creative
           </p>
         </Reveal>
 
@@ -122,8 +122,8 @@ export function Hero() {
 
         <Reveal delay={1} className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
           <p>
-            You have the expertise and the offer. I turn them into talking-head videos made to bring
-            in leads, calls and sales.
+            Done-for-you AI UGC, talking-head videos and ad creative for coaches, online businesses
+            and brands. Send me your offer or product. I’ll write, create and edit the videos.
           </p>
         </Reveal>
 
