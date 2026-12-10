@@ -1,0 +1,95 @@
+const asset = (file: string) => `https://vibe.filesafe.space/1796778814187745791/assets/${file}`;
+
+// Cloud-hosted copies of the reel, post, portrait and sticker imagery.
+export const IMG = {
+  reelHalcyon: asset("2a16e20d-0696-4389-ad29-1f5b28621541.webp"),
+  reelBramble: asset("eec1df0a-d556-46ff-b084-aea83284c0ee.webp"),
+  reelForma: asset("71f56bf5-b81e-4a04-8325-9cd10e0b5825.webp"),
+  reelJuniper: asset("10fc0abe-f97c-464e-87e6-b22e0b06a5e5.webp"),
+  reelVela: asset("decaa986-4057-406a-87b3-78c261ca3842.webp"),
+  shortA: asset("4b51848f-3c64-4754-8f65-ceb43621bc57.webp"),
+  shortB: asset("0e414a04-a380-4bfc-89a3-992071f184de.webp"),
+  auditPhone: asset("ae6868f1-cc68-49ac-9c8f-ce8a6b57536e.webp"),
+  postBramble: asset("e4c766d5-080c-4d10-be7d-b6d5e9ac8e66.jpg"),
+  postJuniper: asset("959a7398-4fb6-4e70-95e0-d6515aef2eed.jpg"),
+  postPriya: asset("efac2378-10fd-424f-a044-162afd313af7.jpg"),
+  postMaya: asset("935872d8-6f35-4e12-9e5c-6cd63466bcea.jpg"),
+  postForma: asset("e2fc9bef-0815-4d63-8065-c4380e5970f4.jpg"),
+  postHalcyon: asset("1ec296fd-86ab-4a8e-af2f-3ce8acfe3c97.jpg"),
+  postMascara: asset("262e1b3a-65f1-4afd-9719-626779ef1a99.jpg"),
+  post50: asset("e2cf53de-fe57-482e-80c8-9beb08c88275.jpg"),
+  brandStill: asset("b7931687-73e6-4791-ba26-b65346e82b4c.jpg"),
+  faceHalcyon: asset("e9240b67-5605-412e-9207-fd02036b2e9c.webp"),
+  faceBramble: asset("8201ddfa-2607-4c34-a516-46352c3bdcf1.webp"),
+  faceJordan: asset("8e7b01eb-a1f7-4000-b824-32bd073994b7.webp"),
+  faceSam: asset("4fd5adf1-cbc9-4a7a-a5aa-0e0489ce541b.webp"),
+  facePriya: asset("9f04b71c-3480-4f42-a63e-e75e7a597f0c.webp"),
+  faceMaya: asset("15c79136-6eb2-46f8-883b-d1806a3cdba8.webp"),
+  faceStrategist: asset("426bccb3-a221-434a-a0b5-19248ed37dc7.webp"),
+  faceHannah: asset("2fbe1d46-2361-45e3-be1e-f268bf6e69bd.webp"),
+  faceLeo: asset("07a7369c-870b-4ad6-b31d-b65abecbee6c.webp"),
+  phoneUi: asset("5a2d4be9-9b69-4b12-b064-e65670eb93af.png"),
+  stickerA: asset("26981640-07ad-4699-b55a-de942f41687b.png"),
+  stickerB: asset("085a34e1-0b74-4bad-a573-0ece0377092f.png"),
+  stickerC: asset("0caaca5b-e573-4615-bbc6-50f0512205b4.png"),
+  stickerD: asset("e01ffa17-a231-445a-a351-a1cdd3429d26.png"),
+  stickerE: asset("a88f7249-15c8-4e63-bb8b-62b986ca415d.png"),
+} as const;
+
+export const testimonials = [
+  {
+    name: "Priya Nair",
+    role: "Founder · @halcyonskin",
+    platform: "TikTok · Halcyon Skin",
+    stat: "212K",
+    statLabel: "followers in 6 months",
+    quote:
+      "We went from 8.4K to 212K followers in six months, and we finally know which videos actually sell.",
+    img: IMG.postPriya,
+    face: IMG.facePriya,
+  },
+  {
+    name: "Elena Ruiz",
+    role: "Founder · @bramblecoffee",
+    platform: "Instagram · Bramble Coffee",
+    stat: "41",
+    statLabel: "orders from one Reel",
+    quote:
+      "Three Reels a week that actually sell. Our best month on Instagram was 41 orders from a single video.",
+    img: IMG.postBramble,
+    face: IMG.faceBramble,
+  },
+  {
+    name: "Jordan Hale",
+    role: "Head of Growth · @formafitness",
+    platform: "YouTube · Forma Fitness",
+    stat: "100K",
+    statLabel: "subscribers in 120 days",
+    quote:
+      "Zero to 100K subscribers in four months. The weekly report tells us exactly which hooks to double down on.",
+    img: IMG.postForma,
+    face: IMG.faceJordan,
+  },
+  {
+    name: "Sam Okafor",
+    role: "Founder · @juniperandco",
+    platform: "LinkedIn · Juniper & Co",
+    stat: "$180K",
+    statLabel: "pipeline from DMs",
+    quote:
+      "I film for an hour on Monday. Three of our biggest deals this year started in my LinkedIn DMs.",
+    img: IMG.postJuniper,
+    face: IMG.faceSam,
+  },
+  {
+    name: "Maya Chen",
+    role: "Head of Brand · @marlowfootwear",
+    platform: "Instagram · Marlow Footwear",
+    stat: "3.2×",
+    statLabel: "ROAS on creator ads",
+    quote:
+      "Creator ads beat our studio shoots on ROAS at a third of the cost, so we moved half the shoot budget.",
+    img: IMG.postMaya,
+    face: IMG.faceMaya,
+  },
+];
