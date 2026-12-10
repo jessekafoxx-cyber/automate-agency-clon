@@ -1,9 +1,17 @@
-import { AlertCircle, Clock, Sparkles, Target, Zap, type LucideIcon } from "lucide-react";
+import {
+  AlertCircle,
+  Clock,
+  RefreshCw,
+  Sparkles,
+  Target,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { Reveal } from "@/components/dfy-ai-launch/Reveal";
-import { MarqueeRow } from "@/components/dfy-ai-launch/MarqueeRow";
+import { RoleMarquee } from "@/components/dfy-ai-launch/MarqueeRow";
 import { IMG, OVERVIEW_POINTS, PAIN_POINTS, ROLES } from "@/lib/dfy-ai-launch-content";
 
-const PAIN_ICONS: LucideIcon[] = [AlertCircle, Zap, Clock, Target, Sparkles];
+const PAIN_ICONS: LucideIcon[] = [AlertCircle, Zap, Clock, Target, Sparkles, RefreshCw];
 const OVERVIEW_ICONS: LucideIcon[] = [Clock, Target, Sparkles];
 
 export function DfyProblem() {
@@ -105,7 +113,7 @@ export function DfyProblem() {
           </div>
 
           <div className="mt-10">
-            <MarqueeRow items={ROLES.map((r) => r.title)} />
+            <RoleMarquee items={ROLES} />
           </div>
         </div>
       </section>

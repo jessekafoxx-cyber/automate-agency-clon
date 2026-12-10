@@ -69,6 +69,25 @@ export function DfyFooter() {
           <p className="mt-4 text-sm text-[#0b0b0b]/60">
             Learn the skill that turns everyday AI into extraordinary results.
           </p>
+          <div className="mt-6 flex items-center gap-3">
+            {[
+              { label: "YouTube", href: "https://youtube.com/" },
+              { label: "X", href: "https://x.com/" },
+              { label: "LinkedIn", href: "https://linkedin.com/" },
+              { label: "Instagram", href: "https://instagram.com/" },
+            ].map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={s.label}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--m-border)] bg-white text-xs font-semibold transition-colors hover:text-[#ff6a00]"
+              >
+                {s.label[0]}
+              </a>
+            ))}
+          </div>
         </div>
         <div>
           <p className="m-eyebrow">Links</p>

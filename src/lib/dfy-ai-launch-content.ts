@@ -19,6 +19,8 @@ export const IMG = {
   raynaAvatar: `${CDN}/4a068922-77f7-4c91-8910-164316e27838.svg`,
   cooperCardAvatar: `${CDN}/af3cf4fc-bdbd-42e4-858b-25edadfbe3cc.svg`,
   texture: `${CDN}/54b6732b-c569-4b55-9add-b21207edd535.png`,
+  staff:
+    "https://vibe.filesafe.space/1796739051909256960/assets/68fd24c2-e7c3-4420-991d-4abf6d432f94.png",
 };
 
 export const NAV = [
@@ -43,6 +45,7 @@ export const PAIN_POINTS = [
   "Worrying that your skills are becoming obsolete in the age of AI?",
   "Do you have a growing fear of being left behind?",
   "Are you overwhelmed by the sheer number of AI tools?",
+  "Do you waste hours rewriting and tweaking prompts?",
 ];
 
 export const OVERVIEW_POINTS = [

@@ -1,6 +1,6 @@
 import { Check, Gift, X } from "lucide-react";
 import { Reveal } from "@/components/dfy-ai-launch/Reveal";
-import { BONUSES, FOR_YOU, NOT_FOR_YOU, PLANS } from "@/lib/dfy-ai-launch-content";
+import { BONUSES, FOR_YOU, IMG, NOT_FOR_YOU, PLANS } from "@/lib/dfy-ai-launch-content";
 
 export function DfyPricing() {
   return (
@@ -63,6 +63,17 @@ export function DfyPricing() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      <section className="px-5 pb-24 md:px-8">
+        <Reveal className="mx-auto max-w-5xl">
+          <img
+            src={IMG.staff}
+            alt="The Mindly team"
+            loading="lazy"
+            className="w-full rounded-[2rem] border border-[var(--m-border)] object-cover shadow-[0_40px_80px_-50px_rgba(0,0,0,0.4)]"
+          />
+        </Reveal>
       </section>
 
       <section className="px-5 pb-24 md:px-8">
