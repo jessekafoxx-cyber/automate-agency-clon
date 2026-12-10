@@ -17,6 +17,7 @@ import { Route as AiWorkSprintsRouteImport } from './routes/ai-work-sprints'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CustomersRouteImport } from './routes/customers'
+import { Route as DfyAiLaunchRouteImport } from './routes/dfy-ai-launch'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -64,6 +65,11 @@ const CustomersRoute = CustomersRouteImport.update({
   path: '/customers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DfyAiLaunchRoute = DfyAiLaunchRouteImport.update({
+  id: '/dfy-ai-launch',
+  path: '/dfy-ai-launch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortalRoute = PortalRouteImport.update({
   id: '/portal',
   path: '/portal',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
+  '/dfy-ai-launch': typeof DfyAiLaunchRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
+  '/dfy-ai-launch': typeof DfyAiLaunchRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
+  '/dfy-ai-launch': typeof DfyAiLaunchRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/checkout'
     | '/customers'
+    | '/dfy-ai-launch'
     | '/portal'
     | '/pricing'
     | '/privacy'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/checkout'
     | '/customers'
+    | '/dfy-ai-launch'
     | '/portal'
     | '/pricing'
     | '/privacy'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/book'
     | '/checkout'
     | '/customers'
+    | '/dfy-ai-launch'
     | '/portal'
     | '/pricing'
     | '/privacy'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   CheckoutRoute: typeof CheckoutRoute
   CustomersRoute: typeof CustomersRoute
+  DfyAiLaunchRoute: typeof DfyAiLaunchRoute
   PortalRoute: typeof PortalRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dfy-ai-launch': {
+      id: '/dfy-ai-launch'
+      path: '/dfy-ai-launch'
+      fullPath: '/dfy-ai-launch'
+      preLoaderRoute: typeof DfyAiLaunchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portal': {
       id: '/portal'
       path: '/portal'
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   CheckoutRoute: CheckoutRoute,
   CustomersRoute: CustomersRoute,
+  DfyAiLaunchRoute: DfyAiLaunchRoute,
   PortalRoute: PortalRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
