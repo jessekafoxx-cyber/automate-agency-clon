@@ -28,7 +28,8 @@ export function PricingPlans() {
         {/* Header */}
         <Reveal className="flex flex-col items-center text-center">
           <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-            More than a few <span className="font-serif font-normal italic">AI videos</span>
+            More than a few{" "}
+            <span className="whitespace-nowrap font-serif font-normal italic">AI videos</span>
           </h2>
           <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
             First I build the strategy, avatar and setup behind your content. Then I keep the videos

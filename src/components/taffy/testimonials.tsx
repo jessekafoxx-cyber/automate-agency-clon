@@ -133,7 +133,7 @@ export function Testimonials() {
             </span>
 
             <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-balance text-foreground sm:text-5xl md:text-[56px] lg:text-[62px]">
-              Too good at what you do
+              Too good at <span className="whitespace-nowrap">what you do</span>
               <br />
               <span className="font-serif font-normal italic">to be this hard to find</span>
             </h2>
