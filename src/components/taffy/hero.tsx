@@ -122,8 +122,9 @@ export function Hero() {
 
         <Reveal delay={1} className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
           <p>
-            Done-for-you AI UGC, talking-head videos and ad creative for coaches, online businesses
-            and brands. Send me your offer or product. I’ll write, create and edit the videos.
+            Stay visible, test more ads and bring in more buyers without adding content to your
+            to-do list. Get AI UGC, talking-head videos and product demos made for your brand, from
+            the first hook to the final edit.
           </p>
         </Reveal>
 
