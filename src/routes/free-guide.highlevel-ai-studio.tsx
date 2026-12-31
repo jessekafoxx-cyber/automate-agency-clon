@@ -144,7 +144,7 @@ function Tip({ heading, children, warning = false }: { heading: string; children
   </aside>;
 }
 
-function Step({ index, title, children }: { index: number; title: string; children: ReactNode }) {
+function Step({ index, title, children }: { index: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7; title: string; children: ReactNode }) {
   const step = steps[index];
   return <section id={step.id} className="relative scroll-mt-28 pl-12 md:pl-16">
     <span className="absolute left-0 top-0 grid size-9 place-items-center rounded-full border border-border bg-white font-mono text-[11px] font-semibold text-foreground md:size-11">{step.num}</span>
