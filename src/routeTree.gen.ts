@@ -18,13 +18,13 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as DfyAiLaunchRouteImport } from './routes/dfy-ai-launch'
-import { Route as FreeGuideHighlevelAiStudioRouteImport } from './routes/free-guide.highlevel-ai-studio'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkshopRouteImport } from './routes/workshop'
 import { Route as Workshop2RouteImport } from './routes/workshop-2'
+import { Route as FreeGuideHighlevelAiStudioRouteImport } from './routes/free-guide.highlevel-ai-studio'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -71,11 +71,6 @@ const DfyAiLaunchRoute = DfyAiLaunchRouteImport.update({
   path: '/dfy-ai-launch',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FreeGuideHighlevelAiStudioRoute = FreeGuideHighlevelAiStudioRouteImport.update({
-  id: '/free-guide/highlevel-ai-studio',
-  path: '/free-guide/highlevel-ai-studio',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PortalRoute = PortalRouteImport.update({
   id: '/portal',
   path: '/portal',
@@ -106,6 +101,12 @@ const Workshop2Route = Workshop2RouteImport.update({
   path: '/workshop-2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FreeGuideHighlevelAiStudioRoute =
+  FreeGuideHighlevelAiStudioRouteImport.update({
+    id: '/free-guide/highlevel-ai-studio',
+    path: '/free-guide/highlevel-ai-studio',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,13 +118,13 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/dfy-ai-launch': typeof DfyAiLaunchRoute
-  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
+  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -135,13 +136,13 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/dfy-ai-launch': typeof DfyAiLaunchRoute
-  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
+  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -154,13 +155,13 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/dfy-ai-launch': typeof DfyAiLaunchRoute
-  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/workshop': typeof WorkshopRoute
   '/workshop-2': typeof Workshop2Route
+  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -174,13 +175,13 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/customers'
     | '/dfy-ai-launch'
-    | '/free-guide/highlevel-ai-studio'
     | '/portal'
     | '/pricing'
     | '/privacy'
     | '/terms'
     | '/workshop'
     | '/workshop-2'
+    | '/free-guide/highlevel-ai-studio'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -192,13 +193,13 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/customers'
     | '/dfy-ai-launch'
-    | '/free-guide/highlevel-ai-studio'
     | '/portal'
     | '/pricing'
     | '/privacy'
     | '/terms'
     | '/workshop'
     | '/workshop-2'
+    | '/free-guide/highlevel-ai-studio'
   id:
     | '__root__'
     | '/'
@@ -210,13 +211,13 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/customers'
     | '/dfy-ai-launch'
-    | '/free-guide/highlevel-ai-studio'
     | '/portal'
     | '/pricing'
     | '/privacy'
     | '/terms'
     | '/workshop'
     | '/workshop-2'
+    | '/free-guide/highlevel-ai-studio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -229,13 +230,13 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   CustomersRoute: typeof CustomersRoute
   DfyAiLaunchRoute: typeof DfyAiLaunchRoute
-  FreeGuideHighlevelAiStudioRoute: typeof FreeGuideHighlevelAiStudioRoute
   PortalRoute: typeof PortalRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   WorkshopRoute: typeof WorkshopRoute
   Workshop2Route: typeof Workshop2Route
+  FreeGuideHighlevelAiStudioRoute: typeof FreeGuideHighlevelAiStudioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -303,13 +304,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DfyAiLaunchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/free-guide/highlevel-ai-studio': {
-      id: '/free-guide/highlevel-ai-studio'
-      path: '/free-guide/highlevel-ai-studio'
-      fullPath: '/free-guide/highlevel-ai-studio'
-      preLoaderRoute: typeof FreeGuideHighlevelAiStudioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/portal': {
       id: '/portal'
       path: '/portal'
@@ -352,6 +346,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Workshop2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/free-guide/highlevel-ai-studio': {
+      id: '/free-guide/highlevel-ai-studio'
+      path: '/free-guide/highlevel-ai-studio'
+      fullPath: '/free-guide/highlevel-ai-studio'
+      preLoaderRoute: typeof FreeGuideHighlevelAiStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -365,13 +366,13 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   CustomersRoute: CustomersRoute,
   DfyAiLaunchRoute: DfyAiLaunchRoute,
-  FreeGuideHighlevelAiStudioRoute: FreeGuideHighlevelAiStudioRoute,
   PortalRoute: PortalRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   WorkshopRoute: WorkshopRoute,
   Workshop2Route: Workshop2Route,
+  FreeGuideHighlevelAiStudioRoute: FreeGuideHighlevelAiStudioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
@@ -386,4 +387,3 @@ declare module '@tanstack/react-start' {
     config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
-

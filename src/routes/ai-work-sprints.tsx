@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Scribble } from "@/components/site/Scribble";
 import { MondayComparison } from "@/components/site/MondayComparison";
-import { CALENDLY_URL, IMG, SITE_ORIGIN } from "@/lib/site-content";
+import { CALENDLY_URL, SITE_ORIGIN } from "@/lib/site-content";
 
 const TITLE = "AI Work Sprints: Finish a Launch Project with AI";
 const DESCRIPTION =
@@ -22,12 +22,6 @@ export const Route = createFileRoute("/ai-work-sprints")({
   }),
   component: AiWorkSprintsPage,
 });
-
-const AVATARS = [
-  { src: IMG.jonathan, alt: "Jonathan Herps" },
-  { src: IMG.matt, alt: "Matt Knight" },
-  { src: IMG.alex, alt: "Alex Ryan Coulson" },
-];
 
 const HEARD = [
   "I'm ready to launch my agency. I need something I can actually send a prospect.",
@@ -171,20 +165,6 @@ function Hero() {
             >
               Compare with the Operations Manager
             </a>
-          </div>
-          <div className="mt-8 flex items-center gap-4">
-            <div className="flex -space-x-2">
-              {AVATARS.map((a) => (
-                <img
-                  key={a.alt}
-                  src={a.src}
-                  alt={a.alt}
-                  loading="lazy"
-                  className="h-9 w-9 rounded-full border-2 border-background object-cover"
-                />
-              ))}
-            </div>
-            <p className="text-sm text-muted-foreground">Owners who launched with a Sprint</p>
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <li>
