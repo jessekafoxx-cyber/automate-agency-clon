@@ -18,6 +18,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as DfyAiLaunchRouteImport } from './routes/dfy-ai-launch'
+import { Route as FreeGuideHighlevelAiStudioRouteImport } from './routes/free-guide.highlevel-ai-studio'
 import { Route as PortalRouteImport } from './routes/portal'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -70,6 +71,11 @@ const DfyAiLaunchRoute = DfyAiLaunchRouteImport.update({
   path: '/dfy-ai-launch',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FreeGuideHighlevelAiStudioRoute = FreeGuideHighlevelAiStudioRouteImport.update({
+  id: '/free-guide/highlevel-ai-studio',
+  path: '/free-guide/highlevel-ai-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortalRoute = PortalRouteImport.update({
   id: '/portal',
   path: '/portal',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/dfy-ai-launch': typeof DfyAiLaunchRoute
+  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/dfy-ai-launch': typeof DfyAiLaunchRoute
+  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/customers': typeof CustomersRoute
   '/dfy-ai-launch': typeof DfyAiLaunchRoute
+  '/free-guide/highlevel-ai-studio': typeof FreeGuideHighlevelAiStudioRoute
   '/portal': typeof PortalRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/customers'
     | '/dfy-ai-launch'
+    | '/free-guide/highlevel-ai-studio'
     | '/portal'
     | '/pricing'
     | '/privacy'
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/customers'
     | '/dfy-ai-launch'
+    | '/free-guide/highlevel-ai-studio'
     | '/portal'
     | '/pricing'
     | '/privacy'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/customers'
     | '/dfy-ai-launch'
+    | '/free-guide/highlevel-ai-studio'
     | '/portal'
     | '/pricing'
     | '/privacy'
@@ -217,6 +229,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   CustomersRoute: typeof CustomersRoute
   DfyAiLaunchRoute: typeof DfyAiLaunchRoute
+  FreeGuideHighlevelAiStudioRoute: typeof FreeGuideHighlevelAiStudioRoute
   PortalRoute: typeof PortalRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -290,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DfyAiLaunchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/free-guide/highlevel-ai-studio': {
+      id: '/free-guide/highlevel-ai-studio'
+      path: '/free-guide/highlevel-ai-studio'
+      fullPath: '/free-guide/highlevel-ai-studio'
+      preLoaderRoute: typeof FreeGuideHighlevelAiStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portal': {
       id: '/portal'
       path: '/portal'
@@ -345,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   CustomersRoute: CustomersRoute,
   DfyAiLaunchRoute: DfyAiLaunchRoute,
+  FreeGuideHighlevelAiStudioRoute: FreeGuideHighlevelAiStudioRoute,
   PortalRoute: PortalRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
@@ -365,3 +386,4 @@ declare module '@tanstack/react-start' {
     config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
+
